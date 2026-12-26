@@ -2035,6 +2035,10 @@ const LABELS = [
   ['from', /(?:جاي\s*من|قادم\s*من|from)/],
 ];
 const LINE_RES = LABELS.map(([k, re]) => [k, new RegExp('^(?:[^\\p{L}\\p{N}]*\\d{1,2}\\s*[-.)]\\s*)?[^\\p{L}\\p{N}]*' + re.source + '\\s*[:：\\-–=/]*\\s*(.*)$', 'iu')]);
+// A label can also stand at the END of a line ("JAVED KHAN :الإسم") when a message was typed right-to-left.
+const LINE_RES_END = LABELS.filter(([k]) => k !== 'housing' && k !== 'from').map(([k, re]) => [k, new RegExp('^(.*?[\\p{L}\\p{N}])[^\\p{L}\\p{N}]*(' + re.source + ')[^\\p{L}\\p{N}]*$', 'iu')]);
+const LABEL_WORD_RE = /(^|[\s:：\-–=/|])(?:(?:ال)?[اإ]سم(?:\s*(?:ال)?(?:عامل|موظف|رباعي|كامل))?|(?:full|employee|worker|staff)?\s*name)(?=$|[\s:：\-–=/|])/giu;
+function stripLabelWords(s) { return String(s || '').replace(LABEL_WORD_RE, ' ').replace(/[:：]+/g, ' ').replace(/\s+/g, ' ').trim(); }
 function blankDraft() { return { name: '', emp: '', iq: '', nat: '', job: '', dept: '', room: null, h: null, from: '', car: '', model: '', exit: null, site: '', ret: '' }; }
 function localParse(text) {
   const t = clean(normDigits(text)).replace(/\r/g, '');
@@ -2043,6 +2047,7 @@ function localParse(text) {
   for (const line of lines) {
     let key = null, val = '';
     for (const [k, re] of LINE_RES) { const m = line.match(re); if (m) { key = k; val = (m[m.length - 1] || '').trim(); break; } }
+    if (!key) for (const [k, re] of LINE_RES_END) { const m = line.match(re); if (m && /[\u0600-\u06FF]/.test(m[2])) { key = k; val = (m[1] || '').trim(); break; } }
     if (key && key !== 'housing' && key !== 'from' && cur.keys.has(key)) { blocks.push(cur); cur = { lines: [], keys: new Set() }; }
     if (key) cur.keys.add(key);
     cur.lines.push({ line, key, val });
@@ -2107,7 +2112,7 @@ function parseBlock(b, whole) {
       case 'nat': if (v) { d.nat = canonNat(v) || v; used.add(i); } break;
       case 'dept': if (v) { d.dept = v; used.add(i); } break;
       case 'job': if (v) { d.job = canonJob(v) || v; used.add(i); } break;
-      case 'name': if (v && !d.name) { d.name = v.replace(/[\d:]+$/, '').trim(); used.add(i); } break;
+      case 'name': { const nm = stripLabelWords(v.replace(/[\d:]+$/, '')); if (nm && !d.name) { d.name = nm; used.add(i); } break; }
       case 'housing': { if (/اداري|إداري|admin/i.test(v)) d.h = 'a'; else if (/عمال|labou?r|worker/i.test(v)) d.h = 'w'; const m = v.match(/(?:غرف[ةه]|room)\s*(?:رقم|no\.?)?\s*[:#]?\s*(\d{1,3})/i); if (m && d.room == null) d.room = +m[1]; used.add(i); break; }
       case 'from': { const s = findSite(v); if (s) d.from = s.from; used.add(i); break; }
     }
@@ -2126,7 +2131,7 @@ function parseBlock(b, whole) {
     if (c.length === 1) d.emp = c[0];
   }
   if (!d.name) {
-    const cand = b.lines.filter((it, i) => !used.has(i) && !it.key).map(it => it.line.replace(/^[^\p{L}]*(?:ال)?(?:عامل|موظف)\s+/u, '').replace(/[^\p{L}\s.'-]/gu, '').trim())
+    const cand = b.lines.filter((it, i) => !used.has(i) && !it.key).map(it => stripLabelWords(it.line.replace(/^[^\p{L}]*(?:ال)?(?:عامل|موظف)\s+/u, '')).replace(/[^\p{L}\s.'-]/gu, '').trim())
       .filter(s => s && s.split(/\s+/).length >= 2 && s.split(/\s+/).length <= 5 && s.length <= 40 && !canonNat(s) && !canon(JOB_IX, s, true) && !/سكن|غرف|عامل|جديد|اقام|إقام|وظيف|جنسي|مهن|السلام|عليكم|صباح|مساء|تحي|new|room|please/i.test(s)
         && !RX.go.test(s) && !RX.out.test(s) && !RX.vacation.test(s) && !RX.final.test(s) && !RX.back.test(s) && !findSite(s));
     d.name = cand.find(s => /[a-z]/i.test(s)) || cand[0] || '';
@@ -2580,7 +2585,7 @@ const STEP = {
           ${W ? fld('car', ICON.car, 'السيارة', carText(d.car, d.model), false) : ''}
         </div></div>
         ${(d.emp || d.iq || d.name) && (!d.emp || !d.iq) ? `<div class="hint">${ICON.info}<span>تقدر تكمّل بدون ${!d.emp && !d.iq ? 'الرقم الوظيفي والإقامة' : !d.emp ? 'الرقم الوظيفي' : 'رقم الإقامة'}. بتطلع علامة <span class="qb">؟</span> على غرفته لين تكمّلها.</span></div>` : ''}`,
-      foot: `<button class="big neutral" data-act="to-room" ${!d.emp && !d.iq && !d.name ? 'disabled' : ''}>${ICON.door}<span>${m && m.code === 1 ? 'اختر الغرفة الجديدة' : 'اختر الغرفة'}</span></button>`,
+      foot: `${!m && !d.name ? `<p class="muted center" style="margin:0 0 8px">${ICON.alert} اكتب اسم العامل أول (اضغط على خانة الاسم)</p>` : ''}<button class="big neutral" data-act="to-room" ${(!d.emp && !d.iq && !d.name) || (!m && !d.name) ? 'disabled' : ''}>${ICON.door}<span>${m && m.code === 1 ? 'اختر الغرفة الجديدة' : 'اختر الغرفة'}</span></button>`,
     };
   },
   pickfield() {
