@@ -436,6 +436,11 @@ body.guard header.top,body.guard main,body.guard nav.bar{display:none}
 .ck-b.y.on{background:var(--in);border-color:var(--in);color:#fff}.ck-b.n.on{background:var(--out);border-color:var(--out);color:#fff}
 .sh-foot.g-keys .kp-keys{margin-top:0;gap:8px}.sh-foot.g-keys .key{min-height:54px;font-size:25px}
 .card-view{display:grid;place-items:center;overflow:auto;padding:4px 0}
+.g-new{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;justify-items:center;gap:8px}.g-new>b{display:flex;align-items:center;gap:8px;font-size:17px}.g-new>b .ic{width:24px;height:24px;color:var(--accent)}.g-new p{margin:0}.g-new .card-view{max-width:100%}.g-new2{display:flex;gap:8px}
+.done:has(+.g-new){grid-template-columns:auto 1fr auto;justify-items:start;align-items:center;text-align:start;gap:0 12px;padding-top:2px}.done:has(+.g-new) .okmark{grid-row:1/4;width:54px;height:54px}.done:has(+.g-new) .okmark .ic{width:32px;height:32px}
+.done:has(+.g-new) .lead,.done:has(+.g-new) .big-n,.done:has(+.g-new) .muted{grid-column:2;margin:0}.done:has(+.g-new) .lead{font-size:15px}.done:has(+.g-new) .big-n{font-size:21px;line-height:1.3}.done:has(+.g-new) .muted{font-size:13px}.done:has(+.g-new) .small-btn{grid-column:3;grid-row:1/4}
+.pb{width:min(100%,300px);box-sizing:border-box;background:#fff;color:#16222a;border-radius:18px;overflow:hidden;border:1px solid var(--line);display:grid;justify-items:center;text-align:center;padding-bottom:14px;line-height:1.35}.pb-h{justify-self:stretch;background:var(--hc);color:#fff;padding:7px;font-size:16px}.pb .qr{width:244px;height:244px}
+.pb-a{font-family:var(--font-display);font-size:21px}.pb span{font-size:14px;color:#4b5a61}.pb-n{font-size:19px;color:var(--hc);margin-top:2px}.pb-n.num{font-size:26px;color:inherit}
 /* cards and stickers on paper */
 .pc,.ps,.pg{color:#16222a;-webkit-print-color-adjust:exact;print-color-adjust:exact;direction:rtl}
 .pc{width:85mm;height:54mm;box-sizing:border-box;background:#fff;border:.25mm dashed #9aa7ab;display:flex;flex-direction:column;overflow:hidden;font-family:var(--font-body)}
@@ -457,7 +462,7 @@ body.guard header.top,body.guard main,body.guard nav.bar{display:none}
 #print{display:none}
 body.printing>*:not(#print){display:none!important}body.printing{background:#fff}
 body.printing #print{display:block}
-.pt{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;background:var(--surface);border-bottom:1px solid var(--line)}.pt small{grid-column:1/-1;color:var(--muted);text-align:center}.pt .big{min-height:54px;font-size:18px}
+.pt{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;background:var(--surface);border-bottom:1px solid var(--line)}.pt small{grid-column:1/-1;color:var(--muted);text-align:center}.pt .big{min-height:54px;font-size:18px}.pt[hidden]{display:none}.pt-ask b{grid-column:1/-1;text-align:center;font-size:18px}
 @media screen{.pgs{background:var(--line);padding:12px 0;overflow:auto}.pgs .pg{margin-bottom:12px}}
 @media screen and (max-width:820px){.pgs{zoom:.44}}
 @page{size:A4;margin:0}
@@ -2351,7 +2356,7 @@ async function commit(act, w, after) {
   S.busy = true;
   try {
     const vals = cleanVals(after);
-    const r = await call('put', { act, h: w ? w.h : null, row: w ? w.row : null, sig: w ? w.sig : null, vals });
+    const r = await call('put', { act, h: w ? w.h : null, row: w ? w.row : null, sig: w ? w.sig : null, vals, temp: (act === 'add' || act === 'return') && isTemp(vals) ? cardBase(vals) : undefined });
     setData(r.data);
     return { act, undo: r.undo, after: vals };
   } finally { S.busy = false; }
@@ -2813,7 +2818,7 @@ const STEP = {
       body: `<div class="done"><div class="okmark ${exit ? 'out' : ''}">${ICON.check}</div>
         <div class="lead">${exit ? (F.reason === 'final' && G.role !== 'g' ? 'انحذف من الجدول' : 'تم تسجيل الخروج') : 'تم الحفظ'}</div>
         ${a ? `<div class="big-n">${exit ? 'السرير صار فاضي في غرفة' : 'غرفة'} <span class="num">${a.room}</span></div><div class="muted">${H[a.h].name}</div>` : ''}
-        ${res ? `<button class="small-btn" data-act="undo-last">${ICON.undo}تراجع</button>` : ''}</div>`,
+        ${res ? `<button class="small-btn" data-act="undo-last">${ICON.undo}تراجع</button>` : ''}</div>${gDoneCard(res)}`,
       foot: more ? `<button class="big neutral" data-act="next-q">${ICON.user}<span>العامل التالي (<span class="num">${F.qi + 2}</span> من <span class="num">${F.queue.length}</span>)</span></button>`
         : `<button class="big ghost" data-act="closeAll">${G.open ? ICON.qr : ICON.home}<span>${G.open ? 'رجوع للبوابة' : 'رجوع للغرف'}</span></button>`,
     };
@@ -3001,7 +3006,7 @@ function openWorker(id) {
           ${row(ICON.note, 'ملاحظات', esc(w.notes))}
         </div>
         ${vacEnd(w) ? `<div class="warnbox" style="margin-top:10px">${ICON.plane}<span>إجازته تنتهي <b class="num">${dmy(vacEnd(w))}</b>${vacEnd(w) <= new Date() ? '، وما رجع للحين' : ''}.</span></div>` : ''}
-        ${G.info ? (() => { const s = gSeenOf(w), t = s && Math.max(s.ts, s.seen); return `<div class="g-kv">${ICON.shield}<span>${t ? `آخر مرة على البوابة: <b>${s.dir === 'out' ? 'خروج' : 'موجود'} ${gWhen(s.dir === 'out' ? s.ts : t)}</b>${s.by ? ` · <span data-raw>${esc(s.by)}</span>` : ''}` : 'ما انمسحت بطاقته أبد'}</span></div><div class="g-kv">${w.code === 1 ? `<button class="small-btn" data-act="g-card" data-id="${esc(id)}">${ICON.idcard}البطاقة</button><button class="small-btn" data-act="g-seen" data-id="${esc(id)}">${ICON.check}شفته، موجود</button>` : ''}</div>`; })() : ''}
+        ${G.info ? (() => { const s = gSeenOf(w), t = s && Math.max(s.ts, s.seen); return `<div class="g-kv">${ICON.shield}<span>${t ? `آخر مرة على البوابة: <b>${s.dir === 'out' ? 'خروج' : 'موجود'} ${gWhen(s.dir === 'out' ? s.ts : t)}</b>${s.by ? ` · <span data-raw>${esc(s.by)}</span>` : ''}` : 'ما انمسحت بطاقته أبد'}</span></div><div class="g-kv">${w.code === 1 ? `<button class="small-btn" data-act="g-card" data-id="${esc(id)}">${ICON.idcard}البطاقة</button><button class="small-btn" data-act="g-seen" data-id="${esc(id)}">${ICON.check}شفته، موجود</button>` : ''}</div>${tempLine(w)}`; })() : ''}
         ${S.canWrite && G.role !== 'g' ? `<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="small-btn" data-act="w-edit" data-id="${esc(id)}">${ICON.edit}تعديل البيانات</button>${w.code !== 1 ? `<button class="small-btn danger" data-act="w-del" data-id="${esc(id)}">${ICON.xcircle}حذف من الجدول</button>` : ''}</div>` : ''}</div>`,
       foot: acts, footCls: w.code === 1 ? 'two' : '',
     };
@@ -3156,8 +3161,8 @@ function qrEcc(data, n) {
 const QR_CACHE = new Map();
 function qrMatrix(text) {
   if (QR_CACHE.has(text)) return QR_CACHE.get(text);
-  const N = 21, lvl = text.length <= 10 ? { nd: 9, bits: 2 } : { nd: 13, bits: 3 };   // H, else Q
-  if (text.length > 16 || [...text].some(c => QR_AL.indexOf(c) < 0)) throw new Error('qr');
+  const N = 21, lvl = text.length <= 10 ? { nd: 9, bits: 2 } : text.length <= 16 ? { nd: 13, bits: 3 } : text.length <= 20 ? { nd: 16, bits: 0 } : { nd: 19, bits: 1 };   // H, Q, M, L
+  if (text.length > 25 || [...text].some(c => QR_AL.indexOf(c) < 0)) throw new Error('qr');
   let b = '0010' + text.length.toString(2).padStart(9, '0');
   for (let i = 0; i < text.length; i += 2) b += i + 1 < text.length ? (QR_AL.indexOf(text[i]) * 45 + QR_AL.indexOf(text[i + 1])).toString(2).padStart(11, '0') : QR_AL.indexOf(text[i]).toString(2).padStart(6, '0');
   b += '0'.repeat(Math.min(4, lvl.nd * 8 - b.length)); b += '0'.repeat((8 - b.length % 8) % 8);
@@ -3207,6 +3212,7 @@ const G = {
   seen: new Map(), q: [], cq: [], recent: [], off: 0, since: 0, ver: '', html: {},
   dir: 'in', guard: '', front: false, keep: false, net: true, sending: false, res: null, last: { code: '', t: 0 }, ck: null, cur: null,
   dead: new Map(), todo: [], odd: [], ask: false,          // cancelled cards; people to look at after the rush; a run of passes that look the wrong way round
+  temps: new Map(), prn: null,                             // temporary cards: person -> last day; the cards on the print screen
 };
 { const q = lsGet(LS_GQ) || {}; G.q = q.q || []; G.cq = q.c || []; G.guard = lsGet(LS_GUARD) || ''; const s = lsGet(LS_GSET) || {}; G.dir = s.dir === 'out' ? 'out' : 'in'; G.front = !!s.front; G.keep = !!s.open; G.ck = lsGet(LS_CK); }
 const gSaveSet = () => lsSet(LS_GSET, { dir: G.dir, front: G.front, open: G.open });
@@ -3259,7 +3265,20 @@ function cardBase(w) {
 // What dies with a final exit: his card, and the plain job-number card he may have had before someone else got that number.
 const cardsOf = w => [...new Set([cardBase(w), idNorm(w.emp) ? 'E' + idNorm(w.emp) : ''])].filter(Boolean);
 const cardCopy = b => (G.dead.get(b) || { n: 0 }).n + 1;
-const cardCode = w => { const b = cardBase(w), n = cardCopy(b); return 'SKN/' + b + (n > 1 ? '-' + n : ''); };
+const cardCode = w => { const b = cardBase(w), n = cardCopy(b), t = isTemp(w) && G.temps.get(b); return 'SKN/' + b + (n > 1 || t ? '-' : '') + (n > 1 ? n : '') + (t ? 'T' + t.until.toString(36).toUpperCase().padStart(3, '0') : ''); };
+/* A resident who has no job number yet gets a temporary card: 14 days the first time, then 7 days each time. Its last day is
+   part of the code, so every phone knows when it is over, also without internet. The server decides the dates. */
+const dayNo = ts => Math.floor((ts + 108e5) / 864e5);      // days, counted in Riyadh time
+const dayAr = n => { const d = new Date(n * 864e5 + 324e5); return `${WDAY[d.getDay()]} <bdi>${d.getDate()}/${d.getMonth() + 1}</bdi>`; };
+const isTemp = w => !!(G.info && G.info.tempOn) && !idNorm(w.emp);
+const tempLive = w => { const t = isTemp(w) && G.temps.get(cardBase(w)); return t && t.until >= dayNo(gNow()) ? t : null; };
+const tempLeft = t => { const n = t.until - dayNo(gNow()); return n <= 0 ? 'تنتهي اليوم' : n === 1 ? 'تنتهي بكرة' : n === 2 ? 'باقي يومين' : `باقي ${n} ${n <= 10 ? 'أيام' : 'يوم'}`; };
+function gTempSet(list) { if (list) G.temps = new Map(list.map(([b, until, n]) => [String(b), { until: +until, n: +n || 1 }])); }
+// '' = the card works · 'end' = its time is over · 'old' = he already has a newer one · 'num' = he has a job number by now
+function tempState(w, c) {
+  if (idNorm(w.emp)) return 'num'; if (c.t >= dayNo(gNow())) return '';
+  const t = tempLive(w); return t && t.until > c.t ? 'old' : 'end';
+}
 function gDeadSet(list) {
   if (!list) return; G.dead = new Map();
   for (const [b, n, ts, why, name] of list) { const o = G.dead.get(String(b)); if (!o || +n > o.n) G.dead.set(String(b), { n: +n, ts: +ts || 0, why: String(why || ''), name: String(name || '') }); }
@@ -3272,7 +3291,7 @@ function gByEmp() {
 const roomCode = (h, n) => `SKN/R${h === 'a' ? 'A' : 'W'}${n}`;
 function gParse(txt) {
   const t = String(txt || '').trim().toUpperCase(); let m;
-  if ((m = t.match(/^SKN\/([EQN])([0-9A-Z]{1,12})(?:-(\d{1,3}))?$/))) return { k: m[1], v: m[2], n: +(m[3] || 1) };
+  if ((m = t.match(/^SKN\/([EQN])([0-9A-Z]{1,12})(?:-(\d{1,3})?(?:T([0-9A-Z]{3}))?)?$/))) return { k: m[1], v: m[2], n: +(m[3] || 1), t: m[4] ? parseInt(m[4], 36) : 0 };
   if ((m = t.match(/^SKN\/R([WA])(\d{1,4})$/))) return { k: 'R', h: m[1].toLowerCase(), n: +m[2] };
   const d = idNorm(t); return /^[12]\d{9}$/.test(d) && t.replace(/\D/g, '').length === t.length ? { k: 'I', v: d } : null;   // the barcode on an iqama
 }
@@ -3307,7 +3326,7 @@ function gReapply() { for (const e of G.q) gApply(e); for (const c of G.cq) for 
 function gData(d) {       // every full load of the tables brings the gate with it
   if (!d.gate || !d.gate.on) { G.info = null; return; }
   const off = d.gate.t - Date.now(); G.off = Math.abs(off) > 20000 ? off : 0;
-  G.info = d.gate; G.role = d.role || 'm'; G.ver = d.gate.ver; G.since = d.gate.t; gDeadSet(d.gate.dead || []);
+  G.info = d.gate; G.role = d.role || 'm'; G.ver = d.gate.ver; G.since = d.gate.t; gDeadSet(d.gate.dead || []); gTempSet(d.gate.temps || []);
   G.seen = new Map((d.gate.seen || []).map(v => [String(v[0]), gRow(v)])); gReapply();
   if (!G.open && (G.role === 'g' || G.keep)) { G.keep = false; setTimeout(() => gOpen(), 0); }
   if (G.q.length || G.cq.length) gFlushSoon();
@@ -3315,7 +3334,7 @@ function gData(d) {       // every full load of the tables brings the gate with 
 function gMerge(r) {
   if (!r || !r.on) return;
   for (const v of r.seen || []) { const n = gRow(v), o = G.seen.get(n.key); if (!o || Math.max(n.ts, n.seen, n.chgTs) >= Math.max(o.ts, o.seen, o.chgTs)) G.seen.set(n.key, n); }
-  gDeadSet(r.dead);
+  gDeadSet(r.dead); gTempSet(r.temps);
   if (r.vis) for (const [k, s] of [...G.seen]) if (s.dir === 'vin' && !r.vis.includes(k)) G.seen.delete(k);
   gReapply();
   const checks = r.checks || G.info.checks; G.info = { ...G.info, ...r, checks }; G.since = r.t;
@@ -3353,19 +3372,19 @@ window.addEventListener('online', () => gFlushSoon(300));
 
 /* ---------- who needs attention ---------- */
 function gFlags() {
-  const out = { unseen: [], back: [], vis: [], n: 0 }; if (!G.info) return out;
+  const out = { unseen: [], back: [], vis: [], tmp: [], n: 0 }; if (!G.info) return out;
   const lim = gNow() - (G.info.days || 3) * 864e5, start = G.info.start || 0, here = new Set(), last = new Map();
   for (const w of S.workers.values()) if (!w.label && w.code === 1) gKeys(w).forEach(k => here.add(k));
   for (const w of S.workers.values()) {
     if (w.label) continue; const s = gSeenOf(w);
-    if (w.code === 1) { const t = Math.max(start, s ? s.seen : 0); if (start && t < lim) out.unseen.push({ w, s, t }); }
+    if (w.code === 1) { if (isTemp(w) && G.temps.has(cardBase(w)) && !tempLive(w)) out.tmp.push(w); const t = Math.max(start, s ? s.seen : 0); if (start && t < lim) out.unseen.push({ w, s, t }); }
     else if (s && s.dir === 'in' && s.ts > s.chgTs && s.ts > gNow() - 14 * 864e5 && !gKeys(w).some(k => here.has(k))) { const k = gKey(w), o = last.get(k); if (!o || (w.ord || 0) > (o.w.ord || 0)) last.set(k, { w, s }); }
   }
   out.back = [...last.values()].sort((a, b) => b.s.ts - a.s.ts);
   out.unseen.sort((a, b) => a.t - b.t || a.w.room - b.w.room);
   out.vis = [...G.seen.values()].filter(s => s.dir === 'vin').sort((a, b) => a.ts - b.ts);
   out.fin = G.role === 'g' ? [] : oldFinals().filter(w => { const s = gSeenOf(w); return s && /^-[اإ]خلاء/.test(s.chg); });      // final exits from the gate, waiting for a yes
-  out.n = out.unseen.length + out.back.length + out.fin.length + out.vis.filter(s => gNow() - s.ts > 12 * 36e5).length;
+  out.n = out.unseen.length + out.back.length + out.fin.length + out.tmp.length + out.vis.filter(s => gNow() - s.ts > 12 * 36e5).length;
   return out;
 }
 let gFlagN = 0, gFlagAt = 0;
@@ -3461,15 +3480,16 @@ function gCode(txt) {
     gBeep('warn'); gTodo(t); gShow(t); return;
   }
   if (hits.length > 1) { gBeep('warn'); openWhich(hits, how); return; }
-  gPass(hits[0], how);
+  gPass(hits[0], how, c.t ? tempState(hits[0], c) : '');
 }
 // The line never stops for one card: whoever needs a second look waits in a short list under the camera.
 function gTodo(t) { const k = t.key || t.code; G.todo = [{ id: gId(), ts: gNow(), ...t }, ...G.todo.filter(x => (x.key || x.code) !== k)].slice(0, 20); }
-function gPass(w, how) {
-  const dir = G.dir, s = gSeenOf(w), now = gNow();
-  if (s && s.dir === dir && now - s.ts < 120000) { gBeep(dir); gShow({ kind: 'dup', dir, w }); return; }
-  const ev = gPush({ dir, how, key: gKey(w), h: w.h, room: w.room, name: displayName(w.name), emp: w.emp, note: w.code === 1 ? '' : 'مسجل خارج السكن' });
+function gPass(w, how, tmp = '') {      // tmp: something about his temporary card. The pass is always saved, and the guard is asked.
+  const dir = G.dir, s = gSeenOf(w), now = gNow(), ask = tmp && w.code === 1 ? { kind: 'temp', tmp, dir, w } : null;
+  if (s && s.dir === dir && now - s.ts < 120000) { if (ask) { gBeep('warn'); gShow(ask); return; } gBeep(dir); gShow({ kind: 'dup', dir, w }); return; }
+  const ev = gPush({ dir, how, key: gKey(w), h: w.h, room: w.room, name: displayName(w.name), emp: w.emp, note: w.code !== 1 ? 'مسجل خارج السكن' : tmp === 'end' ? 'بطاقته المؤقتة انتهت' : '' });
   G.recent.unshift({ id: ev.id, key: ev.key, dir, w: { h: w.h, room: w.room, name: w.name }, ts: ev.ts, out: w.code !== 1 }); G.recent.length = Math.min(G.recent.length, 12);
+  if (ask) { ask.ev = ev; gBeep('warn'); gOdd(ev); gTodo({ kind: 'temp', key: ev.key }); gShow(ask); return; }
   if (w.code === 1) { gBeep(dir); gOdd(ev); gShow({ kind: 'ok', dir, w, ev }); return; }
   gBeep('warn');
   if (dir === 'in' && how !== 'card' && how !== 'iqama') { gShow({ kind: 'back', dir, w, ev }); openBack(w); return; }      // picked by hand: the guard is looking at the screen anyway
@@ -3553,19 +3573,20 @@ function gRes() {
     const head = r.kind === 'dead' ? 'بطاقة ملغية' : 'بطاقة مو معروفة', sub = r.kind === 'dead' ? `${esc(r.name)} · ${esc(r.why)}${r.at ? ` <bdi>${gDay(r.at)}</bdi>` : ''}` : r.name ? `رقمها <b class="num">${esc(r.name)}</b>` : 'صاحبها مو في الجداول';
     gSet('g-res', `<div class="g-r warn stop"><div class="g-rt">${ICON.xcircle}<span class="g-txt"><b>${head}</b><small>${sub}</small></span></div>${why('وقّفه على جنب، وكمّل المسح:', [['g-nocard', 'دوّر عليه'], ['g-new', 'عامل جديد'], ['g-visitor', 'زائر']])}</div>`); return;
   }
-  const w = r.w, ok = r.kind === 'ok' || r.kind === 'dup', word = r.dir === 'in' ? 'دخول' : 'خروج', id = `data-id="${esc(w.id)}"`;
+  const w = r.w, ok = r.kind === 'ok' || r.kind === 'dup', word = r.dir === 'in' ? 'دخول' : 'خروج', id = `data-id="${esc(w.id)}"`, tl = tempLive(w);
   const last = clean(String(w.notes || '').split('|').pop()).slice(0, 60);
-  const sub = r.kind === 'dup' ? 'انسجل من شوي' : r.kind === 'back' ? `مسجل خارج السكن${last ? `: ${last}` : ''}` : r.kind === 'gone' ? 'مسجل خارج السكن من قبل' : gPlace(w.h, w.room);
+  const sub = r.kind === 'dup' ? 'انسجل من شوي' : r.kind === 'back' ? `مسجل خارج السكن${last ? `: ${last}` : ''}` : r.kind === 'gone' ? 'مسجل خارج السكن من قبل' : r.kind === 'temp' ? { end: 'بطاقته المؤقتة انتهت', old: 'هذي بطاقته القديمة', num: 'صار عنده رقم وظيفي' }[r.tmp] : gPlace(w.h, w.room) + (tl ? ` · مؤقتة، ${tempLeft(tl)}` : '');
   const bed = r.kind === 'back' && (x => x && x.available)(roomOf(w.h, w.room));
   gSet('g-res', `<div class="g-r ${ok ? r.dir : 'warn'}" data-id="${r.ev ? r.ev.id : ''}">${r.prev ? `<div class="g-prev">${ICON.check}<span>${esc(gName(r.prev))}</span></div>` : ''}<div class="g-rt">${ok ? ICON.check : ICON.alert}<span class="g-txt"><b>${esc(gName(w))}</b><i dir="ltr">${esc(displayName(w.name))}</i><small>${esc(sub)}</small></span><em>${word}</em></div>
-    ${r.kind === 'ok' && r.dir === 'out' ? why('مو راجع اليوم؟', [['g-left', 'إجازة', 'data-k="vacation"'], ['g-left', 'موقع ثاني', 'data-k="site"'], ['g-left', 'خروج نهائي', 'data-k="final"']]) : ''}
+    ${r.kind === 'temp' ? (r.tmp === 'end' ? why('استلم رقم وظيفي؟', [['g-num', 'نعم، اكتبه', id], ['g-renew', 'لا، جدّد أسبوع', id]]) : why('سلّمه بطاقته الجديدة:', [['g-card', 'اعرض البطاقة', id]])) : ''}
+    ${(r.kind === 'ok' || r.kind === 'temp') && r.dir === 'out' ? why('مو راجع اليوم؟', [['g-left', 'إجازة', 'data-k="vacation"'], ['g-left', 'موقع ثاني', 'data-k="site"'], ['g-left', 'خروج نهائي', 'data-k="final"']]) : ''}
     ${r.kind === 'back' ? why('رجع يسكن معنا؟', [...(bed ? [['g-return', `نعم، غرفته ${w.room}`, id]] : []), ['g-return2', bed ? 'غرفة ثانية' : 'نعم، اختر غرفة', id], ['g-res-x', 'زيارة بس']]) : ''}</div>`);
 }
 function gTodoHtml() {
   if (G.ask) return `<div class="g-ask">${ICON.alert}<span>الجوال على <b>${G.dir === 'in' ? 'دخول' : 'خروج'}</b>، وآخر ناس كانوا ${G.dir === 'in' ? 'داخل' : 'برّا'} من قبل. المفروض <b>${G.dir === 'in' ? 'خروج' : 'دخول'}</b>؟</span><button data-act="g-odd-fix">نعم، صحّحهم</button><button data-act="g-odd-no">لا، كذا صح</button></div>`;
-  if (!G.todo.length) return ''; const K = byKey(); G.todo = G.todo.filter(t => { if (t.kind !== 'back') return true; const w = K.get(t.key); return w && w.code !== 1; }); if (!G.todo.length) return '';
-  const row = t => { const w = t.kind === 'back' ? K.get(t.key) : null, name = w ? gName(w) : t.kind === 'dead' ? t.name : t.name || 'بطاقة', sub = w ? 'مسجل خارج السكن' : t.kind === 'dead' ? 'بطاقة ملغية' : 'بطاقة مو معروفة';
-    return `<div class="g-tr"><span class="g-rn">${esc(name)}</span><small>${sub} · <bdi>${gTime(t.ts)}</bdi></small><button class="small-btn" data-act="${w ? 'g-back' : 'g-nocard'}" data-id="${w ? esc(w.id) : ''}">${w ? 'رجع يسكن؟' : 'دوّر عليه'}</button><button class="icon-btn" data-act="g-todo-x" data-id="${t.id}" aria-label="شيله من القائمة">${ICON.x}</button></div>`; };
+  if (!G.todo.length) return ''; const K = byKey(); G.todo = G.todo.filter(t => { const w = K.get(t.key); return t.kind === 'back' ? w && w.code !== 1 : t.kind === 'temp' ? w && w.code === 1 && isTemp(w) && !tempLive(w) : true; }); if (!G.todo.length) return '';
+  const row = t => { const tm = t.kind === 'temp', w = tm || t.kind === 'back' ? K.get(t.key) : null, name = w ? gName(w) : t.kind === 'dead' ? t.name : t.name || 'بطاقة', sub = tm ? 'بطاقته المؤقتة انتهت' : w ? 'مسجل خارج السكن' : t.kind === 'dead' ? 'بطاقة ملغية' : 'بطاقة مو معروفة';
+    return `<div class="g-tr"><span class="g-rn">${esc(name)}</span><small>${sub} · <bdi>${gTime(t.ts)}</bdi></small><button class="small-btn" data-act="${tm ? 'g-card' : w ? 'g-back' : 'g-nocard'}" data-id="${w ? esc(w.id) : ''}">${tm ? 'استلم رقمه؟' : w ? 'رجع يسكن؟' : 'دوّر عليه'}</button><button class="icon-btn" data-act="g-todo-x" data-id="${t.id}" aria-label="شيله من القائمة">${ICON.x}</button></div>`; };
   return `<div class="g-todo"><b>${ICON.alert}<span>يحتاج مراجعة بعد الزحمة (${G.todo.length})</span></b>${G.todo.slice(0, 4).map(row).join('')}</div>`;
 }
 function gRecent() {
@@ -3654,6 +3675,7 @@ function openAlerts() {
     const sec = (icon, t, n, sub, html) => n ? `<div class="sec-title">${icon}<span>${t} (${n})</span></div><p class="muted" style="margin:-4px 0 8px">${sub}</p><div class="list">${html}</div>` : '';
     const wait = G.info && G.info.start && gNow() - G.info.start < days * 864e5;
     const body = sec(ICON.in, 'دخلوا وهم مسجلين خارج السكن', f.back.length, 'رجعوا، والجدول للحين يقول إنهم برّا. اضغط على الشخص ورجّعه.', f.back.map(x => gRowBtn(x.w, 'g-back', `دخل ${gWhen(x.s.ts)}`)).join(''))
+      + sec(ICON.idcard, 'بطاقات مؤقتة انتهت', f.tmp.length, 'اسألهم: استلموا رقم وظيفي؟ اضغط على الشخص.', f.tmp.map(w => gRowBtn(w, 'g-card', `انتهت ${dayAr(G.temps.get(cardBase(w)).until)}`)).join(''))
       + sec(ICON.help, `ما شفناهم من ${days === 1 ? 'يوم' : days === 2 ? 'يومين' : days + ' أيام'}`, f.unseen.length, 'مسجلين ساكنين، بس بطاقاتهم ما انمسحت. ممكن طلعوا إجازة أو موقع بدون تسجيل.', f.unseen.map(x => gRowBtn(x.w, 'worker', x.s && x.s.seen ? `آخر مرة ${gWhen(x.s.seen)}${x.s.dir === 'out' ? '، طلع' : ''}` : 'ما انمسحت بطاقته أبد')).join(''))
       + sec(ICON.user, 'زوار داخل', f.vis.length, 'اضغط على الزائر إذا طلع.', f.vis.map(s => `<button class="wrow" data-act="g-vout" data-k="${esc(s.key)}"><span class="flag emoji">👤</span><span class="wb"><span class="wn">${esc(s.name || 'زائر')}</span><span class="ws">دخل ${gWhen(s.ts)}${s.room ? ` · يزور غرفة <span class="num">${esc(s.room)}</span>` : ''}</span></span><span class="rbadge">طلع؟</span></button>`).join(''))
       + (f.fin.length ? `<button class="mitem" style="margin-top:14px" data-act="old-final">${ICON.xcircle}<span>خروج نهائي ينتظر موافقتك (${f.fin.length})<small>إذا وافقت ينحذف من الجدول، وبطاقته تنلغي للأبد</small></span></button>` : '')
@@ -3828,14 +3850,18 @@ function gSummary() {
   if (inn.length) L.push('', `🟢 دخلوا يسكنون اليوم (${inn.length}):`, ...inn.map(s => { const w = K.get(s.key); return `• ${gName(w)} — ${gPlace(w.h, w.room)}${s.chg.length > 1 ? ` (${s.chg.slice(1)})` : ''}`; }));
   if (out.length) L.push('', `🔴 طلعوا اليوم (${out.length}):`, ...out.map(s => `• ${gName({ name: s.name })} — ${s.chg.slice(1) || 'خروج'}`));
   if (t[0] || t[1]) L.push('', `🚪 البوابة اليوم: ${t[0]} دخول · ${t[1]} خروج${t[2] ? ` · ${t[2]} زوار` : ''}`);
+  if (f.tmp.length) L.push('', `🪪 بطاقاتهم المؤقتة انتهت، اسألوهم عن الرقم الوظيفي (${f.tmp.length}): ${f.tmp.slice(0, 20).map(w => `${gName(w)} (${gPlace(w.h, w.room)})`).join('، ')}${f.tmp.length > 20 ? '…' : ''}`);
   if (f.unseen.length) L.push('', `👀 ما شفناهم من ${G.info.days} أيام (${f.unseen.length}): ${f.unseen.slice(0, 20).map(x => `${gName(x.w)} (${gPlace(x.w.h, x.w.room)})`).join('، ')}${f.unseen.length > 20 ? '…' : ''}`);
   return L;
 }
 
 /* ---------- cards, door stickers and a gate sign, on plain A4 ---------- */
-const cardHtml = w => `<div class="pc" style="--hc:${w.h === 'a' ? '#3b4c9b' : '#0c6b63'}"><div class="pc-b"><b>${H[w.h].name}</b><span>بطاقة ساكن</span></div>
-  <div class="pc-m">${qrSvg(cardCode(w))}<div class="pc-t"><b class="pc-a">${esc(gName(w))}</b><span class="pc-e" dir="ltr">${esc(displayName(w.name))}</span><span class="pc-n">${idNorm(w.emp) ? `<small>الرقم الوظيفي</small><b class="num">${esc(w.emp)}</b>` : '<small>بدون رقم وظيفي</small>'}</span></div></div>
-  <div class="pc-f"><span>امسحها كل ما تدخل أو تطلع</span><span dir="ltr">Scan it every time, in and out</span><i class="num">${w.room}</i></div></div>`;
+const cardCol = w => tempLive(w) ? '#9a5b00' : w.h === 'a' ? '#3b4c9b' : '#0c6b63', dayNum = n => { const d = new Date(n * 864e5 + 324e5); return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`; };
+const cardHtml = w => { const t = tempLive(w); return `<div class="pc" style="--hc:${cardCol(w)}"><div class="pc-b"><b>${H[w.h].name}</b><span>${t ? 'بطاقة مؤقتة' : 'بطاقة ساكن'}</span></div>
+  <div class="pc-m">${qrSvg(cardCode(w))}<div class="pc-t"><b class="pc-a">${esc(gName(w))}</b><span class="pc-e" dir="ltr">${esc(displayName(w.name))}</span><span class="pc-n">${t ? `<small>تنتهي ${WDAY[new Date(t.until * 864e5 + 324e5).getDay()]}</small><b class="num">${dayNum(t.until)}</b>` : idNorm(w.emp) ? `<small>الرقم الوظيفي</small><b class="num">${esc(w.emp)}</b>` : '<small>بدون رقم وظيفي</small>'}</span></div></div>
+  <div class="pc-f"><span>امسحها كل ما تدخل أو تطلع</span><span dir="ltr">Scan it every time, in and out</span><i class="num">${w.room}</i></div></div>`; };
+// On a phone screen the code is big, so the resident can take a picture of it.
+const cardBig = w => { const t = tempLive(w); return `<div class="pb" style="--hc:${cardCol(w)}"><b class="pb-h">${t ? 'بطاقة مؤقتة' : H[w.h].name}</b>${qrSvg(cardCode(w))}<b class="pb-a">${esc(gName(w))}</b><span dir="ltr">${esc(displayName(w.name))}</span>${t ? `<b class="pb-n">تنتهي ${WDAY[new Date(t.until * 864e5 + 324e5).getDay()]} <bdi>${dayNum(t.until)}</bdi></b>` : idNorm(w.emp) ? `<b class="pb-n num">${esc(w.emp)}</b>` : ''}</div>`; };
 const doorHtml = r => `<div class="ps" style="--hc:${r.h === 'a' ? '#3b4c9b' : '#0c6b63'}"><small>${H[r.h].name}</small><b class="num">${r.n}</b>${qrSvg(roomCode(r.h, r.n))}<span>ملصق التفتيش. لا تشيله</span></div>`;
 const GATE_SIGN = [['ar', 'rtl', 'امسح بطاقتك كل مرة تدخل أو تطلع', 'حتى لو ما معك شنطة'], ['ur', 'rtl', 'ہر بار اندر آتے اور باہر جاتے وقت اپنا کارڈ اسکین کروائیں', 'چاہے سامان نہ ہو'], ['hi', 'ltr', 'हर बार अंदर आते और बाहर जाते समय अपना कार्ड स्कैन करवाएँ', 'भले ही सामान न हो'], ['en', 'ltr', 'Scan your card every time you go in or out', 'Even without bags'], ['ne', 'ltr', 'हरेक पटक भित्र आउँदा र बाहिर जाँदा आफ्नो कार्ड स्क्यान गराउनुहोस्', 'झोला नभए पनि'], ['bn', 'ltr', 'প্রতিবার ভেতরে ঢোকা ও বাইরে যাওয়ার সময় আপনার কার্ড স্ক্যান করান', 'ব্যাগ না থাকলেও']];
 const signHtml = () => `<div class="pg sign"><div class="sg-t">${ICON.qr}<b>IN&nbsp;&nbsp;⇄&nbsp;&nbsp;OUT</b></div>${GATE_SIGN.map(([l, d, a, b]) => `<div class="sg" lang="${l}" dir="${d}"><b>${a}</b><span>${b}</span></div>`).join('')}</div>`;
@@ -3844,27 +3870,47 @@ const printPeople = f => { const had = new Set(); return ['w', 'a'].flatMap(h =>
 const needsCard = w => { const s = gSeenOf(w), d = G.dead.get(cardBase(w)); return !(s && s.seen && (!d || s.seen > d.ts)); };      // new here, or his last card was cancelled
 function writtenTwice() { const m = new Map(); for (const w of S.workers.values()) if (!w.label && w.code === 1) { const c = cardCode(w); m.has(c) ? m.get(c).push(w) : m.set(c, [w]); } return [...m.values()].filter(l => l.length > 1); }
 const printRooms = () => ['w', 'a'].flatMap(h => rooms(h)).filter(r => !r.util && !r.phantom);
+// What was printed is remembered, so later only the new cards come out: new residents, new job numbers, and replaced cards.
+const printedSet = () => new Set(String((G.info && G.info.printed) || '').split(' ').filter(Boolean)), printedOn = () => !!G.info && G.info.printed != null && G.role !== 'g';
+const notPrinted = () => { const had = printedSet(); return had.size ? printPeople(w => !isTemp(w) && !had.has(cardCode(w).slice(4))) : []; };
+async function markPrinted() {
+  const now = new Set(printPeople(w => !isTemp(w)).map(w => cardCode(w).slice(4))), list = [...new Set([...printedSet(), ...(G.prn || [])])].filter(c => now.has(c));
+  if (await gSettings({ printed: list }, 'تمام. المرة الجاية يطلعون لك الجدد لحالهم.')) closePrint();
+}
 const pagesOf = (list, n, cls, one) => { let s = ''; for (let i = 0; i < list.length; i += n) s += `<div class="pg ${cls}">${list.slice(i, i + n).map(one).join('')}</div>`; return s; };
 function openPrintMenu() {
-  const all = printPeople(), never = printPeople(needsCard), twice = writtenTwice(), rs = printRooms(), n = (k, d) => Math.ceil(k / d), pp = k => k === 1 ? 'ورقة وحدة' : k === 2 ? 'ورقتين' : k <= 10 ? `${k} ورقات` : `${k} ورقة`;
+  const all = printPeople(), tmps = all.filter(isTemp), fresh = notPrinted(), hadSome = printedSet().size > 0, never = printPeople(needsCard), twice = writtenTwice(), rs = printRooms(), n = (k, d) => Math.ceil(k / d), pp = k => k === 1 ? 'ورقة وحدة' : k === 2 ? 'ورقتين' : k <= 10 ? `${k} ورقات` : `${k} ورقة`;
   const it = (k, icon, t, s) => `<button class="mitem" data-act="g-print-go" data-k="${k}">${icon}<span>${t}<small>${s}</small></span></button>`;
   Sheets.push({ render: () => ({ title: `${ICON.print}بطاقات وملصقات`, body: `<p class="muted" style="margin-top:0">ورق A4 عادي، وأي طابعة. مرتبة حسب الغرف عشان التوزيع أسهل. ما فيها رقم الإقامة.</p><div class="hint" style="margin:0 0 12px">${ICON.qr}<span>الموقع يسوّي الرموز بنفسه: <b class="num">${all.length}</b> ساكن، <b class="num">${new Set(all.map(cardCode)).size}</b> رمز مختلف. ما فيه رمز مكرر.</span></div>${twice.map(l => `<div class="warnbox" style="margin-bottom:12px">${ICON.alert}<span><b>${esc(gName(l[0]))}</b> مكتوب في مكانين: ${l.map(w => gPlace(w.h, w.room)).join('، ')}. له بطاقة وحدة، بس صحّح الجدول.</span></div>`).join('')}<div class="menu">
+    ${fresh.length ? it('new', ICON.plus, `الجدد: ما انطبعت بطاقاتهم (${fresh.length})`, `${pp(n(fresh.length, 10))} · ساكن جديد، أو رقم وظيفي جديد، أو بدل ضايع`) : hadSome ? `<div class="hint" style="margin:0">${ICON.check}<span>ما فيه بطاقات جديدة تحتاج طباعة.</span></div>` : ''}
     ${it('all', ICON.idcard, 'بطاقات كل السكان', `${all.length} بطاقة · ${pp(n(all.length, 10))}`)}
     ${it('w', ICON.idcard, 'بطاقات سكن العمال', `${all.filter(w => w.h === 'w').length} بطاقة`)}${it('a', ICON.idcard, 'بطاقات السكن الإداري', `${all.filter(w => w.h === 'a').length} بطاقة`)}
+    ${tmps.length ? it('temp', ICON.history, 'بطاقات مؤقتة', `${tmps.length} بدون رقم وظيفي · ${pp(n(tmps.length, 10))}`) : ''}
     ${G.info.start && never.length && never.length < all.length ? it('never', ICON.idcard, 'اللي ما انمسحت بطاقتهم أبد', `${never.length} بطاقة · للجدد، واللي ما استلموا، واللي انلغت بطاقتهم`) : ''}
     ${it('doors', ICON.door, 'ملصقات أبواب الغرف', `${rs.length} ملصق · ${pp(n(rs.length, 12))}`)}${it('sign', ICON.note, 'لوحة للبوابة بست لغات', 'ورقة وحدة: امسح بطاقتك كل مرة')}</div>
-    <div class="hint">${ICON.info}<span>بطاقة شخص واحد: افتح صفحته واضغط «البطاقة». تقدر ترسلها له بالواتساب ويمسحها من جواله، بدون طباعة.</span></div>` }) });
+    <div class="hint">${ICON.info}<span>البطاقة بمقاس بطاقة البنك. قصها وحطها في حافظة بلاستيك جاهزة. بطاقة شخص واحد: افتح صفحته واضغط «البطاقة».</span></div>` }) });
 }
-function openPrint(html) {
+// Prints a list of people. Whoever has no job number gets his temporary card first; the ones that ended wait for the guard's question.
+async function printCards(list) {
+  const need = list.filter(w => isTemp(w) && !G.temps.has(cardBase(w))); if (need.length && !(await giveTemps(need))) return;
+  const late = list.filter(w => isTemp(w) && !tempLive(w)), L = list.filter(w => !late.includes(w));
+  if (!L.length) { toast('بطاقاتهم المؤقتة انتهت. اسألهم عن الرقم الوظيفي أول.'); return; }
+  openPrint(pagesOf(L, 10, 'cards', cardHtml), L.filter(w => !isTemp(w)).map(w => cardCode(w).slice(4))); if (late.length) toast(`${late.length} ما طلعوا: بطاقاتهم المؤقتة انتهت. اسألهم عن الرقم الوظيفي أول.`);
+}
+function closePrint() { document.body.classList.remove('printing'); $('#print').innerHTML = ''; G.prn = null; }
+function openPrint(html, codes) {
   Sheets.closeAll(); let el = $('#print'); if (!el) { el = document.createElement('div'); el.id = 'print'; document.body.append(el); }
-  el.innerHTML = `<div class="pt"><button class="big neutral" data-act="g-print-now">${ICON.print}<span>طباعة</span></button><button class="big ghost" data-act="g-print-x">${ICON.x}<span>رجوع</span></button><small>اختر ورق A4 والحجم 100%، وبعد الطباعة قص على الخط المنقط.</small></div><div class="pgs">${html}</div>`;
-  document.body.classList.add('printing'); window.scrollTo(0, 0);
+  el.innerHTML = `<div class="pt"><button class="big neutral" data-act="g-print-now">${ICON.print}<span>طباعة</span></button><button class="big ghost" data-act="g-print-x">${ICON.x}<span>رجوع</span></button><small>اختر ورق A4 والحجم 100%، وبعد الطباعة قص على الخط المنقط.</small></div>${codes && codes.length && printedOn() ? `<div class="pt pt-ask" hidden><b>انطبعت كلها تمام؟</b><button class="big neutral" data-act="g-print-ok">${ICON.check}<span>نعم، علّمها مطبوعة</span></button><button class="big ghost" data-act="g-print-again"><span>لا</span></button></div>` : ''}<div class="pgs">${html}</div>`;
+  G.prn = codes || null; document.body.classList.add('printing'); window.scrollTo(0, 0);
 }
 function openCard(id) {
   if (!S.workers.get(id)) return; const st = { sure: false };
-  Sheets.push({ state: st, render: () => {
-    const w = S.workers.get(id); if (!w) return { title: `${ICON.idcard}البطاقة`, body: '' }; const n = cardCopy(cardBase(w));
-    return { title: `${ICON.idcard}البطاقة`, body: `<div class="card-view">${cardHtml(w)}</div><p class="muted center">${n > 1 ? `هذي بطاقته رقم <b class="num">${n}</b>. اللي قبلها ملغية وما تشتغل.<br>` : ''}أرسلها له بالواتساب ويمسحها من جواله، أو اطبعها.</p>
+  Sheets.push({ state: st, card: id, render: () => {
+    const w = S.workers.get(id); if (!w) return { title: `${ICON.idcard}البطاقة`, body: '' }; const n = cardCopy(cardBase(w)), tl = tempLive(w), old = isTemp(w) && G.temps.get(cardBase(w));
+    if (isTemp(w) && !tl) return { title: `${ICON.idcard}البطاقة`, body: `${miniWorker(w)}<div class="warnbox" style="margin-top:12px">${ICON.info}<span>${old ? `بطاقته المؤقتة انتهت ${dayAr(old.until)}.` : 'ما عنده رقم وظيفي للحين.'}</span></div><p class="lead center">استلم رقم وظيفي؟</p>`,
+      foot: `<button class="big go" data-act="g-num" data-id="${esc(id)}">${ICON.hash}<span>نعم، اكتبه</span></button><button class="big ghost" data-act="g-renew" data-id="${esc(id)}">${ICON.history}<span>${old ? 'لا، جدّد أسبوع' : 'لا، بطاقة مؤقتة أسبوعين'}</span></button>` };
+    return { title: `${ICON.idcard}البطاقة`, body: `<div class="card-view">${cardBig(w)}</div><p class="muted center">${n > 1 ? `هذي بطاقته رقم <b class="num">${n}</b>. اللي قبلها ملغية وما تشتغل.<br>` : ''}${tl ? `<b>${tempLeft(tl)}</b>، وبعدها الجوال يسأل عن رقمه الوظيفي.<br>` : ''}خلّيه يصوّرها بجواله، أو أرسلها له بالواتساب، أو اطبعها.</p>
+      ${tl ? `<button class="big ghost" style="width:100%;margin-bottom:10px" data-act="g-num" data-id="${esc(id)}">${ICON.hash}<span>استلم رقمه الوظيفي؟ اكتبه</span></button>` : ''}
       ${G.info && G.info.cards && G.role !== 'g' ? `<button class="big ${st.sure ? 'out' : 'ghost'}" style="width:100%" data-act="g-card-lost" data-id="${esc(id)}">${ICON.xcircle}<span>${st.sure ? 'متأكد؟ القديمة ما عاد تشتغل أبد' : 'ضاعت؟ ألغها وسوّ جديدة'}</span></button>` : ''}`, foot: `<button class="big go" data-act="g-card-send" data-id="${esc(id)}">${ICON.send}<span>أرسلها له</span></button><button class="big ghost" data-act="g-card-print" data-id="${esc(id)}">${ICON.print}<span>طباعة</span></button>`, footCls: 'two' };
   } });
 }
@@ -3877,10 +3923,10 @@ async function loseCard(id) {
 async function cardPng(w) {
   const c = document.createElement('canvas'); c.width = 900; c.height = 1080; const x = c.getContext('2d'), F1 = '"Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif';
   try { await document.fonts.ready; } catch (e) { /* use what is there */ }
-  x.fillStyle = '#fff'; x.fillRect(0, 0, 900, 1080); x.fillStyle = w.h === 'a' ? '#3b4c9b' : '#0c6b63'; x.fillRect(0, 0, 900, 110); x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = `700 46px ${F1}`; x.direction = 'rtl'; x.fillText(H[w.h].name, 450, 72);
+  x.fillStyle = '#fff'; x.fillRect(0, 0, 900, 1080); x.fillStyle = cardCol(w); x.fillRect(0, 0, 900, 110); x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = `700 46px ${F1}`; x.direction = 'rtl'; const tl = tempLive(w); x.fillText(tl ? 'بطاقة مؤقتة' : H[w.h].name, 450, 72);
   const m = qrMatrix(cardCode(w)), k = 28, x0 = 450 - 21 * k / 2, y0 = 170; x.fillStyle = '#000'; m.forEach((r, y) => r.forEach((on, i) => { if (on) x.fillRect(x0 + i * k, y0 + y * k, k, k); }));
   const fit = (t, y, size, dir) => { x.direction = dir; let s = size; do { x.font = `700 ${s}px ${F1}`; s -= 2; } while (x.measureText(t).width > 820 && s > 20); x.fillText(t, 450, y); };
-  x.fillStyle = '#16222a'; fit(gName(w), 850, 58, 'rtl'); x.fillStyle = '#56656c'; fit(displayName(w.name), 910, 36, 'ltr'); if (idNorm(w.emp)) { x.fillStyle = '#16222a'; fit(String(w.emp), 990, 56, 'ltr'); }
+  x.fillStyle = '#16222a'; fit(gName(w), 850, 58, 'rtl'); x.fillStyle = '#56656c'; fit(displayName(w.name), 910, 36, 'ltr'); if (tl) { x.fillStyle = '#9a5b00'; fit(`تنتهي ${WDAY[new Date(tl.until * 864e5 + 324e5).getDay()]} ${dayNum(tl.until)}`, 985, 46, 'rtl'); } else if (idNorm(w.emp)) { x.fillStyle = '#16222a'; fit(String(w.emp), 990, 56, 'ltr'); }
   x.fillStyle = '#56656c'; fit('امسحها كل ما تدخل أو تطلع', 1048, 30, 'rtl');
   return new Promise(ok => c.toBlob(ok, 'image/png'));
 }
@@ -3889,6 +3935,49 @@ async function sendCard(id) {
   if (canShareFile(f)) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
   saveFile(f); toast('نزلت صورة البطاقة. أرسلها له بالواتساب.');
 }
+
+/* ---------- residents without a job number: temporary cards, and the number when it comes ---------- */
+async function giveTemps(list) {      // the server decides: two weeks for the first card, one week for the next ones
+  busy(true, 'جاري إصدار البطاقة…');
+  try { for (let i = 0; i < list.length; i += 50) { const r = await call('temp', { cards: list.slice(i, i + 50).map(w => ({ card: cardBase(w), name: displayName(w.name), h: w.h, room: w.room })) }); gTempSet(r.temps); } return true; }
+  catch (e) { toast(errText(e)); return false; } finally { busy(false); }
+}
+async function renewTemp(id) {
+  const w = S.workers.get(id); if (!w || S.busy || !(await giveTemps([w]))) return;
+  G.res = null; const t = Sheets.top(); if (t && t.spec.card === id) Sheets.redraw(); else openCard(id); gRender(); toast(`بطاقة جديدة، ${tempLeft(tempLive(w) || { until: 0 })}`);
+}
+// Someone else already has this number. An old row of the same person does not count.
+const numberOf = (n, w) => (gByEmp().get(n) || []).find(x => x !== w && gOther(x, w));
+function openNumber(id) {
+  let v = ''; const len = {}; for (const x of S.workers.values()) { const n = idNorm(x.emp).length; if (n) len[n] = (len[n] || 0) + 1; } const usual = +(Object.entries(len).sort((a, b) => b[1] - a[1])[0] || [4])[0];
+  Sheets.push({ keepScroll: true, render: () => {
+    const w = S.workers.get(id); if (!w) return { title: '', body: '' }; const t = v && numberOf(idNorm(v), w);
+    return {
+      title: `${ICON.hash}الرقم الوظيفي`,
+      body: `${miniWorker(w)}<div class="kp-label" style="margin-top:12px">${ICON.hash}اكتب رقمه الوظيفي</div><div class="kp-show" aria-live="polite">${v ? esc(v) : '<span class="ph">– – – –</span>'}</div>
+        ${t ? `<div class="warnbox" style="margin-top:12px">${ICON.alert}<span>هذا الرقم مسجل لـ <b>${esc(gName(t))}</b>، ${gPlace(t.h, t.room)}. تأكد من الرقم.</span></div>` : v.length > 2 && v.length !== usual ? `<div class="hint">${ICON.info}<span>أغلب الأرقام الوظيفية <b class="num">${usual}</b> أرقام. تأكد منه.</span></div>` : ''}`,
+      footCls: 'g-keys', foot: `<div class="kp-keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button class="key" data-act="g-kp" data-k="${n}">${n}</button>`).join('')}<button class="key del" data-act="g-kp" data-k="del" aria-label="مسح رقم">⌫</button><button class="key" data-act="g-kp" data-k="0">0</button><button class="key ok" data-act="g-kp" data-k="ok" aria-label="حفظ">${ICON.check}</button></div>`,
+    };
+  }, key: k => { if (k === 'ok') { saveNumber(id, v); return; } v = k === 'del' ? v.slice(0, -1) : v.length < 8 ? v + k : v; Sheets.redraw(); } });
+}
+async function saveNumber(id, v) {
+  const w = S.workers.get(id), n = idNorm(v); if (!w || S.busy) return;
+  if (n.length < 2) { toast('اكتب الرقم الوظيفي أول'); return; } if (numberOf(n, w)) { toast('هذا الرقم لشخص ثاني'); return; }
+  S.busy = true; busy(true, 'جاري الحفظ…');
+  try {
+    const r = await call('num', { h: w.h, row: w.row, sig: w.sig, emp: n, card: cardBase(w) }); setData(r.data); G.res = null; Sheets.closeAll(); openCard(id); gRender();
+    toastUndo('انحفظ رقمه. هذي بطاقته الجديدة.', { act: 'num', undo: r.undo });
+  } catch (e) { toast(e && e.code === 'dupnum' ? 'هذا الرقم لشخص ثاني' : errText(e)); } finally { S.busy = false; busy(false); }
+}
+// Right after a new resident is saved, his card is on the guard's screen.
+function gDoneCard(res) {
+  if (!G.info || !res || (res.act !== 'add' && res.act !== 'return')) return ''; const a = res.after || {}, same = w => !w.label && w.code === 1 && w.h === a.h && w.room === Number(a.room) && idNorm(w.emp) === idNorm(a.emp) && idNorm(w.iq) === idNorm(a.iq) && displayName(w.name) === displayName(a.name), w = [...S.workers.values()].find(same); if (!w) return '';
+  const id = esc(w.id), tl = tempLive(w);
+  if (res.act === 'return' && !isTemp(w)) return `<div class="g-new"><p class="muted center">بطاقته القديمة ترجع تشتغل. ضاعت؟</p><button class="small-btn" data-act="g-card" data-id="${id}">${ICON.idcard}البطاقة</button></div>`;
+  if (isTemp(w) && !tl) return `<div class="g-new"><button class="big neutral" data-act="g-card" data-id="${id}">${ICON.idcard}<span>بطاقته المؤقتة</span></button></div>`;
+  return `<div class="g-new"><b>${ICON.camera}خلّيه يصوّر بطاقته بجواله</b><div class="card-view">${cardBig(w)}</div>${tl ? `<p class="muted center">مؤقتة لأنه بدون رقم وظيفي. <b>${tempLeft(tl)}</b>.</p>` : ''}<div class="g-new2"><button class="small-btn" data-act="g-card-send" data-id="${id}">${ICON.send}أرسلها له</button><button class="small-btn" data-act="g-card-print" data-id="${id}">${ICON.print}طباعة</button></div></div>`;
+}
+const tempLine = w => { const t = isTemp(w) && w.code === 1 && G.temps.get(cardBase(w)); return !t ? '' : `<div class="g-kv">${ICON.idcard}<span>بطاقة مؤقتة: <b>${tempLive(w) ? tempLeft(t) : `انتهت ${dayAr(t.until)}`}</b>${t.n > 1 ? ` · هذي رقم <b class="num">${t.n}</b>` : ''}</span></div>`; };
 
 /* ---------- buttons ---------- */
 const gWorkerOf = r => { const K = byKey(); return r && r.ev ? K.get(r.ev.key) : r && r.w && S.workers.get(r.w.id); };
@@ -3931,9 +4020,11 @@ const G_ACT = {
   'ck-extra': el => { const w = el.dataset.id ? S.workers.get(el.dataset.id) : null; Sheets.pop(); if (w && w.code === 1 && G.cur && w.h === G.cur.h && w.room === G.cur.n) G.cur.marks[gKey(w)] = 'hand'; else ckExtra(w, 'hand'); gRender(); },
   'ck-save': () => ckSaveRoom(), 'ck-end': () => { if (!Object.keys(G.ck.done).length) { gMode('scan'); return; } G.ck.end = Math.floor(gNow()); ckSave(); gMode('scan'); openCkResults(); }, 'ck-results': () => openCkResults(),
   'ck-re': () => { const R = ckRuns()[0]; if (R) { if (!G.guard) openWho(); ckStart(ckSample(R)); } }, 'ck-share': el => { const R = ckRuns()[+el.dataset.i]; if (R) shareText(ckText(R)); },
-  'g-print': () => openPrintMenu(), 'g-print-go': el => { const k = el.dataset.k; openPrint(k === 'doors' ? pagesOf(printRooms(), 12, 'doors', doorHtml) : k === 'sign' ? signHtml() : pagesOf(printPeople(k === 'never' ? needsCard : k === 'all' ? null : w => w.h === k), 10, 'cards', cardHtml)); },
-  'g-print-now': () => window.print(), 'g-print-x': () => { document.body.classList.remove('printing'); $('#print').innerHTML = ''; },
-  'g-card': el => openCard(el.dataset.id), 'g-card-send': el => sendCard(el.dataset.id), 'g-card-print': el => { const w = S.workers.get(el.dataset.id); if (w) openPrint(pagesOf([w], 10, 'cards', cardHtml)); },
+  'g-print': () => openPrintMenu(), 'g-print-go': el => { const k = el.dataset.k; if (k === 'doors') openPrint(pagesOf(printRooms(), 12, 'doors', doorHtml)); else if (k === 'sign') openPrint(signHtml()); else printCards(k === 'new' ? notPrinted() : printPeople(k === 'never' ? needsCard : k === 'temp' ? isTemp : k === 'all' ? null : w => w.h === k)); },
+  'g-print-now': () => { window.print(); const a = $('#print .pt-ask'); if (a) { a.hidden = false; $('#print .pt').hidden = true; } }, 'g-print-x': () => closePrint(),
+  'g-print-ok': () => markPrinted(), 'g-print-again': () => { $('#print .pt-ask').hidden = true; $('#print .pt').hidden = false; },
+  'g-num': el => openNumber(el.dataset.id), 'g-renew': el => renewTemp(el.dataset.id),
+  'g-card': el => openCard(el.dataset.id), 'g-card-send': el => sendCard(el.dataset.id), 'g-card-print': el => { const w = S.workers.get(el.dataset.id); if (w) printCards([w]); },
 };
 document.addEventListener('keydown', ev => { const t = Sheets.top(); if (!t || !t.spec.key || /INPUT|TEXTAREA/.test(ev.target.tagName)) return; if (/^\d$/.test(ev.key)) t.spec.key(ev.key); else if (ev.key === 'Backspace') t.spec.key('del'); else return; ev.preventDefault(); });
 
@@ -4156,7 +4247,7 @@ const idle = () => document.visibilityState === 'visible' && !G.open && !F && !P
 setInterval(() => { if (idle()) loadAll(true); }, 60000);
 document.addEventListener('visibilitychange', () => { if (idle()) loadAll(true); });
 easyInit();
-window.__app = { S, rooms, totals, bedsRows, workersOf, localParse, parseBeds, extraBeds, findMatches, natSummary, arName, eg, screenSpeech, homeSpeech, EASY, buildXlsx, StyleBook, cmpDetect, cmpRowsOf, get CMP() { return CMP; }, G, CAM, gFlags, gCode, gKey, gSeenOf, cardCode, cardBase, gParse, roomCode, summaryText, ckPlan, qrMatrix };
+window.__app = { S, rooms, totals, bedsRows, workersOf, localParse, parseBeds, extraBeds, findMatches, natSummary, arName, eg, screenSpeech, homeSpeech, EASY, buildXlsx, StyleBook, cmpDetect, cmpRowsOf, get CMP() { return CMP; }, G, CAM, gFlags, gCode, gKey, gSeenOf, cardCode, cardBase, gParse, roomCode, summaryText, ckPlan, qrMatrix, tempLive, notPrinted };
 boot();
 </script>
 </body>
