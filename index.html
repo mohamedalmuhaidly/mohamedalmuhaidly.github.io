@@ -359,6 +359,102 @@ html.big .cmp-d,html.big .cmp-alert,html.big .cmp-tile .cmp-l{font-size:16px}
 .cmp .wrow.sel .tickbox{background:var(--in);border-color:var(--in)}
 .cmp .wrow.unsel .tickbox{border-color:var(--idle)}
 .cmp .wrow.unsel .tickbox .ic{visibility:hidden}
+/* ---------- the gate ---------- */
+/* One job on this screen: point the phone at a card. The direction is the colour of the whole screen, so nobody scans the wrong way without seeing it. */
+#gate{position:fixed;inset:0;z-index:12;background:var(--bg);display:flex;flex-direction:column;max-width:640px;margin:0 auto;height:100dvh;--gc:var(--in);--gs:var(--in-soft)}
+#gate.d-out{--gc:var(--out);--gs:var(--out-soft)}
+#gate.g-list,#gate.g-room{--gc:var(--accent);--gs:var(--idle-soft)}
+#g-head{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--surface);border-bottom:1px solid var(--line)}
+.g-who{display:flex;align-items:center;gap:8px;flex:1;min-width:0;border:0;background:transparent;font-weight:700;font-size:16px;text-align:start;min-height:46px;padding:0}
+.g-who .ic{color:var(--accent);width:26px;height:26px}
+.g-who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-net{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700;white-space:nowrap;color:var(--muted)}
+.g-net .ic{width:16px;height:16px}.g-net.ok{color:var(--in)}.g-net.off{color:var(--warn);background:var(--warn-soft);padding:5px 10px;border-radius:999px}
+#g-dirs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px 0}
+#g-dirs:empty{display:none}
+.g-dir{display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--muted);font-family:var(--font-display);font-weight:700;font-size:21px}
+.g-dir .ic{width:28px;height:28px}
+.g-dir.in.on{background:var(--in);border-color:var(--in);color:#fff}.g-dir.out.on{background:var(--out);border-color:var(--out);color:#fff}
+.g-cam{position:relative;margin:10px 12px 0;border-radius:20px;overflow:hidden;background:#0b1214;flex:1 1 300px;min-height:230px;border:4px solid var(--gc)}
+.g-list .g-cam,.g-room .g-cam{flex:0 0 172px;min-height:172px}
+.g-cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.g-frame{position:absolute;inset:0;margin:auto;width:min(58%,230px);aspect-ratio:1;border-radius:22px;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 0 0 999px rgba(0,0,0,.18);pointer-events:none}
+.g-list .g-frame,.g-room .g-frame{width:120px}
+.g-err{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;padding:18px;background:var(--surface);color:var(--ink)}
+.g-err .ic{width:34px;height:34px;color:var(--muted)}.g-err .small-btn .ic{width:18px;height:18px}.g-err b{font-size:18px}.g-err span{color:var(--muted);font-size:14.5px;max-width:32ch}.g-err .spin{margin:0 auto 4px;width:40px;height:40px}
+#g-tools{position:absolute;top:8px;inset-inline-end:8px;display:grid;gap:8px}
+#g-tools .icon-btn{background:rgba(11,18,20,.55);color:#fff;border-color:rgba(255,255,255,.35)}#g-tools .icon-btn.on{background:#fff;color:#0b1214}
+#g-res{position:absolute;inset-inline:8px;bottom:8px}
+.g-r{border-radius:16px;color:#fff;box-shadow:0 8px 26px rgba(0,0,0,.35);animation:gpop .18s ease-out;overflow:hidden}
+@keyframes gpop{from{transform:translateY(14px);opacity:0}}
+.g-r.in{background:#17713d}.g-r.out{background:#a93622}.g-r.warn{background:#8a5700}.g-r.note{background:#24343b}
+.g-rt{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.g-rt>.ic{width:40px;height:40px;stroke-width:3}
+.g-r.note .g-rt>.ic{width:26px;height:26px;stroke-width:2}
+.g-txt{flex:1;min-width:0;display:grid}
+.g-txt b{font-family:var(--font-display);font-size:23px;line-height:1.25}.g-r.note .g-txt b{font-size:16.5px;font-weight:600}
+.g-txt i{font-style:normal;font-size:14px;opacity:.9;text-align:right}.g-txt small{font-size:15px;font-weight:600}
+.g-rt em{font-style:normal;font-family:var(--font-display);font-weight:700;font-size:18px;background:rgba(255,255,255,.18);border-radius:10px;padding:4px 12px}
+.g-why{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 14px 12px}
+.g-why span{font-weight:700;font-size:15px;flex-basis:100%}
+.g-why button{flex:1;min-height:46px;border-radius:12px;border:0;background:#fff;color:#7d2716;font-weight:700;font-size:15px;padding:0 8px;white-space:nowrap}
+#g-body{flex:0 1 auto;overflow:auto;padding:10px 12px;-webkit-overflow-scrolling:touch}
+.g-scan #g-body{max-height:34dvh}.g-list #g-body,.g-room #g-body{flex:1 1 0}
+.g-count{display:flex;align-items:center;gap:16px;font-size:14.5px;color:var(--muted);flex-wrap:wrap}.g-count span{display:inline-flex;align-items:center;gap:5px}.g-count b{color:var(--ink);font-size:18px}.g-count .ic{width:18px;height:18px}.g-count small{margin-inline-start:auto}
+.g-hint{display:flex;gap:10px;align-items:center;color:var(--muted);margin:10px 0 0;font-size:15px}.g-hint .ic{width:30px;height:30px;color:var(--accent)}
+.g-rec{margin-top:6px}
+.g-row{display:grid;grid-template-columns:auto 1fr auto;column-gap:10px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line)}
+.g-row>.ic{grid-row:1/3;width:22px;height:22px}.g-row.in>.ic{color:var(--in)}.g-row.out>.ic{color:var(--out)}
+.g-rn{font-weight:700}.g-row small{grid-column:2;color:var(--muted);font-size:13px}.g-row .small-btn{grid-column:3;grid-row:1/3}
+#g-bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
+#g-bar button{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:15.5px;padding:0 6px}
+#g-bar button.go{background:var(--accent);border-color:transparent;color:#fff}#g-bar button:disabled{opacity:.5}
+#g-bar .ic{width:22px;height:22px}
+.g-badge{position:absolute;top:-7px;inset-inline-end:-3px;min-width:24px;height:24px;border-radius:12px;background:var(--out);color:#fff;font-size:13px;display:grid;place-items:center;padding:0 6px}
+body.guard header.top,body.guard main,body.guard nav.bar{display:none}
+.g-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.g-strip button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:74px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:15px;box-shadow:var(--shadow)}
+.g-strip .ic{width:26px;height:26px;color:var(--accent)}
+.g-stat .g-big{display:flex;align-items:baseline;gap:10px}.g-stat .g-big b{font-size:38px;font-family:var(--font-display);line-height:1.1}.g-stat p{margin:6px 0 0;font-size:14px}
+.g-bars{display:flex;align-items:flex-end;gap:8px;margin-top:12px}.g-bars div{flex:1;max-width:64px;display:grid;justify-items:center;gap:2px}.g-bars i{width:100%;background:var(--accent);border-radius:6px 6px 0 0}.g-bars b{font-size:13px}.g-bars small{font-size:11.5px;color:var(--muted)}
+.g-step .stepper{margin-inline-start:auto}.g-step .stepper button{width:40px;height:40px}
+.g-seg{display:grid;grid-template-columns:repeat(3,1fr)}
+.g-kv{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:14.5px}
+.ck-h{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:15px}.ck-h>b{font-family:var(--font-display);font-size:21px}.ck-h>span:last-child{margin-inline-start:auto}
+.ck-door{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:13.5px;color:var(--warn)}.ck-door .ic{width:18px;height:18px}.ck-door.ok{color:var(--in)}
+.ck-n{font-family:var(--font-display);font-weight:700;font-size:24px;min-width:46px;text-align:center}.ck-t{font-weight:700;display:block}
+.ck-r.did{background:var(--in-soft);border-color:transparent}.ck-ok{color:var(--in)}.ck-w{color:var(--warn)}
+.ck-p{padding:8px 10px;flex-wrap:nowrap}.ck-p.card,.ck-p.hand{background:var(--in-soft)}.ck-p.gone{background:var(--out-soft);opacity:1}.ck-p.extra{background:var(--warn-soft)}
+.ck-b{display:grid;justify-items:center;align-content:center;gap:1px;min-width:58px;min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:12px;padding:2px 6px;white-space:nowrap}.ck-b .ic{width:20px;height:20px}
+.ck-b.y.on{background:var(--in);border-color:var(--in);color:#fff}.ck-b.n.on{background:var(--out);border-color:var(--out);color:#fff}
+.sh-foot.g-keys .kp-keys{margin-top:0;gap:8px}.sh-foot.g-keys .key{min-height:54px;font-size:25px}
+.card-view{display:grid;place-items:center;overflow:auto;padding:4px 0}
+/* cards and stickers on paper */
+.pc,.ps,.pg{color:#16222a;-webkit-print-color-adjust:exact;print-color-adjust:exact;direction:rtl}
+.pc{width:85mm;height:54mm;box-sizing:border-box;background:#fff;border:.25mm dashed #9aa7ab;display:flex;flex-direction:column;overflow:hidden;font-family:var(--font-body)}
+.pc-b{background:var(--hc);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:1.3mm 3.5mm;font-size:3.7mm;line-height:1.35}.pc-b span{font-size:3mm;opacity:.92}
+.pc-m{flex:1;display:flex;align-items:center;gap:2mm;padding:0 3mm 0 1mm;min-height:0}
+.pc .qr{width:35mm;height:35mm;flex:none}
+.pc-t{flex:1;min-width:0;display:grid;gap:.6mm}.pc-a{font-family:var(--font-display);font-size:5.1mm;line-height:1.25;overflow-wrap:anywhere}.pc-e{font-size:3.3mm;color:#4b5a61;line-height:1.2;text-align:right;overflow-wrap:anywhere}
+.pc-n{display:flex;flex-direction:column;margin-top:.8mm}.pc-n small{font-size:2.7mm;color:#4b5a61}.pc-n b{font-size:6.4mm;line-height:1.1;text-align:right}
+.pc-f{display:flex;align-items:center;gap:2mm;justify-content:space-between;border-top:.2mm solid #d2dad5;padding:.9mm 3mm;font-size:2.55mm;color:#4b5a61}.pc-f i{font-style:normal;font-weight:700}
+.ps{width:60mm;height:68mm;box-sizing:border-box;border:.25mm dashed #9aa7ab;display:grid;justify-items:center;align-content:center;background:#fff;font-family:var(--font-body)}
+.ps small{font-size:4mm;font-weight:700;color:var(--hc)}.ps b{font-size:12.5mm;line-height:1.05}.ps .qr{width:37mm;height:37mm}.ps span{font-size:2.8mm;color:#4b5a61}
+.pg{width:210mm;height:296mm;box-sizing:border-box;background:#fff;margin:0 auto;display:grid;align-content:start;justify-content:center;overflow:hidden;break-after:page}
+.pg:last-child{break-after:auto}
+.pg.cards{grid-template-columns:85mm 85mm;grid-auto-rows:54mm;padding-top:13mm}
+.pg.doors{grid-template-columns:repeat(3,60mm);grid-auto-rows:68mm;padding-top:12mm}
+.pg.sign{align-content:space-evenly;justify-content:stretch;padding:14mm 16mm;text-align:center}
+.sg-t{display:flex;align-items:center;justify-content:center;gap:8mm;color:#0c6b63}.sg-t .ic{width:34mm;height:34mm;stroke-width:1.6}.sg-t b{font-size:19mm;font-family:var(--font-display);direction:ltr}
+.sg{border-top:.4mm solid #d2dad5;padding-top:4mm}.sg b{display:block;font-size:8.8mm;line-height:1.35;text-wrap:balance}.sg span{font-size:5.6mm;color:#4b5a61}
+#print{display:none}
+body.printing>*:not(#print){display:none!important}body.printing{background:#fff}
+body.printing #print{display:block}
+.pt{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;background:var(--surface);border-bottom:1px solid var(--line)}.pt small{grid-column:1/-1;color:var(--muted);text-align:center}.pt .big{min-height:54px;font-size:18px}
+@media screen{.pgs{background:var(--line);padding:12px 0;overflow:auto}.pgs .pg{margin-bottom:12px}}
+@media screen and (max-width:820px){.pgs{zoom:.44}}
+@page{size:A4;margin:0}
+@media print{.pt{display:none!important}body.printing{background:#fff}.pgs{zoom:1;background:none;padding:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -369,6 +465,11 @@ html.big .cmp-d,html.big .cmp-alert,html.big .cmp-tile .cmp-l{font-size:16px}
   <button class="big in" data-act="startAdd" id="btn-in"><span class="bi"></span><span>دخول</span></button>
   <button class="big out" data-act="startExit" id="btn-out"><span class="bi"></span><span>خروج</span></button>
 </div></nav>
+<section id="gate" aria-label="البوابة" hidden>
+  <div id="g-head"></div><div id="g-dirs"></div>
+  <div class="g-cam"><video id="g-video" playsinline muted></video><div class="g-frame" aria-hidden="true"></div><div id="g-msg"></div><div id="g-tools"></div><div id="g-res" aria-live="assertive"></div></div>
+  <div id="g-body"></div><div id="g-bar"></div>
+</section>
 <div id="sheets"></div>
 <div id="toast" aria-live="polite"></div>
 <div id="busy" hidden><div class="b"><div class="spin"></div><div id="busy-t">لحظة…</div></div></div>
@@ -425,6 +526,11 @@ const ICON = (() => {
     info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
     lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
     send: '<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
+    qr: '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+    torch: '<path d="M8 2h8v4l-2 4v10a2 2 0 0 1-4 0V10L8 6z"/><path d="M8 6h8"/>',
+    flip: '<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/>',
+    print: '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
   };
   const o = {};
   for (const k in p) o[k] = `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p[k]}</svg>`;
@@ -720,7 +826,7 @@ async function gsRun(req) {
   throw { code: r.err, message: r.msg };
 }
 async function call(op, payload = {}) {
-  try { return await gsRun({ op, pin: getPin(), ...payload }); }
+  try { return await gsRun({ op, pin: getPin(), by: G.guard || undefined, ...payload }); }
   catch (e) {
     if (e && (e.code === 'badpin' || e.code === 'nopin')) { setPin(''); if (!PIN) openPin('enter'); }
     if (e && e.code === 'changed') loadAll(true);
@@ -732,7 +838,7 @@ function setData(d) {
   S.rooms = { w: (d.rooms && d.rooms.w) || null, a: (d.rooms && d.rooms.a) || null };
   S.workers = new Map((d.workers || []).map(w => [w.id, w]));
   if (d.url) S.url = d.url;
-  S.ready = true; S.stale = false; changed();
+  S.ready = true; S.stale = false; gData(d); changed();
 }
 async function loadAll(quiet) {
   try { const r = await call('load'); setData(r.data); }
@@ -1952,7 +2058,7 @@ function homeSpeech() {
   return parts.join(' ');
 }
 function screenSpeech() {
-  const top = Sheets.top(); if (!top) return homeSpeech();
+  const top = Sheets.top(); if (!top) return G.open ? gSpeech() : homeSpeech();
   const el = top.el, tx = x => (x && x.innerText || '').replace(/\s+/g, ' ').trim(), parts = [];
   parts.push(tx(el.querySelector('.sh-head h2')));
   const body = el.querySelector('.sh-body');
@@ -2334,6 +2440,7 @@ function summaryText() {
     } else L.push('🛏️ ما فيه غرف فيها مكان');
     if (t.over) L.push(`⚠️ زيادة عن السراير: ${t.over}`);
   }
+  L.push(...gSummary());
   const miss = ['w', 'a'].reduce((a, h) => a + rooms(h).reduce((b, r) => b + r.miss, 0), 0);
   const vd = vacationsDue().length;
   if (miss || vd) L.push('');
@@ -2365,7 +2472,7 @@ function changed() {
   requestAnimationFrame(() => { renderQueued = false; render(); });
 }
 function render() {
-  renderTop(); renderMain();
+  renderTop(); renderMain(); gRender();
   $('#bar').hidden = !(S.ready && S.mode === 'gs' && hasData());
   if ($('#send-top')) $('#send-top').hidden = !(S.ready && S.mode === 'gs' && hasData());
   Sheets.refresh();
@@ -2439,7 +2546,8 @@ function renderMain() {
   let list = rooms(S.h);
   if (S.onlyFree) list = list.filter(r => r.available);
   if (S.onlyMiss) list = list.filter(r => r.miss);
-  main.innerHTML = list.length ? `<div class="grid">${list.map(r => roomTile(r)).join('')}</div>` : `<div class="empty-note">${S.onlyMiss ? 'ما فيه بيانات ناقصة' : S.onlyFree ? 'ما فيه غرف فيها مكان' : 'ما فيه غرف'} في ${H[S.h].name}.</div>`;
+  const strip = G.info && !S.onlyFree && !S.onlyMiss ? (() => { const n = gFlags().n; return `<div class="g-strip"><button data-act="g-open">${ICON.qr}<span>البوابة</span></button><button data-act="g-alerts">${ICON.alert}<span>تنبيهات</span>${n ? `<b class="g-badge num">${n}</b>` : ''}</button><button data-act="g-check">${ICON.door}<span>تفتيش الغرف</span></button></div>`; })() : '';
+  main.innerHTML = strip + (list.length ? `<div class="grid">${list.map(r => roomTile(r)).join('')}</div>` : `<div class="empty-note">${S.onlyMiss ? 'ما فيه بيانات ناقصة' : S.onlyFree ? 'ما فيه غرف فيها مكان' : 'ما فيه غرف'} في ${H[S.h].name}.</div>`);
 }
 function emptyView() {
   return `<div class="card" style="margin-top:12px">
@@ -2584,6 +2692,7 @@ const STEP = {
           ${fld('dept', ICON.layers, 'القسم', esc(d.dept), false)}
           ${W ? fld('car', ICON.car, 'السيارة', carText(d.car, d.model), false) : ''}
         </div></div>
+        ${d.iq && !/^[12]\d{9}$/.test(idNorm(d.iq)) ? `<div class="warnbox">${ICON.alert}<span>رقم الإقامة لازم 10 أرقام ويبدأ بـ 1 أو 2. المكتوب <b class="num">${idNorm(d.iq).length}</b> أرقام. راجعه من البطاقة.</span></div>` : ''}
         ${(d.emp || d.iq || d.name) && (!d.emp || !d.iq) ? `<div class="hint">${ICON.info}<span>تقدر تكمّل بدون ${!d.emp && !d.iq ? 'الرقم الوظيفي والإقامة' : !d.emp ? 'الرقم الوظيفي' : 'رقم الإقامة'}. بتطلع علامة <span class="qb">؟</span> على غرفته لين تكمّلها.</span></div>` : ''}`,
       foot: `${!m && !d.name ? `<p class="muted center" style="margin:0 0 8px">${ICON.alert} اكتب اسم العامل أول (اضغط على خانة الاسم)</p>` : ''}<button class="big neutral" data-act="to-room" ${(!d.emp && !d.iq && !d.name) || (!m && !d.name) ? 'disabled' : ''}>${ICON.door}<span>${m && m.code === 1 ? 'اختر الغرفة الجديدة' : 'اختر الغرفة'}</span></button>`,
     };
@@ -2654,7 +2763,7 @@ const STEP = {
     const w = F.w;
     return {
       steps: stepsDots(4, 2),
-      body: `${miniWorker(w)}<p class="lead">وين راح؟</p><div class="tiles">${REASONS.map(r => `<button class="tile out ${F.reason === r.k ? 'sel' : ''}" data-act="pick-reason" data-k="${r.k}">${ICON[r.icon]}<span>${r.ar}</span>${r.sub ? `<small>${r.sub}</small>` : ''}</button>`).join('')}</div>`,
+      body: `${miniWorker(w)}<p class="lead">وين راح؟</p><div class="tiles">${REASONS.map(r => `<button class="tile out ${F.reason === r.k ? 'sel' : ''}" data-act="pick-reason" data-k="${r.k}">${ICON[r.icon]}<span>${r.ar}</span>${r.sub ? `<small>${G.role === 'g' ? 'خروج نهائي' : r.sub}</small>` : ''}</button>`).join('')}</div>`,
     };
   },
   site() {
@@ -2674,8 +2783,8 @@ const STEP = {
         steps: stepsDots(4, 3),
         body: `<div class="confirm">${miniWorker(w)}<div class="arrow">${ICON.back}</div>
           <div class="bigroom" style="border-color:var(--out)">${ICON[rs.icon]}<b style="font-size:20px">${rs.ar}${F.site ? ` — ${esc(F.site)}` : ''}</b>${F.ret ? `<span class="muted">ترجع قبل <span class="num">${esc(F.ret)}</span></span>` : ''}</div>
-          <p class="muted" style="margin:0">${F.reason === 'final' ? `ينحذف من الجدول نهائياً، ويصير سريره في غرفة <b class="num">${w.room}</b> فاضي.` : `ينشال من غرفة <b class="num">${w.room}</b> ويصير سريره فاضي.`}</p></div>`,
-        foot: `<button class="big out" data-act="save">${F.reason === 'final' ? ICON.xcircle : ICON.check}<span>${F.reason === 'final' ? 'حذف من الجدول' : 'تسجيل الخروج'}</span></button>`,
+          <p class="muted" style="margin:0">${F.reason === 'final' && G.role === 'g' ? `ينشال من غرفة <b class="num">${w.room}</b>، والمشرف يراجعه ويحذفه من الجدول.` : F.reason === 'final' ? `ينحذف من الجدول نهائياً، ويصير سريره في غرفة <b class="num">${w.room}</b> فاضي.` : `ينشال من غرفة <b class="num">${w.room}</b> ويصير سريره فاضي.`}</p></div>`,
+        foot: `<button class="big out" data-act="save">${F.reason === 'final' ? ICON.xcircle : ICON.check}<span>${F.reason === 'final' && G.role !== 'g' ? 'حذف من الجدول' : 'تسجيل الخروج'}</span></button>`,
       };
     }
     const r = roomOf(F.h, F.room); const d = F.d || {}; const w = F.w;
@@ -2695,11 +2804,11 @@ const STEP = {
     const a = res && res.after;
     return {
       body: `<div class="done"><div class="okmark ${exit ? 'out' : ''}">${ICON.check}</div>
-        <div class="lead">${exit ? (F.reason === 'final' ? 'انحذف من الجدول' : 'تم تسجيل الخروج') : 'تم الحفظ'}</div>
+        <div class="lead">${exit ? (F.reason === 'final' && G.role !== 'g' ? 'انحذف من الجدول' : 'تم تسجيل الخروج') : 'تم الحفظ'}</div>
         ${a ? `<div class="big-n">${exit ? 'السرير صار فاضي في غرفة' : 'غرفة'} <span class="num">${a.room}</span></div><div class="muted">${H[a.h].name}</div>` : ''}
         ${res ? `<button class="small-btn" data-act="undo-last">${ICON.undo}تراجع</button>` : ''}</div>`,
       foot: more ? `<button class="big neutral" data-act="next-q">${ICON.user}<span>العامل التالي (<span class="num">${F.qi + 2}</span> من <span class="num">${F.queue.length}</span>)</span></button>`
-        : `<button class="big ghost" data-act="closeAll">${ICON.home}<span>رجوع للغرف</span></button>`,
+        : `<button class="big ghost" data-act="closeAll">${G.open ? ICON.qr : ICON.home}<span>${G.open ? 'رجوع للبوابة' : 'رجوع للغرف'}</span></button>`,
     };
   },
   error() {
@@ -2811,7 +2920,7 @@ async function saveMulti() {
     for (let i = 0; i < list.length; i++) {
       busy(true, `جاري الحفظ… ${i + 1} من ${list.length}`);
       const cur = [...S.workers.values()].find(x => x.h === list[i].h && x.sig && x.sig === list[i].sig) || S.workers.get(list[i].id) || list[i];   // rows may have moved after a delete
-      try { const r = await saveExit(cur, F.reason, F.site, F.ret); if (r) done.push(r); } catch (e) { console.warn('multi', e); failed++; }
+      try { const r = await saveExit(cur, F.reason, F.site, F.ret); if (r) { done.push(r); gLeft(cur, F.reason, F.site, F.ret); } } catch (e) { console.warn('multi', e); failed++; }
     }
   } finally { busy(false); if (F) F.saving = false; }
   if (!F) return;
@@ -2827,7 +2936,7 @@ async function flowSave() {
     else if (F.kind === 'move' || F.kind === 'return') res = F.kind === 'move' ? await saveMove(F.w, F.h, F.room) : await saveAdd({ ...blankDraft(), match: F.w }, F.h, F.room);
     else res = await saveAdd(F.d, F.h, F.room);
     if (!res) { toast('العامل ساكن في هذي الغرفة من قبل'); Sheets.pop(); return; }
-    F.res = res; chime();
+    F.res = res; chime(); gFlowDone(F, res);
     go('done');
   } catch (e) { console.warn(e); toast(errText(e)); }
   finally { busy(false); if (F) F.saving = false; }
@@ -2845,13 +2954,13 @@ function openRoom(h, n) {
       <span><b class="num">${r.p}</b> ساكن · <b class="num">${r.cap}</b> سرير${r.free ? ` · <b class="num" style="color:var(--in)">${r.free}</b> فاضي` : ''}</span>
       <span class="muted" dir="ltr">${esc(r.beds || '—')}</span></div>`;
     const notes = [r.blocked ? 'ممنوع التسكين' : '', r.note, r.phantom ? 'هذي الغرفة مو موجودة في جدول السراير' : '', r.over ? `فيها ${r.over} زيادة عن عدد السراير` : ''].filter(Boolean);
-    const editBtn = S.canWrite ? `<button class="small-btn" data-act="room-edit" data-h="${h}" data-n="${n}">${ICON.edit}تعديل الغرفة</button>` : '';
+    const editBtn = S.canWrite && G.role !== 'g' ? `<button class="small-btn" data-act="room-edit" data-h="${h}" data-n="${n}">${ICON.edit}تعديل الغرفة</button>` : '';
     return {
       title: `${ICON.door}غرفة <span class="num">${n}</span> <span class="muted" style="font-size:15px">${H[h].name}</span>`,
       body: `<div class="center" style="display:grid;justify-items:center;gap:8px">${cap}</div>
         ${notes.length ? `<div class="warnbox">${ICON.info}<span>${notes.map(esc).join(' · ')}</span></div>` : ''}
         ${r.wasUtil ? `<div class="warnbox">${ICON.alert}<span>هذي كانت «${esc(r.wasUtil.extra || 'غرفة خدمات')}» وصار فيها ساكنين. حدّد عدد السراير من «تعديل الغرفة».</span></div>` : ''}
-        ${r.util && S.canWrite ? `<button class="big neutral" style="width:100%;margin:12px 0 0" data-act="room-edit" data-h="${h}" data-n="${n}" data-conv="1">${ICON.bed}<span>صارت غرفة سكن؟ حوّلها</span></button>` : ''}
+        ${r.util && S.canWrite && G.role !== 'g' ? `<button class="big neutral" style="width:100%;margin:12px 0 0" data-act="room-edit" data-h="${h}" data-n="${n}" data-conv="1">${ICON.bed}<span>صارت غرفة سكن؟ حوّلها</span></button>` : ''}
         ${r.labels.length ? `<div class="banner info">${ICON.wrench}<div>${r.labels.map(l => esc(l.name || l.notes)).join(' · ')}</div></div>` : ''}
         <div class="sec-title">${ICON.user}الساكنين الحين (<span class="num">${r.p}</span>)</div>
         <div class="list">${r.present.map(w => workerRow(w)).join('') || '<div class="empty-note">الغرفة فاضية.</div>'}</div>
@@ -2885,7 +2994,8 @@ function openWorker(id) {
           ${row(ICON.note, 'ملاحظات', esc(w.notes))}
         </div>
         ${vacEnd(w) ? `<div class="warnbox" style="margin-top:10px">${ICON.plane}<span>إجازته تنتهي <b class="num">${dmy(vacEnd(w))}</b>${vacEnd(w) <= new Date() ? '، وما رجع للحين' : ''}.</span></div>` : ''}
-        ${S.canWrite ? `<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="small-btn" data-act="w-edit" data-id="${esc(id)}">${ICON.edit}تعديل البيانات</button>${w.code !== 1 ? `<button class="small-btn danger" data-act="w-del" data-id="${esc(id)}">${ICON.xcircle}حذف من الجدول</button>` : ''}</div>` : ''}</div>`,
+        ${G.info ? (() => { const s = gSeenOf(w), t = s && Math.max(s.ts, s.seen); return `<div class="g-kv">${ICON.shield}<span>${t ? `آخر مرة على البوابة: <b>${s.dir === 'out' ? 'خروج' : 'موجود'} ${gWhen(s.dir === 'out' ? s.ts : t)}</b>${s.by ? ` · <span data-raw>${esc(s.by)}</span>` : ''}` : 'ما انمسحت بطاقته أبد'}</span></div><div class="g-kv">${w.code === 1 ? `<button class="small-btn" data-act="g-card" data-id="${esc(id)}">${ICON.idcard}البطاقة</button><button class="small-btn" data-act="g-seen" data-id="${esc(id)}">${ICON.check}شفته، موجود</button>` : ''}</div>`; })() : ''}
+        ${S.canWrite && G.role !== 'g' ? `<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="small-btn" data-act="w-edit" data-id="${esc(id)}">${ICON.edit}تعديل البيانات</button>${w.code !== 1 ? `<button class="small-btn danger" data-act="w-del" data-id="${esc(id)}">${ICON.xcircle}حذف من الجدول</button>` : ''}</div>` : ''}</div>`,
       foot: acts, footCls: w.code === 1 ? 'two' : '',
     };
   } });
@@ -2950,6 +3060,7 @@ function openMenu() {
   Sheets.push({ render: () => ({
     title: `${ICON.menu}القائمة`,
     body: `<div class="menu">
+      ${G.info ? `<button class="mitem" data-act="g-admin">${ICON.shield}<span>إعدادات البوابة<small>البطاقات والملصقات، رمز الحراس، نتائج التفتيش</small></span></button>` : ''}
       <button class="mitem" data-act="tables">${ICON.table}<span>عرض الجداول<small>جدول العمال وجدول السراير</small></span></button>
       <button class="mitem" data-act="send-xlsx">${ICON.send}<span>إرسال الإكسل<small>ملف واحد فيه الجداول الأربعة محدّثة، ترسله في القروب</small></span></button>
       <button class="mitem" data-act="sum-open">${ICON.note}<span>ملخص للقروب<small>رسالة جاهزة فيها الأعداد والغرف اللي فيها مكان</small></span></button>
@@ -3025,6 +3136,668 @@ function chime() {
   } catch (e) { /* sound is optional */ }
 }
 
+/* A small QR maker for our own short codes (size 21×21): strongest correction when the code fits. */
+const QR_AL = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:';
+const QR_GF = (() => { const e = [], l = []; let x = 1; for (let i = 0; i < 255; i++) { e[i] = x; l[x] = i; x <<= 1; if (x & 256) x ^= 285; } return { e, l }; })();
+function qrEcc(data, n) {
+  const mul = (a, b) => a && b ? QR_GF.e[(QR_GF.l[a] + QR_GF.l[b]) % 255] : 0;
+  let g = [1]; for (let i = 0; i < n; i++) { const p = new Array(g.length + 1).fill(0); g.forEach((c, k) => { p[k] ^= c; p[k + 1] ^= mul(c, QR_GF.e[i]); }); g = p; }
+  const r = [...data, ...new Array(n).fill(0)];
+  for (let i = 0; i < data.length; i++) { const f = r[i]; if (f) g.forEach((c, k) => { r[i + k] ^= mul(c, f); }); }
+  return r.slice(data.length);
+}
+const QR_CACHE = new Map();
+function qrMatrix(text) {
+  if (QR_CACHE.has(text)) return QR_CACHE.get(text);
+  const N = 21, lvl = text.length <= 10 ? { nd: 9, bits: 2 } : { nd: 13, bits: 3 };   // H, else Q
+  if (text.length > 16 || [...text].some(c => QR_AL.indexOf(c) < 0)) throw new Error('qr');
+  let b = '0010' + text.length.toString(2).padStart(9, '0');
+  for (let i = 0; i < text.length; i += 2) b += i + 1 < text.length ? (QR_AL.indexOf(text[i]) * 45 + QR_AL.indexOf(text[i + 1])).toString(2).padStart(11, '0') : QR_AL.indexOf(text[i]).toString(2).padStart(6, '0');
+  b += '0'.repeat(Math.min(4, lvl.nd * 8 - b.length)); b += '0'.repeat((8 - b.length % 8) % 8);
+  const data = b.match(/.{8}/g).map(x => parseInt(x, 2)); for (let i = 0; data.length < lvl.nd; i++) data.push(i % 2 ? 17 : 236);
+  const all = [...data, ...qrEcc(data, 26 - lvl.nd)].map(x => x.toString(2).padStart(8, '0')).join('');
+  const m = Array.from({ length: N }, () => new Array(N).fill(null));
+  const finder = (r0, c0) => { for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) { const y = r0 + r, x = c0 + c; if (y < 0 || x < 0 || y >= N || x >= N) continue; const d = Math.max(Math.abs(r - 3), Math.abs(c - 3)); m[y][x] = d !== 2 && d <= 3; } };
+  finder(0, 0); finder(0, 14); finder(14, 0);
+  for (let i = 8; i < 13; i++) m[6][i] = m[i][6] = i % 2 === 0;
+  m[13][8] = true;
+  const isFmt = (r, c) => (r === 8 && (c < 9 || c > 12)) || (c === 8 && (r < 9 || r > 12));
+  const free = []; let up = true;
+  for (let c = 20; c > 0; c -= 2) { if (c === 6) c--; for (let k = 0; k < N; k++) { const r = up ? 20 - k : k; for (const x of [c, c - 1]) if (m[r][x] === null && !isFmt(r, x)) free.push([r, x]); } up = !up; }
+  const MASK = [(r, c) => (r + c) % 2 === 0, r => r % 2 === 0, (r, c) => c % 3 === 0, (r, c) => (r + c) % 3 === 0, (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0, (r, c) => (r * c) % 2 + (r * c) % 3 === 0, (r, c) => ((r * c) % 2 + (r * c) % 3) % 2 === 0, (r, c) => ((r + c) % 2 + (r * c) % 3) % 2 === 0];
+  const make = k => {
+    const q = m.map(r => r.slice()); free.forEach(([r, c], i) => { q[r][c] = (all[i] === '1') !== MASK[k](r, c); });
+    const f0 = (lvl.bits << 3) | k; let d = f0 << 10; for (let i = 4; i >= 0; i--) if (d >> (i + 10) & 1) d ^= 1335 << i;
+    const f = ((f0 << 10) | d) ^ 21522, bit = i => (f >> i & 1) === 1;
+    for (let i = 0; i < 6; i++) q[i][8] = bit(i); q[7][8] = bit(6); q[8][8] = bit(7); q[8][7] = bit(8); for (let i = 9; i < 15; i++) q[8][14 - i] = bit(i);
+    for (let i = 0; i < 8; i++) q[8][20 - i] = bit(i); for (let i = 8; i < 15; i++) q[6 + i][8] = bit(i);
+    q[13][8] = true;
+    return q;
+  };
+  const cost = q => {
+    let p = 0; const line = get => { for (let a = 0; a < N; a++) { let run = 1, s = ''; for (let i = 0; i < N; i++) { s += get(a, i) ? '1' : '0'; if (i && get(a, i) === get(a, i - 1)) { run++; if (run === 5) p += 3; else if (run > 5) p++; } else run = 1; } for (let i = -1; (i = s.indexOf('1011101', i + 1)) >= 0;) if (s.slice(i - 4 < 0 ? 0 : i - 4, i) === '0000' || s.slice(i + 7, i + 11) === '0000') p += 40; } };
+    line((a, i) => q[a][i]); line((a, i) => q[i][a]);
+    let dark = 0; for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) { if (q[r][c]) dark++; if (r && c && q[r][c] === q[r - 1][c] && q[r][c] === q[r][c - 1] && q[r][c] === q[r - 1][c - 1]) p += 3; }
+    return p + Math.floor(Math.abs(dark * 100 / 441 - 50) / 5) * 10;
+  };
+  let best = null, bc = 1e9; for (let k = 0; k < 8; k++) { const q = make(k), c = cost(q); if (c < bc) { bc = c; best = q; } }
+  QR_CACHE.set(text, best); return best;
+}
+function qrSvg(text) {
+  const m = qrMatrix(text); let d = '';
+  m.forEach((row, y) => { for (let x = 0; x < 21; x++) if (row[x]) { let w = 1; while (row[x + w]) w++; d += `M${x + 4} ${y + 4}h${w}v1h-${w}z`; x += w; } });
+  return `<svg class="qr" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="QR"><rect width="29" height="29" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+}
+/* =====================================================================
+   21. The gate: every pass is scanned, who has not been seen, the weekend
+       room check. Keeps working without internet and sends later.
+   ===================================================================== */
+const LS_GQ = 'housing-gate-q-v1', LS_GUARD = 'housing-guard-v1', LS_GSET = 'housing-gate-set-v1', LS_CK = 'housing-check-v1';
+const lsGet = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage may be blocked */ } };
+const G = {
+  info: null, role: 'm', open: false, mode: 'scan',        // mode: scan | list (rooms to check) | room (one room)
+  seen: new Map(), q: [], cq: [], recent: [], off: 0, since: 0, ver: '', html: {},
+  dir: 'in', guard: '', front: false, keep: false, net: true, sending: false, res: null, last: { code: '', t: 0 }, ck: null, cur: null,
+};
+{ const q = lsGet(LS_GQ) || {}; G.q = q.q || []; G.cq = q.c || []; G.guard = lsGet(LS_GUARD) || ''; const s = lsGet(LS_GSET) || {}; G.dir = s.dir === 'out' ? 'out' : 'in'; G.front = !!s.front; G.keep = !!s.open; G.ck = lsGet(LS_CK); }
+const gSaveSet = () => lsSet(LS_GSET, { dir: G.dir, front: G.front, open: G.open });
+const gStore = () => lsSet(LS_GQ, { q: G.q, c: G.cq });
+const gNow = () => Date.now() + G.off;
+const gId = () => Math.floor(gNow()).toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+const WDAY = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+function gTime(ts) { const d = new Date(ts), h = d.getHours(); return `${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${h < 12 ? 'ص' : 'م'}`; }
+function gDay(ts) { const d = new Date(ts), a = new Date(); a.setHours(0, 0, 0, 0); const n = Math.round((a - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5); return n <= 0 ? 'اليوم' : n === 1 ? 'أمس' : n < 7 ? WDAY[d.getDay()] : `${d.getDate()}/${d.getMonth() + 1}`; }
+const gWhen = ts => ts ? `<bdi>${gDay(ts)} ${gTime(ts)}</bdi>` : '';
+const gName = w => arName(w.name) || displayName(w.name) || 'بدون اسم';
+const nRooms = n => n === 1 ? 'غرفة وحدة' : n === 2 ? 'غرفتين' : n <= 10 ? `${n} غرف` : `${n} غرفة`;
+const gPlace = (h, n) => `${h === 'a' ? 'إداري ' : ''}غرفة ${n}`;
+
+/* ---------- cards: what the QR says, and whose it is ---------- */
+function gHash(s) {
+  let a = 0xdeadbeef, b = 0x41c6ce57;
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+  return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36).toUpperCase().padStart(9, '0').slice(-9);
+}
+const NKEY = new Map();
+function nameKey(w) { const n = displayName(w.name); if (!NKEY.has(n)) NKEY.set(n, gHash('nm' + nameToks(n).join('-'))); return NKEY.get(n); }
+const iqKey = w => gHash('iq' + idNorm(w.iq));
+// The tables have a few numbers written for two people. A number only stands for a person when it is his alone.
+function gIx() {
+  if (S.cache.gix) return S.cache.gix; const e = new Map(), q = new Map(), n = new Map(), add = (m, k, v) => { if (!m.has(k)) m.set(k, new Set()); if (v) m.get(k).add(v); };
+  for (const w of S.workers.values()) { if (w.label) continue; const a = idNorm(w.emp), b = idNorm(w.iq); if (a) add(e, a, b); if (b) add(q, b, a); add(n, nameKey(w), a || b || w.id); }
+  return (S.cache.gix = { e, q, n });
+}
+function gKeys(w) {
+  const X = gIx(), e = idNorm(w.emp), q = idNorm(w.iq), one = (m, k) => (m.get(k) || { size: 0 }).size <= 1, k = [];
+  if (e && one(X.e, e)) k.push('e' + e); if (q && one(X.q, q)) k.push('i' + q); if (!k.length && e && q) k.push('x' + e + '-' + q);
+  if (!k.length || one(X.n, nameKey(w))) k.push('n' + nameKey(w)); return k;
+}
+const gKey = w => gKeys(w)[0];
+function gSeenOf(w) { let best = null; for (const k of gKeys(w)) { const s = G.seen.get(k); if (s && (!best || Math.max(s.ts, s.seen) > Math.max(best.ts, best.seen))) best = s; } return best; }
+// The card carries the job number only. No iqama number is printed or readable from it.
+function cardCode(w) {
+  const e = idNorm(w.emp), q = idNorm(w.iq);
+  const twin = e && [...S.workers.values()].some(x => x !== w && !x.label && x.code === 1 && idNorm(x.emp) === e && gKey(x) !== gKey(w));   // two people under one job number
+  if (e && !twin) return 'SKN/E' + e;
+  if (q) return 'SKN/Q' + iqKey(w);
+  return e ? 'SKN/E' + e : 'SKN/N' + nameKey(w);
+}
+const roomCode = (h, n) => `SKN/R${h === 'a' ? 'A' : 'W'}${n}`;
+function gParse(txt) {
+  const t = String(txt || '').trim().toUpperCase(); let m;
+  if ((m = t.match(/^SKN\/([EQN])([0-9A-Z]{1,12})$/))) return { k: m[1], v: m[2] };
+  if ((m = t.match(/^SKN\/R([WA])(\d{1,4})$/))) return { k: 'R', h: m[1].toLowerCase(), n: +m[2] };
+  const d = idNorm(t); return /^[12]\d{9}$/.test(d) && t.replace(/\D/g, '').length === t.length ? { k: 'I', v: d } : null;   // the barcode on an iqama
+}
+function gFind(c) {
+  const f = c.k === 'E' ? w => idNorm(w.emp) === c.v : c.k === 'I' ? w => idNorm(w.iq) === c.v : c.k === 'Q' ? w => idNorm(w.iq) && iqKey(w) === c.v : w => nameKey(w) === c.v;
+  const all = [...S.workers.values()].filter(w => !w.label && f(w)), here = all.filter(w => w.code === 1);
+  let list = here.length ? here : all.sort((a, b) => (b.ord || 0) - (a.ord || 0)).slice(0, 1);
+  if (c.k === 'N' && list.length > 1) { const bare = list.filter(w => !idNorm(w.emp) && !idNorm(w.iq)); if (bare.length) list = bare; }   // this card was made for someone without numbers
+  return list.length > 1 && list.every(w => gKey(w) === gKey(list[0])) ? [list[0]] : list;
+}
+
+/* ---------- what we know about each person ---------- */
+const gRow = v => ({ key: String(v[0]), dir: v[1], ts: +v[2] || 0, seen: +v[3] || 0, by: v[4], h: v[5], room: v[6], name: v[7], emp: v[8], chgTs: +v[9] || 0, chg: String(v[10] || ''), note: v[11] });
+function gApply(e) {      // the same rule the server uses, so the screen is right before the reply comes
+  if (e.dir === 'unk') return false;
+  if (e.dir === 'vout') { G.seen.delete(e.key); return false; }
+  let s = G.seen.get(e.key), missed = false; if (!s) G.seen.set(e.key, s = gRow([e.key]));
+  const newer = e.ts >= s.ts;
+  if (e.dir === 'in' || e.dir === 'out') { if (newer) { missed = s.dir === e.dir && e.ts - s.ts > 120000; s.dir = e.dir; s.ts = e.ts; s.note = e.note || ''; } }
+  else if (e.dir === 'seen') { if (newer && s.dir === 'out') { missed = true; s.dir = 'in'; s.ts = e.ts; } }
+  else if (e.dir === 'left' || e.dir === 'back') { if (newer) { s.dir = e.dir === 'left' ? 'out' : 'in'; s.ts = e.ts; } if (e.ts >= s.chgTs) { s.chgTs = e.ts; s.chg = (e.dir === 'left' ? '-' : '+') + (e.note || ''); } }
+  else if (e.dir === 'fix') { s.dir = e.to; s.ts = e.ts; }
+  else if (e.dir === 'vin') { s.dir = 'vin'; s.ts = e.ts; s.note = e.note || ''; }
+  if (e.dir !== 'left') s.seen = Math.max(s.seen, e.ts);
+  if (newer) Object.assign(s, { by: e.by, h: e.h, room: e.room, name: e.name, emp: e.emp });
+  return missed;
+}
+function gReapply() { for (const e of G.q) gApply(e); for (const c of G.cq) for (const p of [...c.here, ...c.extra]) if (p.key) gApply({ dir: 'seen', key: p.key, ts: c.ts, by: c.by, h: c.h, room: c.room, name: p.name, emp: p.emp }); }
+function gData(d) {       // every full load of the tables brings the gate with it
+  if (!d.gate || !d.gate.on) { G.info = null; return; }
+  const off = d.gate.t - Date.now(); G.off = Math.abs(off) > 20000 ? off : 0;
+  G.info = d.gate; G.role = d.role || 'm'; G.ver = d.gate.ver; G.since = d.gate.t;
+  G.seen = new Map((d.gate.seen || []).map(v => [String(v[0]), gRow(v)])); gReapply();
+  if (!G.open && (G.role === 'g' || G.keep)) { G.keep = false; setTimeout(() => gOpen(), 0); }
+  if (G.q.length || G.cq.length) gFlushSoon();
+}
+function gMerge(r) {
+  if (!r || !r.on) return;
+  for (const v of r.seen || []) { const n = gRow(v), o = G.seen.get(n.key); if (!o || Math.max(n.ts, n.seen, n.chgTs) >= Math.max(o.ts, o.seen, o.chgTs)) G.seen.set(n.key, n); }
+  if (r.vis) for (const [k, s] of [...G.seen]) if (s.dir === 'vin' && !r.vis.includes(k)) G.seen.delete(k);
+  gReapply();
+  const checks = r.checks || G.info.checks; G.info = { ...G.info, ...r, checks }; G.since = r.t;
+}
+
+/* ---------- saving: at once on the phone, then to the sheet in small batches ---------- */
+function gPush(e) {
+  const ev = { id: gId(), ts: Math.floor(gNow()), by: G.guard, how: 'hand', ...e };
+  G.q.push(ev); gStore(); ev.missed = gApply(ev); gFlushSoon(); return ev;
+}
+let gTimer = null;
+function gFlushSoon(ms = 1500) { clearTimeout(gTimer); gTimer = setTimeout(gFlush, ms); }
+async function gFlush() {
+  if (G.sending || !G.info || !getPin()) return;
+  const evs = G.q.slice(0, 100), cks = G.cq.slice(0, 5); G.sending = true; gHead();
+  try {
+    const r = await gsRun({ op: 'gate', pin: getPin(), by: G.guard, since: G.since, events: evs, checks: cks });
+    G.q = G.q.filter(e => !evs.includes(e)); G.cq = G.cq.filter(c => !cks.includes(c)); gStore(); G.net = true;
+    if (cks.length) G.info.checks = [...(G.info.checks || []), ...cks.map(ckLocal)];
+    const fresh = r.ver !== G.ver; gMerge(r); gRender();
+    if (fresh && !F && !IMP && !S.busy) loadAll(true);        // someone changed the tables on another phone
+  } catch (e) {
+    G.net = false;
+    if (e && (e.code === 'badpin' || e.code === 'nopin')) { setPin(''); if (!PIN) openPin('enter'); }
+  } finally { G.sending = false; gHead(); if (G.q.length || G.cq.length) gFlushSoon(G.net ? 600 : 10000); }
+}
+setInterval(() => { if (G.open && G.info && document.visibilityState === 'visible') gFlush(); }, 45000);
+window.addEventListener('online', () => gFlushSoon(300));
+
+/* ---------- who needs attention ---------- */
+function gFlags() {
+  const out = { unseen: [], back: [], vis: [], n: 0 }; if (!G.info) return out;
+  const lim = gNow() - (G.info.days || 3) * 864e5, start = G.info.start || 0, here = new Set(), last = new Map();
+  for (const w of S.workers.values()) if (!w.label && w.code === 1) gKeys(w).forEach(k => here.add(k));
+  for (const w of S.workers.values()) {
+    if (w.label) continue; const s = gSeenOf(w);
+    if (w.code === 1) { const t = Math.max(start, s ? s.seen : 0); if (start && t < lim) out.unseen.push({ w, s, t }); }
+    else if (s && s.dir === 'in' && s.ts > s.chgTs && s.ts > gNow() - 14 * 864e5 && !gKeys(w).some(k => here.has(k))) { const k = gKey(w), o = last.get(k); if (!o || (w.ord || 0) > (o.w.ord || 0)) last.set(k, { w, s }); }
+  }
+  out.back = [...last.values()].sort((a, b) => b.s.ts - a.s.ts);
+  out.unseen.sort((a, b) => a.t - b.t || a.w.room - b.w.room);
+  out.vis = [...G.seen.values()].filter(s => s.dir === 'vin').sort((a, b) => a.ts - b.ts);
+  out.n = out.unseen.length + out.back.length + out.vis.filter(s => gNow() - s.ts > 12 * 36e5).length;
+  return out;
+}
+const gToday = () => { const d = (G.info && G.info.day && G.info.day[isoDay()]) || [0, 0, 0, 0, 0]; const add = [0, 0]; for (const e of G.q) if (e.dir === 'in') add[0]++; else if (e.dir === 'out') add[1]++; return [d[0] + add[0], d[1] + add[1], d[2], d[3], d[4]]; };
+
+/* ---------- the camera ---------- */
+const CAM = { stream: null, run: false, starting: false, det: null, err: '', torch: false, canTorch: false, timer: null, cv: null, lock: null };
+function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('script')); document.head.append(s); }); }
+async function camDetector() {
+  if ('BarcodeDetector' in window) {      // Android has a built-in reader, which also reads the barcode on an iqama
+    try { const f = await BarcodeDetector.getSupportedFormats(); if (f.includes('qr_code')) { const d = new BarcodeDetector({ formats: ['qr_code', 'code_128', 'code_39', 'pdf417'].filter(x => f.includes(x)) }); return async v => { for (const r of await d.detect(v)) if (gParse(r.rawValue)) return r.rawValue; return ''; }; } } catch (e) { /* use our own reader */ }
+  }
+  if (typeof jsQR === 'undefined') await loadScript('jsqr.js');
+  CAM.cv = document.createElement('canvas'); CAM.cv.width = CAM.cv.height = 520; const cx = CAM.cv.getContext('2d', { willReadFrequently: true });
+  return async v => { const w = v.videoWidth, h = v.videoHeight, s = Math.min(w, h) * .94; cx.drawImage(v, (w - s) / 2, (h - s) / 2, s, s, 0, 0, 520, 520); const r = jsQR(cx.getImageData(0, 0, 520, 520).data, 520, 520, { inversionAttempts: 'dontInvert' }); return r ? r.data : ''; };
+}
+async function camStart() {
+  if (CAM.run || CAM.starting || !G.open) return; CAM.starting = true; CAM.err = ''; gCam();
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw { name: 'NotFoundError' };
+    const st = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: G.front ? 'user' : 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+    if (!G.open) { st.getTracks().forEach(t => t.stop()); return; }
+    CAM.stream = st; const v = $('#g-video'); v.srcObject = st; await v.play().catch(() => {});
+    if (!CAM.det) CAM.det = await camDetector();
+    const tr = st.getVideoTracks()[0], cap = tr.getCapabilities ? tr.getCapabilities() : {}; CAM.canTorch = !!cap.torch; CAM.torch = false;
+    CAM.run = true; camTick();
+  } catch (e) { console.warn('camera', e && e.name, e && e.message); CAM.err = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError') ? 'denied' : e && e.message === 'script' ? 'net' : 'none'; camStop(); }
+  finally { CAM.starting = false; gCam(); }
+}
+function camStop() { CAM.run = false; clearTimeout(CAM.timer); if (CAM.stream) CAM.stream.getTracks().forEach(t => t.stop()); CAM.stream = null; const v = $('#g-video'); if (v) v.srcObject = null; }
+async function camTick() {
+  if (!CAM.run) return; const v = $('#g-video'); let wait = 110;
+  if (v && v.readyState >= 2 && !document.hidden && !Sheets.stack.length && $('#busy').hidden) {
+    const t = performance.now(); let code = '';
+    try { code = await CAM.det(v); } catch (e) { /* next frame */ }
+    if (code) gCode(code); wait = Math.max(50, Math.min(280, performance.now() - t));      // a slow phone gets more rest
+  }
+  CAM.timer = setTimeout(camTick, wait);
+}
+async function gAwake() { try { if (G.open && navigator.wakeLock && document.visibilityState === 'visible') CAM.lock = await navigator.wakeLock.request('screen'); } catch (e) { /* the screen may sleep */ } }
+document.addEventListener('visibilitychange', () => {
+  if (!G.open || document.visibilityState !== 'visible') return; gAwake(); gFlushSoon(200);
+  const tr = CAM.stream && CAM.stream.getVideoTracks()[0]; if (!tr || tr.readyState === 'ended') { camStop(); camStart(); }
+});
+function gBeep(k) {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume();
+    const seq = k === 'in' ? [[880, 0, .09], [1320, .1, .14]] : k === 'out' ? [[1320, 0, .09], [880, .1, .14]] : [[300, 0, .2], [300, .28, .2]];
+    for (const [f, at, len] of seq) { const o = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime + at; o.type = k === 'warn' ? 'square' : 'sine'; o.frequency.value = f; o.connect(g); g.connect(audioCtx.destination); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(k === 'warn' ? .12 : .22, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.start(t); o.stop(t + len + .02); }
+  } catch (e) { /* sound is optional */ }
+  try { if (navigator.vibrate) navigator.vibrate(k === 'warn' ? [130, 80, 130] : 60); } catch (e) { /* ignore */ }
+}
+
+/* ---------- one scan ---------- */
+function gCode(txt) {
+  const now = Date.now(); if (txt === G.last.code && now - G.last.t < 3500) { G.last.t = now; return; }      // the same card is still in front of the camera
+  G.last = { code: txt, t: now };
+  const c = gParse(txt); if (!c) { gNote('هذي مو بطاقة السكن'); return; }
+  if (G.mode === 'room' || G.mode === 'list') return ckCode(c);
+  if (c.k === 'R') { gNote(`هذا ملصق ${gPlace(c.h, c.n)}. ينمسح وقت التفتيش.`); return; }
+  const hits = gFind(c), how = c.k === 'I' ? 'iqama' : 'card';
+  if (!hits.length) { gPush({ dir: 'unk', key: '', how, name: '', emp: c.k === 'E' ? c.v : '', note: txt.slice(0, 20) }); gBeep('warn'); openUnknown(c); return; }
+  if (hits.length > 1) { gBeep('warn'); openWhich(hits, how); return; }
+  gPass(hits[0], how);
+}
+function gPass(w, how) {
+  const dir = G.dir, s = gSeenOf(w), now = gNow();
+  if (s && s.dir === dir && now - s.ts < 120000) { gBeep(dir); gShow({ kind: 'dup', dir, w }); return; }
+  const ev = gPush({ dir, how, key: gKey(w), h: w.h, room: w.room, name: displayName(w.name), emp: w.emp, note: w.code === 1 ? '' : 'مسجل خارج السكن' });
+  G.recent.unshift({ id: ev.id, key: ev.key, dir, w: { h: w.h, room: w.room, name: w.name }, ts: ev.ts, out: w.code !== 1 }); G.recent.length = Math.min(G.recent.length, 12);
+  if (w.code === 1) { gBeep(dir); gShow({ kind: 'ok', dir, w, ev }); }
+  else if (dir === 'in') { gBeep('warn'); gShow({ kind: 'back', dir, w, ev }); openBack(w); }
+  else { gBeep('warn'); gShow({ kind: 'gone', dir, w, ev }); }
+}
+let gResT = null;
+function gShow(r) { G.res = r; clearTimeout(gResT); gResT = setTimeout(() => { if (G.res === r) { G.res = null; gRes(); } }, r.kind === 'ok' && r.dir === 'out' ? 9000 : r.kind === 'note' ? 2200 : 4000); gRender(); }
+function gNote(text) { gShow({ kind: 'note', text }); }
+
+/* ---------- the screen ---------- */
+function gSet(id, html) { if (G.html[id] === html) return; G.html[id] = html; const el = document.getElementById(id); if (el) el.innerHTML = html; }
+function gOpen(mode) {
+  if (!G.info) return; G.open = true; G.mode = mode || 'scan'; G.html = {}; gSaveSet(); gRender(); gAwake();
+  camStart();
+  if (!G.guard) openWho();
+}
+function gClose() { G.open = false; G.res = null; camStop(); try { CAM.lock && CAM.lock.release(); } catch (e) { /* ignore */ } gSaveSet(); gRender(); }
+function gMode(m) { G.mode = m; G.res = null; G.last = { code: '', t: 0 }; gRender(); const b = $('#g-body'); if (b) b.scrollTop = 0; if (!CAM.run) camStart(); }
+function gRender() {
+  const el = $('#gate'); if (!el) return;
+  document.body.classList.toggle('guard', G.role === 'g' && !!G.info); el.hidden = !G.open; if (!G.open) return;
+  el.className = `g-${G.mode} d-${G.dir}`; gHead(); gCam(); gRes();
+  if (G.mode === 'scan') { gDirs(); gRecent(); } else { gSet('g-dirs', ''); ckRender(); }
+}
+function gHead() {
+  if (!G.open) return; const n = G.q.length + G.cq.length;
+  const net = !G.net ? `<span class="g-net off">${ICON.alert}<span>بدون نت${n ? ` · <b class="num">${n}</b> تنتظر` : ''}</span></span>` : n ? `<span class="g-net wait"><span>جاري الحفظ…</span></span>` : `<span class="g-net ok">${ICON.check}<span>محفوظ</span></span>`;
+  gSet('g-head', `<button class="g-who" data-act="g-who">${ICON.shield}<span>${esc(G.guard || 'مين الحارس؟')}</span></button>${net}<button class="icon-btn" data-act="g-menu" aria-label="قائمة البوابة">${ICON.menu}</button>${G.role === 'g' ? '' : `<button class="icon-btn" data-act="g-close" aria-label="رجوع للغرف">${ICON.x}</button>`}`);
+}
+function gDirs() {
+  gSet('g-dirs', ['in', 'out'].map(k => `<button class="g-dir ${k} ${G.dir === k ? 'on' : ''}" data-act="g-dir" data-k="${k}" aria-pressed="${G.dir === k}">${ICON[k]}<span>${k === 'in' ? 'دخول' : 'خروج'}</span></button>`).join(''));
+}
+function gCam() {
+  if (!G.open) return; const e = CAM.err;
+  gSet('g-msg', e ? `<div class="g-err">${ICON.camera}<b>${e === 'denied' ? 'الكاميرا مقفلة' : e === 'net' ? 'ما قدرت أجهّز القارئ' : 'ما فيه كاميرا'}</b><span>${e === 'denied' ? 'اسمح للصفحة تستخدم الكاميرا من إعدادات المتصفح، أو سجّل بزر «بدون بطاقة».' : e === 'net' ? 'تأكد من الإنترنت وجرّب مرة ثانية.' : 'سجّل بزر «بدون بطاقة».'}</span><button class="small-btn" data-act="g-cam">${ICON.camera}جرّب مرة ثانية</button></div>`
+    : CAM.run ? '' : '<div class="g-err"><div class="spin"></div><span>جاري فتح الكاميرا…</span></div>');
+  gSet('g-tools', CAM.run ? `${CAM.canTorch ? `<button class="icon-btn ${CAM.torch ? 'on' : ''}" data-act="g-torch" aria-label="الكشاف">${ICON.torch}</button>` : ''}<button class="icon-btn" data-act="g-flip" aria-label="بدّل الكاميرا">${ICON.flip}</button>` : '');
+}
+function gRes() {
+  const r = G.res; if (!r) { gSet('g-res', ''); return; }
+  if (r.kind === 'note') { gSet('g-res', `<div class="g-r note"><div class="g-rt">${ICON.info}<span class="g-txt"><b>${esc(r.text)}</b></span></div></div>`); return; }
+  const w = r.w, ok = r.kind === 'ok' || r.kind === 'dup', word = r.dir === 'in' ? 'دخول' : 'خروج';
+  const sub = r.kind === 'dup' ? 'انسجل من شوي' : r.kind === 'back' ? 'مسجل خارج السكن' : r.kind === 'gone' ? 'مسجل خارج السكن من قبل' : gPlace(w.h, w.room);
+  gSet('g-res', `<div class="g-r ${ok ? r.dir : 'warn'}" data-id="${r.ev ? r.ev.id : ''}"><div class="g-rt">${ok ? ICON.check : ICON.alert}<span class="g-txt"><b>${esc(gName(w))}</b><i dir="ltr">${esc(displayName(w.name))}</i><small>${esc(sub)}</small></span><em>${word}</em></div>
+    ${r.kind === 'ok' && r.dir === 'out' ? `<div class="g-why"><span>مو راجع اليوم؟</span>${[['vacation', 'إجازة'], ['site', 'موقع ثاني'], ['final', 'خروج نهائي']].map(([k, t]) => `<button data-act="g-left" data-k="${k}">${t}</button>`).join('')}</div>` : ''}</div>`);
+}
+function gRecent() {
+  const t = gToday();
+  gSet('g-body', `<div class="g-count"><span>${ICON.in}<b class="num">${t[0]}</b> دخول</span><span>${ICON.out}<b class="num">${t[1]}</b> خروج</span><small>اليوم</small></div>
+    ${window.DEMO ? demoStrip() : ''}
+    ${G.recent.length ? `<div class="g-rec">${G.recent.map((x, i) => `<div class="g-row ${x.dir}">${ICON[x.dir]}<span class="g-rn">${esc(gName(x.w))}</span><small>${gPlace(x.w.h, x.w.room)} · <bdi>${gTime(x.ts)}</bdi></small>${i === 0 ? `<button class="small-btn" data-act="g-flipdir" data-id="${x.id}">${ICON.undo}غلط، اعكسها</button>` : ''}</div>`).join('')}</div>` : `<p class="g-hint">${ICON.qr}<span>اختر «دخول» أو «خروج»، وخلّ العامل يقرّب بطاقته من الكاميرا. الكل يمسح، معه شنطة أو ما معه.</span></p>`}`);
+  const n = gFlags().n;
+  gSet('g-bar', `<button data-act="g-nocard">${ICON.keypad}<span>بدون بطاقة</span></button><button data-act="g-visitor">${ICON.user}<span>زائر</span></button><button data-act="g-alerts">${ICON.alert}<span>تنبيهات</span>${n ? `<b class="g-badge num">${n}</b>` : ''}</button>`);
+}
+function gSpeech() {
+  if (G.mode === 'list') return 'تفتيش الغرف. روح لأول غرفة وامسح الملصق اللي على الباب.';
+  if (G.mode === 'room') return G.cur ? `غرفة ${G.cur.n}. امسح بطاقة كل واحد موجود، واللي مو موجود اضغط مو موجود.` : '';
+  return `البوابة. الحين على ${G.dir === 'in' ? 'دخول' : 'خروج'}. خلّ العامل يقرّب بطاقته من الكاميرا. لو ما معه بطاقة اضغط بدون بطاقة.`;
+}
+
+/* ---------- panels ---------- */
+const gRowBtn = (w, act, extra = '') => `<button class="wrow ${w.code === 1 ? '' : 'gone'}" data-act="${act}" data-id="${esc(w.id)}"><span class="flag emoji">${natFlag(w.nat)}</span><span class="wb"><span class="wn">${esc(displayName(w.name) || '—')}</span><span class="ws"><span class="num">${esc(w.emp || '—')}</span>${extra ? ' · ' + extra : ''}${w.code === 1 ? '' : ' · خارج السكن'}</span></span><span class="rbadge">${w.h === 'a' ? 'إداري ' : ''}<span class="num">${w.room}</span></span></button>`;
+function openWho() {
+  const guards = [...new Set([G.guard, ...[...S.workers.values()].filter(w => !w.label && w.code === 1 && canonJob(w.job) === 'Security').map(gName), ...[...G.seen.values()].map(s => s.by)].filter(Boolean))].slice(0, 12);
+  Sheets.push({ render: () => ({
+    title: `${ICON.shield}مين على البوابة؟`,
+    body: `${guards.length ? `<div class="chooser">${guards.map(n => `<button class="opt ${n === G.guard ? 'sel' : ''}" data-act="g-who-set" data-v="${esc(n)}"><span class="emoji">🛡️</span><span data-raw>${esc(n)}</span></button>`).join('')}</div>` : ''}
+      <div class="form" style="margin-top:16px"><label for="g-name">اسم ثاني<input id="g-name" autocomplete="off" placeholder="اكتب اسم الحارس"></label><button class="big neutral" data-act="g-who-set">${ICON.check}<span>تم</span></button></div>
+      <p class="muted">الاسم ينكتب مع كل حركة. غيّره وقت تبديل الوردية.</p>`,
+  }) });
+}
+function gHits(v) {
+  const n = idNorm(v); if (!n) return []; const out = [];
+  for (const w of S.workers.values()) {
+    if (w.label) continue; const e = idNorm(w.emp), q = idNorm(w.iq); let sc = 0;
+    if (e === n || q === n) sc = 9; else if (n.length <= 3 && w.room === +n) sc = 6; else if (n.length >= 3 && e.startsWith(n)) sc = 4; else if (n.length >= 5 && q.startsWith(n)) sc = 3;
+    if (sc) out.push([sc + (w.code === 1 ? .5 : 0), w]);
+  }
+  const seen = new Set(); return out.sort((a, b) => b[0] - a[0] || a[1].room - b[1].room || byOrd(a[1], b[1])).map(x => x[1]).filter(w => { const k = gKey(w); return seen.has(k) ? false : seen.add(k); }).slice(0, 14);
+}
+function openNoCard(extra) {
+  let v = '';
+  Sheets.push({ keepScroll: true, render: () => {
+    const hits = gHits(v);
+    return {
+      title: extra ? `${ICON.plus}شخص زيادة بالغرفة` : `${G.dir === 'in' ? ICON.in : ICON.out}${G.dir === 'in' ? 'دخول' : 'خروج'} بدون بطاقة`, tone: extra ? '' : G.dir,
+      body: `<div class="kp-label">${ICON.hash}الرقم الوظيفي أو رقم الغرفة</div><div class="kp-show" aria-live="polite">${v ? esc(v) : '<span class="ph">– – – –</span>'}</div>
+        ${hits.length ? `<div class="list" style="margin-top:12px">${hits.map(w => gRowBtn(w, extra ? 'ck-extra' : 'g-pick')).join('')}</div>` : v.length > 2 ? '<div class="empty-note">ما لقيت أحد بهذا الرقم.</div>' : ''}
+        ${extra ? `<button class="big ghost" style="width:100%;margin-top:14px" data-act="ck-extra">${ICON.help}<span>ما عنده رقم</span></button>` : ''}`,
+      footCls: 'g-keys', foot: `<div class="kp-keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button class="key" data-act="g-kp" data-k="${n}">${n}</button>`).join('')}<button class="key del" data-act="g-kp" data-k="del" aria-label="مسح رقم">⌫</button><button class="key" data-act="g-kp" data-k="0">0</button><button class="key" data-act="g-kp" data-k="clr" aria-label="من جديد">${ICON.undo}</button></div>`,
+    };
+  }, key: k => { v = k === 'del' ? v.slice(0, -1) : k === 'clr' ? '' : v.length < 10 ? v + k : v; Sheets.redraw(); } });
+}
+function openWhich(list, how) {
+  Sheets.push({ how, render: () => ({ title: `${ICON.user}مين هو؟`, body: `<p class="lead" style="margin-top:0">الرقم هذا لأكثر من شخص. اختر اللي قدامك:</p><div class="list">${list.map(w => gRowBtn(w, 'g-pick')).join('')}</div>` }) });
+}
+function openUnknown(c) {
+  Sheets.push({ render: () => ({
+    title: `${ICON.alert}بطاقة مو معروفة`,
+    body: `<div class="warnbox">${ICON.alert}<span>صاحب البطاقة هذي مو في الجداول${c.k === 'E' ? `. رقمها <b class="num">${esc(c.v)}</b>` : ''}. ممكن طلع خروج نهائي، أو بياناته تغيّرت.</span></div>
+      <div class="tiles"><button class="tile acc" data-act="g-nocard2">${ICON.keypad}<span>دوّر عليه</span><small>بالرقم أو الغرفة</small></button><button class="tile acc" data-act="g-new">${ICON.plus}<span>عامل جديد</span><small>يسكن هنا</small></button><button class="tile acc wide" data-act="g-visitor2">${ICON.user}<span>زائر</span></button></div>`,
+  }) });
+}
+function openBack(w) {
+  const r = roomOf(w.h, w.room), last = clean(String(w.notes || '').split('|').pop()), okRoom = r && r.available;
+  Sheets.push({ render: () => ({
+    title: `${ICON.in}رجع للسكن؟`, tone: 'in',
+    body: `${miniWorker(w)}<div class="warnbox">${ICON.info}<span>هذا مسجل <b>خارج السكن</b>${last ? `: ${esc(last)}` : ''}</span></div><p class="lead center">رجع يسكن معنا؟</p>
+      ${okRoom ? '' : `<p class="muted center">غرفته القديمة <b class="num">${w.room}</b> ما فيها مكان الحين.</p>`}`,
+    foot: `${okRoom ? `<button class="big in" data-act="g-return" data-id="${esc(w.id)}">${ICON.check}<span>نعم، غرفته <span class="num">${w.room}</span></span></button>` : ''}<button class="big ${okRoom ? 'ghost' : 'in'}" data-act="g-return2" data-id="${esc(w.id)}">${ICON.door}<span>${okRoom ? 'نعم، غرفة ثانية' : 'نعم، اختر غرفة'}</span></button><button class="big ghost" data-act="back">لا، زيارة بس</button>`,
+  }) });
+}
+async function gReturn(w) {
+  busy(true, 'جاري الحفظ…');
+  try { const res = await saveAdd({ ...blankDraft(), match: w }, w.h, w.room); if (res) { gBack(res.after, 'رجع'); gBeep('in'); Sheets.closeAll(); toastUndo(`انحفظ. ${gPlace(w.h, w.room)}`, res); } }
+  catch (e) { console.warn(e); toast(e && e.code === 'net' ? 'ما فيه إنترنت. حركته انحفظت، ورجّعه للجدول بعدين من «تنبيهات».' : errText(e)); }
+  finally { busy(false); }
+}
+function gBack(a, note) { if (G.info && a) gPush({ dir: 'back', key: gKey(a), h: a.h, room: a.room, name: displayName(a.name), emp: a.emp, note }); }
+function gLeft(w, reason, site, ret) { if (!G.info || !w) return; const r = REASONS.find(x => x.k === reason) || {}; gPush({ dir: 'left', key: gKey(w), h: w.h, room: w.room, name: displayName(w.name), emp: w.emp, note: [r.ar, site, ret ? `يرجع قبل ${ret}` : ''].filter(Boolean).join(' · ') }); }
+function gFlowDone(f, res) {      // the usual entry and exit screens also tell the gate
+  if (!G.info || !res) return;
+  if (f.kind === 'exit') gLeft(f.w, f.reason, f.site, f.ret);
+  else if (res.act === 'add' || res.act === 'return') gBack(res.after, (res.act === 'add' ? 'جديد' : 'رجع') + (f.d && f.d.from ? ` من ${f.d.from}` : ''));
+}
+function openVisitor() {
+  Sheets.push({ render: () => ({
+    title: `${ICON.user}زائر`,
+    body: `<div class="form"><label for="v-name">اسم الزائر<input id="v-name" autocomplete="off"></label><label for="v-id">رقم إقامته أو هويته (اختياري)<input id="v-id" class="ltr" inputmode="numeric" autocomplete="off"></label><label for="v-room">يزور أي غرفة؟ (اختياري)<input id="v-room" class="ltr" inputmode="numeric" autocomplete="off"></label><label for="v-co">من وين؟ شركة أو موقع (اختياري)<input id="v-co" autocomplete="off"></label></div>`,
+    foot: `<button class="big in" data-act="g-vin">${ICON.in}<span>دخل</span></button>`,
+  }) });
+}
+function openAlerts() {
+  Sheets.push({ live: true, render: () => {
+    const f = gFlags(), vd = vacationsDue(), days = G.info ? G.info.days : 3;
+    const sec = (icon, t, n, sub, html) => n ? `<div class="sec-title">${icon}<span>${t} (${n})</span></div><p class="muted" style="margin:-4px 0 8px">${sub}</p><div class="list">${html}</div>` : '';
+    const wait = G.info && G.info.start && gNow() - G.info.start < days * 864e5;
+    const body = sec(ICON.in, 'دخلوا وهم مسجلين خارج السكن', f.back.length, 'رجعوا، والجدول للحين يقول إنهم برّا. اضغط على الشخص ورجّعه.', f.back.map(x => gRowBtn(x.w, 'g-back', `دخل ${gWhen(x.s.ts)}`)).join(''))
+      + sec(ICON.help, `ما شفناهم من ${days === 1 ? 'يوم' : days === 2 ? 'يومين' : days + ' أيام'}`, f.unseen.length, 'مسجلين ساكنين، بس بطاقاتهم ما انمسحت. ممكن طلعوا إجازة أو موقع بدون تسجيل.', f.unseen.map(x => gRowBtn(x.w, 'worker', x.s && x.s.seen ? `آخر مرة ${gWhen(x.s.seen)}${x.s.dir === 'out' ? '، طلع' : ''}` : 'ما انمسحت بطاقته أبد')).join(''))
+      + sec(ICON.user, 'زوار داخل', f.vis.length, 'اضغط على الزائر إذا طلع.', f.vis.map(s => `<button class="wrow" data-act="g-vout" data-k="${esc(s.key)}"><span class="flag emoji">👤</span><span class="wb"><span class="wn">${esc(s.name || 'زائر')}</span><span class="ws">دخل ${gWhen(s.ts)}${s.room ? ` · يزور غرفة <span class="num">${esc(s.room)}</span>` : ''}</span></span><span class="rbadge">طلع؟</span></button>`).join(''))
+      + (vd.length ? `<button class="mitem" style="margin-top:14px" data-act="vacDue">${ICON.plane}<span>خلصت إجازتهم وما رجعوا (${vd.length})</span></button>` : '');
+    return { title: `${ICON.alert}تنبيهات`, body: body || `<div class="empty-note">${ICON.check}<br>ما فيه شي يحتاج انتباه.</div>${!G.info || !G.info.start ? '<p class="muted center">التنبيهات تبدأ بعد أول مسح بطاقة على البوابة.</p>' : wait ? `<p class="muted center">أول قائمة «ما شفناهم» تطلع بعد ${days} أيام من بداية المسح.</p>` : ''}` };
+  } });
+}
+function openGateMenu() {
+  const f = gFlags(), it = (act, icon, t, s) => `<button class="mitem" data-act="${act}">${icon}<span>${t}<small>${s}</small></span></button>`;
+  Sheets.push({ render: () => ({ title: `${ICON.menu}البوابة`, body: `<div class="menu">
+    ${it('g-check', ICON.door, 'تفتيش الغرف', 'قائمة قصيرة: الغرف اللي عليها تنبيه، وكم غرفة عشوائية')}
+    ${it('g-new', ICON.plus, 'عامل جديد يسكن', 'الصق رسالته، أو صوّرها، أو اكتب أرقامه')}
+    ${it('g-inside', ICON.building, 'مين داخل الحين؟', 'حسب آخر مسح لكل بطاقة. يفيد وقت الإخلاء')}
+    ${f.vis.length ? it('g-alerts', ICON.user, `زوار داخل (${f.vis.length})`, 'سجّل خروجهم') : ''}
+    ${G.role === 'g' ? it('easy-open', ICON.speaker, 'تسهيلات', 'صوت يقرا الشاشة، أسماء بالعربي، خط كبير') + it('forget-pin', ICON.lock, 'قفل هذا الجوال', 'يطلب الرمز السري مرة ثانية') : it('g-admin', ICON.shield, 'إعدادات البوابة', 'البطاقات والملصقات، رمز الحراس، النتائج')}</div>` }) });
+}
+function openInside() {
+  let tab = 'in';
+  Sheets.push({ live: true, setTab: t => { tab = t; }, render: () => {
+    const L = { in: [], out: [], no: [] }; for (const h of ['w', 'a']) for (const w of workersOf(h)) if (!w.label && w.code === 1) { const s = gSeenOf(w); L[s && s.dir === 'in' ? 'in' : s && s.dir === 'out' ? 'out' : 'no'].push([w, s]); }
+    return { title: `${ICON.building}مين داخل الحين؟`, body: `<div class="seg g-seg">${[['in', 'داخل'], ['out', 'برّا'], ['no', 'ما انمسح']].map(([k, t]) => `<button class="${tab === k ? 'on' : ''}" data-act="g-tab" data-k="${k}">${t} <b class="num">${L[k].length}</b></button>`).join('')}</div>
+      <div class="list" style="margin-top:12px">${L[tab].map(([w, s]) => gRowBtn(w, 'worker', s ? gWhen(s.ts) : '')).join('') || '<div class="empty-note">ما فيه أحد.</div>'}</div>` };
+  } });
+}
+
+/* ---------- settings for the person in charge ---------- */
+function openGateAdmin() {
+  Sheets.push({ live: true, render: () => {
+    const I = G.info, ds = Object.keys(I.day || {}).sort().slice(-7), sum = ds.reduce((a, d) => a.map((v, i) => v + I.day[d][i]), [0, 0, 0, 0, 0]), rec = sum[0] + sum[1], pct = rec ? Math.round(rec / (rec + sum[3]) * 100) : 0;
+    const it = (act, icon, t, s) => `<button class="mitem" data-act="${act}">${icon}<span>${t}<small>${s}</small></span></button>`;
+    return { title: `${ICON.shield}إعدادات البوابة`, body: `
+      <div class="card g-stat">${rec ? `<div class="g-big"><b class="num">${pct}%</b><span>من الحركات انسجلت آخر ${ds.length === 1 ? 'يوم' : ds.length + ' أيام'}</span></div><p class="muted">انسجل <b class="num">${rec}</b>، وفات تقريباً <b class="num">${sum[3]}</b>. نعرف إنها فاتت إذا انمسحت البطاقة دخول مرتين ورا بعض بدون خروج بينهم، أو العكس.</p>
+        <div class="g-bars">${ds.map(d => { const v = I.day[d], r = v[0] + v[1], p = r ? r / (r + v[3]) * 100 : 0; return `<div><i style="height:${Math.max(4, p * .56)}px"></i><b class="num">${Math.round(p)}%</b><small>${WDAY[new Date(d + 'T12:00').getDay()]}</small></div>`; }).join('')}</div>`
+        : `<p class="lead" style="margin:0">ما بدأ المسح للحين</p><p class="muted" style="margin:4px 0 0">بعد أول يوم تطلع هنا نسبة الحركات اللي انسجلت.</p>`}</div>
+      <div class="menu" style="margin-top:12px">
+        ${it('g-print', ICON.print, 'بطاقات وملصقات للطباعة', 'بطاقة لكل ساكن، وملصق لكل باب، ولوحة للبوابة')}
+        ${it('g-pin', ICON.lock, 'رمز الحراس', I.guardPin ? 'مفعّل. الحارس يشوف شاشة البوابة بس' : 'مو مفعّل. حط رمز خاص بالحراس')}
+        ${it('ck-results', ICON.door, 'نتائج التفتيش', 'مين انوجد، مين ما انوجد، ومين فتّش')}
+        <div class="mitem g-step"><span>${ICON.alert}</span><span>نبّهني بعد<small>أيام بدون أي مسح للبطاقة</small></span><span class="stepper"><button data-act="g-days" data-v="-1" aria-label="أقل">−</button><b class="num">${I.days}</b><button data-act="g-days" data-v="1" aria-label="أكثر">+</button></span></div>
+      </div>` };
+  } });
+}
+function openGuardPin() {
+  const on = G.info.guardPin;
+  Sheets.push({ render: () => ({
+    title: `${ICON.lock}رمز الحراس`,
+    body: `<p class="lead" style="margin-top:0">الحارس يفتح نفس الرابط ويكتب هذا الرمز.</p><p class="muted">تطلع له شاشة البوابة بس. يقدر يمسح، ويسجل دخول وخروج، ويفتّش الغرف. ما يقدر يحذف ولا يستورد ولا يفتح الجدول. و«خروج نهائي» منه ينتظر موافقتك.</p>
+      <div class="form"><label for="gp-new">رمز من 4 إلى 8 أرقام، غير رمزك<input id="gp-new" class="ltr" inputmode="numeric" autocomplete="off" maxlength="8"></label></div>`,
+    foot: `<button class="big neutral" data-act="g-pin-set">${ICON.check}<span>حفظ</span></button>${on ? `<button class="big ghost" data-act="g-pin-off">إلغاء رمز الحراس</button>` : ''}`,
+  }) });
+}
+async function gSettings(o, msg) {
+  busy(true, 'جاري الحفظ…');
+  try { const r = await call('gset', o); gMerge({ ...r, vis: null }); Sheets.redraw(); if (msg) toast(msg); return true; }
+  catch (e) { toast(e && e.code === 'samepin' ? 'اختر رمز غير رمزك أنت' : e && e.code === 'badformat' ? 'الرمز من 4 إلى 8 أرقام' : errText(e)); return false; } finally { busy(false); }
+}
+
+/* ---------- the weekend check: flagged rooms first, then a few that nobody can guess ---------- */
+const ckSave = () => lsSet(LS_CK, G.ck);
+const ckLocal = c => ({ id: c.id, ts: c.ts, h: c.h, n: c.room, by: c.by, door: c.door, secs: c.secs, here: c.here.map(p => [p.key, p.how === 'card' ? 1 : 0]), gone: c.gone.map(p => [p.key, p.name, p.emp]), extra: c.extra.map(p => [p.key, p.name, p.emp, p.room, p.h, p.out ? 1 : 0]) });
+const ckChecks = () => { const all = [...((G.info && G.info.checks) || []), ...G.cq.map(ckLocal)], seen = new Set(); return all.filter(c => seen.has(c.id) ? false : seen.add(c.id)).sort((a, b) => a.ts - b.ts); };
+function ckPlan() {
+  const why = new Map(); for (const x of gFlags().unseen) { const k = x.w.h + x.w.room; if (!why.has(k)) why.set(k, { h: x.w.h, n: x.w.room, why: [] }); why.get(k).why.push(gName(x.w)); }
+  const last = new Map(); for (const c of ckChecks()) last.set(c.h + c.n, c.ts);
+  const rest = ['w', 'a'].flatMap(h => rooms(h).filter(r => r.p && !why.has(h + r.n)).map(r => ({ h, n: r.n, why: [], last: last.get(h + r.n) || 0, rnd: Math.random() })));
+  rest.sort((a, b) => a.last - b.last || a.rnd - b.rnd);                       // rooms not checked for the longest time come first
+  const by = (a, b) => (a.h < b.h ? 1 : a.h > b.h ? -1 : a.n - b.n), k = Math.max(4, Math.ceil((rest.length + why.size) * .1));
+  return [...[...why.values()].sort(by), ...rest.slice(0, k).sort(by)].map(({ h, n, why: y }) => ({ h, n, why: y }));
+}
+function ckStart(list) {
+  if (list || !G.ck || G.ck.end || gNow() - G.ck.t > 40 * 36e5) { G.ck = { t: Math.floor(gNow()), rooms: list || ckPlan(), done: {}, end: 0, re: !!list }; ckSave(); }
+  G.cur = null; Sheets.closeAll(); if (G.open) gMode('list'); else gOpen('list');
+}
+function ckOpen(h, n, door) { G.cur = { h, n, t: gNow(), door: !!door, marks: {}, extra: [] }; gMode('room'); }
+function ckExtra(w, how) {
+  const c = G.cur; if (!c) return; const k = w ? gKey(w) : '';
+  if (k && c.extra.some(x => x.key === k)) return;
+  c.extra.push(w ? { key: k, name: displayName(w.name), emp: w.emp, room: w.room, h: w.h, how, out: w.code !== 1 } : { key: '', name: 'شخص بدون رقم', emp: '', room: '', h: c.h, how: 'hand', out: true });
+}
+function ckCode(c) {
+  const cur = G.mode === 'room' ? G.cur : null;
+  if (c.k === 'R') {
+    if (cur && cur.h === c.h && cur.n === c.n) { if (!cur.door) { cur.door = true; gBeep('in'); } gNote('تمام، انمسح ملصق الباب'); return; }
+    if (cur && (Object.keys(cur.marks).length || cur.extra.length)) { gBeep('warn'); gNote(`احفظ غرفة ${cur.n} أول`); return; }
+    if (!roomOf(c.h, c.n)) { gBeep('warn'); gNote('الغرفة هذي مو في الجدول'); return; }
+    gBeep('in'); ckOpen(c.h, c.n, true); return;
+  }
+  if (!cur) { gBeep('warn'); gNote('امسح ملصق الباب أول'); return; }
+  const hits = gFind(c); if (!hits.length) { gBeep('warn'); gNote('بطاقة مو معروفة. أضفه من «شخص زيادة»'); return; }
+  const w = hits.find(x => x.code === 1 && x.h === cur.h && x.room === cur.n);
+  if (w) { cur.marks[gKey(w)] = 'card'; gBeep('in'); gShow({ kind: 'note', text: `${gName(w)}: موجود` }); }
+  else { ckExtra(hits[0], 'card'); gBeep('warn'); gShow({ kind: 'note', text: `${gName(hits[0])} مو مسجل بهذي الغرفة` }); }
+}
+function ckRender() {
+  if (G.mode === 'list') {
+    const C = G.ck, k = r => r.h + r.n, done = C.rooms.filter(r => C.done[k(r)]).length;
+    const row = r => { const d = C.done[k(r)]; return `<button class="wrow ck-r ${d ? 'did' : ''}" data-act="ck-open" data-h="${r.h}" data-n="${r.n}"><span class="ck-n num">${r.n}</span><span class="wb"><span class="ck-t">${r.h === 'a' ? 'السكن الإداري' : 'سكن العمال'}</span><span class="ws">${d ? [d.gone ? `${d.gone} مو موجود` : '', d.extra ? `${d.extra} زيادة` : ''].filter(Boolean).join(' · ') || 'كلهم موجودين' : r.why.length ? `ما شفنا: ${esc(r.why.join('، '))}` : C.re ? 'تأكد مرة ثانية' : 'عشوائية'}</span></span>${d ? `<span class="ck-ok">${ICON.check}</span>` : r.why.length ? `<span class="ck-w">${ICON.alert}</span>` : ''}</button>`; };
+    gSet('g-body', `<div class="ck-h"><b>${C.re ? 'إعادة تفتيش' : 'تفتيش الغرف'}</b><span><b class="num">${done}</b> من <b class="num">${C.rooms.length}</b></span></div><p class="muted" style="margin:0 0 10px">روح للغرفة وامسح الملصق اللي على بابها.</p><div class="list">${C.rooms.map(row).join('')}</div>`);
+    gSet('g-bar', `<button data-act="ck-leave">${ICON.back}<span>البوابة</span></button><button class="go" data-act="ck-end">${ICON.check}<span>إنهاء التفتيش</span></button>`);
+    return;
+  }
+  const c = G.cur, r = c && roomOf(c.h, c.n); if (!c) { G.mode = 'list'; return gRender(); }
+  const ppl = r ? r.present : [], left = ppl.filter(w => !c.marks[gKey(w)]).length;
+  gSet('g-body', `<div class="ck-h"><b>غرفة <span class="num">${c.n}</span></b><small>${H[c.h].name}</small><span class="ck-door ${c.door ? 'ok' : ''}">${c.door ? ICON.check : ICON.qr}${c.door ? 'انمسح الباب' : 'امسح ملصق الباب'}</span></div>
+    <div class="list">${ppl.map(w => { const m = c.marks[gKey(w)]; return `<div class="wrow static ck-p ${m || ''}"><span class="flag emoji">${natFlag(w.nat)}</span><span class="wb"><span class="wn">${esc(displayName(w.name) || '—')}</span><span class="ws"><span class="num">${esc(w.emp || '—')}</span>${m === 'card' ? ' · انمسحت بطاقته' : ''}</span></span><button class="ck-b y ${m && m !== 'gone' ? 'on' : ''}" data-act="ck-mark" data-k="${esc(gKey(w))}" data-v="hand" aria-label="موجود">${ICON.check}<span>موجود</span></button><button class="ck-b n ${m === 'gone' ? 'on' : ''}" data-act="ck-mark" data-k="${esc(gKey(w))}" data-v="gone" aria-label="مو موجود">${ICON.x}<span>مو موجود</span></button></div>`; }).join('') || '<div class="empty-note">الجدول يقول الغرفة فاضية.</div>'}
+    ${c.extra.map((x, i) => `<div class="wrow static ck-p extra"><span class="flag emoji">➕</span><span class="wb"><span class="wn">${esc(x.name || x.emp)}</span><span class="ws">${x.key ? (x.out ? 'مسجل خارج السكن' : `مسجل في ${gPlace(x.h, x.room)}`) : 'مو معروف'}</span></span><button class="ck-b n" data-act="ck-unx" data-i="${i}" aria-label="شيله">${ICON.x}<span>شيله</span></button></div>`).join('')}</div>
+    <button class="small-btn" style="margin-top:12px" data-act="ck-more">${ICON.plus}شخص زيادة في الغرفة</button>`);
+  gSet('g-bar', `<button data-act="ck-back">${ICON.back}<span>الغرف</span></button><button class="go" data-act="ck-save" ${left ? 'disabled' : ''}>${ICON.check}<span>${left ? `باقي ${left}` : 'حفظ الغرفة'}</span></button>`);
+}
+function ckSaveRoom() {
+  const c = G.cur, r = roomOf(c.h, c.n), ppl = r ? r.present : []; if (ppl.some(w => !c.marks[gKey(w)])) { toast('علّم على كل واحد: موجود أو مو موجود'); return; }
+  const p = w => ({ key: gKey(w), name: displayName(w.name), emp: w.emp, room: w.room, h: w.h, how: c.marks[gKey(w)] });
+  const ck = { id: gId(), ts: Math.floor(gNow()), by: G.guard, h: c.h, room: c.n, door: c.door ? 1 : 0, secs: Math.round((gNow() - c.t) / 1000), here: ppl.filter(w => c.marks[gKey(w)] !== 'gone').map(p), gone: ppl.filter(w => c.marks[gKey(w)] === 'gone').map(p), extra: c.extra };
+  G.cq.push(ck); gStore(); gReapply();
+  const k = c.h + c.n; G.ck.done[k] = { gone: ck.gone.length, extra: ck.extra.length }; if (!G.ck.rooms.some(x => x.h + x.n === k)) G.ck.rooms.push({ h: c.h, n: c.n, why: [] });
+  ckSave(); G.cur = null; gBeep('in'); gMode('list'); gFlushSoon(300);
+}
+/* One person's checks on one day, read together. */
+function ckRuns() {
+  const m = new Map();
+  for (const c of ckChecks()) { const k = isoDay(new Date(c.ts)) + '|' + c.by; if (!m.has(k)) m.set(k, { by: c.by, ts: c.ts, list: [] }); m.get(k).list.push(c); }
+  return [...m.values()].sort((a, b) => b.ts - a.ts);
+}
+// The same room checked by two people within 3 days, with different answers.
+function ckClash() {
+  const by = new Map(), out = []; for (const c of ckChecks()) { const k = c.h + c.n; by.set(k, [...(by.get(k) || []), c]); }
+  for (const L of by.values()) for (let i = 1; i < L.length; i++) {
+    const b = L[i], a = L.slice(0, i).reverse().find(x => x.by !== b.by && b.ts - x.ts < 3 * 864e5); if (!a) continue;
+    const bg = new Set(b.gone.map(x => x[0])), bh = new Set(b.here.map(x => x[0]));
+    const p = [...a.here.filter(x => bg.has(x[0])).map(x => [x[0], a.by, b.by]), ...a.gone.filter(x => bh.has(x[0])).map(x => [x[0], b.by, a.by])];
+    if (p.length) out.push({ h: b.h, n: b.n, p, ts: b.ts });
+  }
+  return out;
+}
+function byKey() { const m = new Map(); for (const w of S.workers.values()) if (!w.label) for (const k of gKeys(w)) { const o = m.get(k); if (!o || (w.code || 0) > (o.code || 0) || ((w.code || 0) === (o.code || 0) && (w.ord || 0) > (o.ord || 0))) m.set(k, w); } return m; }
+function ckSample(run) {      // rooms to look at again: where the guard ticked people by hand first
+  const score = c => c.here.filter(x => !x[1]).length * 10 + (c.door ? 0 : 8) + (c.secs < 15 ? 5 : 0) + parseInt(gHash(c.id).slice(-3), 36) / 46656;
+  return [...run.list].filter(c => c.here.length).sort((a, b) => score(b) - score(a)).slice(0, 3).map(c => ({ h: c.h, n: c.n, why: [] }));
+}
+function openCkResults() {
+  Sheets.push({ live: true, render: () => {
+    const runs = ckRuns(), K = byKey(), clash = ckClash(); const nm = (k, n) => { const w = K.get(k); return w ? gName(w) : n || '؟'; };
+    const run = (R, i) => {
+      const gone = R.list.flatMap(c => c.gone.map(x => ({ c, w: K.get(x[0]), name: x[1] }))), ex = R.list.flatMap(c => c.extra.map(x => ({ c, w: x[0] ? K.get(x[0]) : null, x })));
+      const nodoor = R.list.filter(c => !c.door).length, fast = R.list.filter(c => c.secs < 15 && c.here.length > 1).length, hand = R.list.reduce((a, c) => a + c.here.filter(x => !x[1]).length, 0), here = R.list.reduce((a, c) => a + c.here.length, 0);
+      const open = gone.filter(g => { const s = g.w && gSeenOf(g.w); return g.w && g.w.code === 1 && g.w.room === g.c.n && !(s && s.seen > g.c.ts); });
+      return `<div class="card" style="margin-bottom:12px"><div class="ck-h"><b>${gDay(R.ts)}</b><span data-raw>${esc(R.by || 'بدون اسم')}</span></div>
+        <div class="g-count"><span><b class="num">${R.list.length}</b> غرفة</span><span><b class="num">${here}</b> موجود</span><span><b class="num">${gone.length}</b> مو موجود</span><span><b class="num">${ex.length}</b> زيادة</span></div>
+        ${nodoor || fast || (here && hand / here > .5) ? `<div class="warnbox">${ICON.alert}<span>${[nodoor ? `${nRooms(nodoor)} بدون مسح الباب` : '', fast ? `${nRooms(fast)} بأقل من 15 ثانية` : '', here && hand / here > .5 ? 'أكثرهم انحطوا «موجود» بدون مسح البطاقة' : ''].filter(Boolean).join(' · ')}</span></div>` : ''}
+        ${open.length ? `<div class="sec-title">${ICON.help}ما انوجدوا، وللحين مسجلين ساكنين</div><div class="list">${open.map(g => gRowBtn(g.w, 'worker')).join('')}</div>` : ''}
+        ${ex.length ? `<div class="sec-title">${ICON.plus}انوجدوا في غرفة ثانية</div><div class="list">${ex.map(e => e.w ? gRowBtn(e.w, 'worker', `انوجد في ${gPlace(e.c.h, e.c.n)}`) : `<div class="wrow static"><span class="flag emoji">➕</span><span class="wb">${esc(e.x[1])}<span class="ws">في ${gPlace(e.c.h, e.c.n)}</span></span></div>`).join('')}</div>` : ''}
+        ${i === 0 && R.by !== G.guard && G.role !== 'g' && ckSample(R).length ? `<div class="banner info" style="margin-top:12px">${ICON.info}<div>تأكد بنفسك من <b>${ckSample(R).map(x => gPlace(x.h, x.n)).join('، ')}</b>. إذا طلع اختلاف، يبان لك هنا.<br><button class="small-btn" style="margin-top:8px" data-act="ck-re">${ICON.door}ابدأ</button></div></div>` : ''}
+        <button class="small-btn" style="margin-top:10px" data-act="ck-share" data-i="${i}">${ICON.send}أرسل النتيجة</button></div>`;
+    };
+    return { title: `${ICON.door}نتائج التفتيش`, body: (clash.length ? `<div class="warnbox">${ICON.compare}<span><b>اختلاف بين تفتيشين:</b><br>${clash.slice(-6).map(c => { const m = new Map(); for (const [k, y, n] of c.p) m.set(y + '\n' + n, [...(m.get(y + '\n' + n) || []), nm(k)]); return [...m].map(([yn, l]) => { const [y, n] = yn.split('\n'); return `${gPlace(c.h, c.n)}: <bdi>${esc(y)}</bdi> قال موجود و<bdi>${esc(n)}</bdi> قال لا، عن ${esc(l.join('، '))}`; }).join('<br>'); }).join('<br>')}</span></div>` : '') + (runs.slice(0, 6).map(run).join('') || '<div class="empty-note">ما فيه تفتيش للحين.</div>') };
+  } });
+}
+function ckText(R) {
+  const K = byKey(), nm = (k, n) => { const w = K.get(k); return w ? gName(w) : n; }, d = new Date(R.ts);
+  const gone = R.list.flatMap(c => c.gone.map(x => `${nm(x[0], x[1])} (${gPlace(c.h, c.n)})`)), ex = R.list.flatMap(c => c.extra.map(x => `${x[0] ? nm(x[0], x[1]) : x[1]} (في ${gPlace(c.h, c.n)})`));
+  return [`🔎 تفتيش الغرف — ${WDAY[d.getDay()]} ${dmy(d)}`, `فتّش: ${R.by} · ${R.list.length} غرفة`, gone.length ? `❌ مو موجودين (${gone.length}): ${gone.join('، ')}` : '✅ كلهم موجودين', ex.length ? `➕ زيادة (${ex.length}): ${ex.join('، ')}` : ''].filter(Boolean).join('\n');
+}
+async function shareText(text) {
+  if (canShareText()) { try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(text); toast('انتسخ. الصقه في القروب.'); } catch (e) { toast('ما قدرت أنسخ النص'); }
+}
+/* The day's news for the group: who moved in, who left, who is missing. */
+function gSummary() {
+  if (!G.info) return []; const t0 = new Date(); t0.setHours(0, 0, 0, 0); const K = byKey(), L = [], t = gToday(), f = gFlags();
+  const chg = [...G.seen.values()].filter(s => s.chgTs >= t0.getTime()).sort((a, b) => a.chgTs - b.chgTs);
+  const inn = chg.filter(s => s.chg[0] === '+' && K.get(s.key) && K.get(s.key).code === 1), out = chg.filter(s => s.chg[0] === '-' && !(K.get(s.key) && K.get(s.key).code === 1));
+  if (inn.length) L.push('', `🟢 دخلوا يسكنون اليوم (${inn.length}):`, ...inn.map(s => { const w = K.get(s.key); return `• ${gName(w)} — ${gPlace(w.h, w.room)}${s.chg.length > 1 ? ` (${s.chg.slice(1)})` : ''}`; }));
+  if (out.length) L.push('', `🔴 طلعوا اليوم (${out.length}):`, ...out.map(s => `• ${gName({ name: s.name })} — ${s.chg.slice(1) || 'خروج'}`));
+  if (t[0] || t[1]) L.push('', `🚪 البوابة اليوم: ${t[0]} دخول · ${t[1]} خروج${t[2] ? ` · ${t[2]} زوار` : ''}`);
+  if (f.unseen.length) L.push('', `👀 ما شفناهم من ${G.info.days} أيام (${f.unseen.length}): ${f.unseen.slice(0, 20).map(x => `${gName(x.w)} (${gPlace(x.w.h, x.w.room)})`).join('، ')}${f.unseen.length > 20 ? '…' : ''}`);
+  return L;
+}
+
+/* ---------- cards, door stickers and a gate sign, on plain A4 ---------- */
+const cardHtml = w => `<div class="pc" style="--hc:${w.h === 'a' ? '#3b4c9b' : '#0c6b63'}"><div class="pc-b"><b>${H[w.h].name}</b><span>بطاقة ساكن</span></div>
+  <div class="pc-m">${qrSvg(cardCode(w))}<div class="pc-t"><b class="pc-a">${esc(gName(w))}</b><span class="pc-e" dir="ltr">${esc(displayName(w.name))}</span><span class="pc-n">${idNorm(w.emp) ? `<small>الرقم الوظيفي</small><b class="num">${esc(w.emp)}</b>` : '<small>بدون رقم وظيفي</small>'}</span></div></div>
+  <div class="pc-f"><span>امسحها كل ما تدخل أو تطلع</span><span dir="ltr">Scan it every time, in and out</span><i class="num">${w.room}</i></div></div>`;
+const doorHtml = r => `<div class="ps" style="--hc:${r.h === 'a' ? '#3b4c9b' : '#0c6b63'}"><small>${H[r.h].name}</small><b class="num">${r.n}</b>${qrSvg(roomCode(r.h, r.n))}<span>ملصق التفتيش. لا تشيله</span></div>`;
+const GATE_SIGN = [['ar', 'rtl', 'امسح بطاقتك كل مرة تدخل أو تطلع', 'حتى لو ما معك شنطة'], ['ur', 'rtl', 'ہر بار اندر آتے اور باہر جاتے وقت اپنا کارڈ اسکین کروائیں', 'چاہے سامان نہ ہو'], ['hi', 'ltr', 'हर बार अंदर आते और बाहर जाते समय अपना कार्ड स्कैन करवाएँ', 'भले ही सामान न हो'], ['en', 'ltr', 'Scan your card every time you go in or out', 'Even without bags'], ['ne', 'ltr', 'हरेक पटक भित्र आउँदा र बाहिर जाँदा आफ्नो कार्ड स्क्यान गराउनुहोस्', 'झोला नभए पनि'], ['bn', 'ltr', 'প্রতিবার ভেতরে ঢোকা ও বাইরে যাওয়ার সময় আপনার কার্ড স্ক্যান করান', 'ব্যাগ না থাকলেও']];
+const signHtml = () => `<div class="pg sign"><div class="sg-t">${ICON.qr}<b>IN&nbsp;&nbsp;⇄&nbsp;&nbsp;OUT</b></div>${GATE_SIGN.map(([l, d, a, b]) => `<div class="sg" lang="${l}" dir="${d}"><b>${a}</b><span>${b}</span></div>`).join('')}</div>`;
+const printPeople = f => ['w', 'a'].flatMap(h => workersOf(h)).filter(w => !w.label && w.code === 1 && (!f || f(w)));
+const printRooms = () => ['w', 'a'].flatMap(h => rooms(h)).filter(r => !r.util && !r.phantom);
+const pagesOf = (list, n, cls, one) => { let s = ''; for (let i = 0; i < list.length; i += n) s += `<div class="pg ${cls}">${list.slice(i, i + n).map(one).join('')}</div>`; return s; };
+function openPrintMenu() {
+  const all = printPeople(), never = printPeople(w => { const s = gSeenOf(w); return !(s && s.seen); }), rs = printRooms(), n = (k, d) => Math.ceil(k / d), pp = k => k === 1 ? 'ورقة وحدة' : k === 2 ? 'ورقتين' : k <= 10 ? `${k} ورقات` : `${k} ورقة`;
+  const it = (k, icon, t, s) => `<button class="mitem" data-act="g-print-go" data-k="${k}">${icon}<span>${t}<small>${s}</small></span></button>`;
+  Sheets.push({ render: () => ({ title: `${ICON.print}بطاقات وملصقات`, body: `<p class="muted" style="margin-top:0">ورق A4 عادي، وأي طابعة. مرتبة حسب الغرف عشان التوزيع أسهل. ما فيها رقم الإقامة.</p><div class="menu">
+    ${it('all', ICON.idcard, 'بطاقات كل السكان', `${all.length} بطاقة · ${pp(n(all.length, 10))}`)}
+    ${it('w', ICON.idcard, 'بطاقات سكن العمال', `${all.filter(w => w.h === 'w').length} بطاقة`)}${it('a', ICON.idcard, 'بطاقات السكن الإداري', `${all.filter(w => w.h === 'a').length} بطاقة`)}
+    ${G.info.start && never.length && never.length < all.length ? it('never', ICON.idcard, 'اللي ما انمسحت بطاقتهم أبد', `${never.length} بطاقة · للجدد واللي ما استلموا`) : ''}
+    ${it('doors', ICON.door, 'ملصقات أبواب الغرف', `${rs.length} ملصق · ${pp(n(rs.length, 12))}`)}${it('sign', ICON.note, 'لوحة للبوابة بست لغات', 'ورقة وحدة: امسح بطاقتك كل مرة')}</div>
+    <div class="hint">${ICON.info}<span>بطاقة شخص واحد: افتح صفحته واضغط «البطاقة». تقدر ترسلها له بالواتساب ويمسحها من جواله، بدون طباعة.</span></div>` }) });
+}
+function openPrint(html) {
+  Sheets.closeAll(); let el = $('#print'); if (!el) { el = document.createElement('div'); el.id = 'print'; document.body.append(el); }
+  el.innerHTML = `<div class="pt"><button class="big neutral" data-act="g-print-now">${ICON.print}<span>طباعة</span></button><button class="big ghost" data-act="g-print-x">${ICON.x}<span>رجوع</span></button><small>اختر ورق A4 والحجم 100%، وبعد الطباعة قص على الخط المنقط.</small></div><div class="pgs">${html}</div>`;
+  document.body.classList.add('printing'); window.scrollTo(0, 0);
+}
+function openCard(id) {
+  const w = S.workers.get(id); if (!w) return;
+  Sheets.push({ render: () => ({ title: `${ICON.idcard}البطاقة`, body: `<div class="card-view">${cardHtml(w)}</div><p class="muted center">أرسلها له بالواتساب ويمسحها من جواله، أو اطبعها.</p>`, foot: `<button class="big go" data-act="g-card-send" data-id="${esc(id)}">${ICON.send}<span>أرسلها له</span></button><button class="big ghost" data-act="g-card-print" data-id="${esc(id)}">${ICON.print}<span>طباعة</span></button>`, footCls: 'two' }) });
+}
+async function cardPng(w) {
+  const c = document.createElement('canvas'); c.width = 900; c.height = 1080; const x = c.getContext('2d'), F1 = '"Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif';
+  try { await document.fonts.ready; } catch (e) { /* use what is there */ }
+  x.fillStyle = '#fff'; x.fillRect(0, 0, 900, 1080); x.fillStyle = w.h === 'a' ? '#3b4c9b' : '#0c6b63'; x.fillRect(0, 0, 900, 110); x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = `700 46px ${F1}`; x.direction = 'rtl'; x.fillText(H[w.h].name, 450, 72);
+  const m = qrMatrix(cardCode(w)), k = 28, x0 = 450 - 21 * k / 2, y0 = 170; x.fillStyle = '#000'; m.forEach((r, y) => r.forEach((on, i) => { if (on) x.fillRect(x0 + i * k, y0 + y * k, k, k); }));
+  const fit = (t, y, size, dir) => { x.direction = dir; let s = size; do { x.font = `700 ${s}px ${F1}`; s -= 2; } while (x.measureText(t).width > 820 && s > 20); x.fillText(t, 450, y); };
+  x.fillStyle = '#16222a'; fit(gName(w), 850, 58, 'rtl'); x.fillStyle = '#56656c'; fit(displayName(w.name), 910, 36, 'ltr'); if (idNorm(w.emp)) { x.fillStyle = '#16222a'; fit(String(w.emp), 990, 56, 'ltr'); }
+  x.fillStyle = '#56656c'; fit('امسحها كل ما تدخل أو تطلع', 1048, 30, 'rtl');
+  return new Promise(ok => c.toBlob(ok, 'image/png'));
+}
+async function sendCard(id) {
+  const w = S.workers.get(id); if (!w) return; const f = new File([await cardPng(w)], `بطاقة ${displayName(w.name).replace(/[^\p{L}\p{N} ]/gu, ' ').trim()}.png`, { type: 'image/png' });
+  if (canShareFile(f)) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  saveFile(f); toast('نزلت صورة البطاقة. أرسلها له بالواتساب.');
+}
+
+/* ---------- buttons ---------- */
+const gWorkerOf = r => { const K = byKey(); return r && r.ev ? K.get(r.ev.key) : r && r.w && S.workers.get(r.w.id); };
+const G_ACT = {
+  'g-open': () => { Sheets.closeAll(); gOpen('scan'); }, 'g-close': () => gClose(),
+  'g-menu': () => openGateMenu(), 'g-admin': () => { if (G.info) openGateAdmin(); }, 'g-alerts': () => { Sheets.closeAll(); openAlerts(); },
+  'g-dir': el => { G.dir = el.dataset.k; G.res = null; G.last = { code: '', t: 0 }; gSaveSet(); gBeep(G.dir); gRender(); },
+  'g-cam': () => { camStop(); camStart(); }, 'g-flip': () => { G.front = !G.front; gSaveSet(); camStop(); camStart(); },
+  'g-torch': () => { CAM.torch = !CAM.torch; const t = CAM.stream && CAM.stream.getVideoTracks()[0]; if (t) t.applyConstraints({ advanced: [{ torch: CAM.torch }] }).catch(() => {}); gCam(); },
+  'g-who': () => openWho(), 'g-who-set': el => { const v = clean(el.dataset.v || $('#g-name')?.value || ''); if (!v) { toast('اكتب الاسم أول'); return; } G.guard = v.slice(0, 40); lsSet(LS_GUARD, G.guard); Sheets.pop(); gRender(); },
+  'g-nocard': () => openNoCard(), 'g-nocard2': () => { Sheets.pop(); openNoCard(); }, 'g-kp': el => { const t = Sheets.top(); if (t && t.spec.key) t.spec.key(el.dataset.k); },
+  'g-pick': el => { const w = S.workers.get(el.dataset.id), t = Sheets.top(), how = (t && t.spec.how) || 'num'; if (!w) return; Sheets.pop(); gPass(w, how); },
+  'g-new': () => { Sheets.closeAll(); startFlow('add'); },
+  'g-return': el => { const w = S.workers.get(el.dataset.id); if (w) gReturn(w); },
+  'g-return2': el => { const w = S.workers.get(el.dataset.id); if (!w) return; Sheets.pop(); startFlow('return', { w, h: w.h, step: 'room', d: { nat: w.nat, match: w } }); },
+  'g-back': el => { const w = S.workers.get(el.dataset.id); if (w) openBack(w); },
+  'g-left': el => { const w = gWorkerOf(G.res), k = el.dataset.k; if (!w) return; G.res = null; startFlow('exit', { w, step: 'reason' }); ACT['pick-reason']({ dataset: { k } }); },
+  'g-flipdir': el => {
+    const x = G.recent.find(r => r.id === el.dataset.id); if (!x) return; const to = x.dir === 'in' ? 'out' : 'in', q = G.sending ? null : G.q.find(e => e.id === x.id);
+    if (q) { q.dir = to; const s = G.seen.get(q.key); if (s) { s.dir = to; } gStore(); } else gPush({ dir: 'fix', to, key: x.key, h: x.w.h, room: x.w.room, name: displayName(x.w.name), note: `الصحيح ${to === 'in' ? 'دخول' : 'خروج'}` });
+    x.dir = to; G.res = null; gBeep(to); gRender(); toast(`صارت ${to === 'in' ? 'دخول' : 'خروج'}`);
+  },
+  'g-visitor': () => openVisitor(), 'g-visitor2': () => { Sheets.pop(); openVisitor(); },
+  'g-vin': () => { const v = k => clean($('#v-' + k)?.value || ''), name = v('name'); if (!name) { toast('اكتب اسم الزائر'); return; } const id = idText(v('id')), co = v('co'); gPush({ dir: 'vin', key: 'v' + gId(), h: '', room: Number(normDigits(v('room'))) || '', name, emp: '', note: [co, id ? 'هوية ' + id : ''].filter(Boolean).join(' · ') }); gBeep('in'); Sheets.pop(); toast('انسجل دخول الزائر'); gRender(); },
+  'g-vout': el => { const s = G.seen.get(el.dataset.k); if (!s) return; gPush({ dir: 'vout', key: s.key, h: '', room: s.room, name: s.name, emp: '', note: '' }); gBeep('out'); toast('انسجل خروج الزائر'); Sheets.redraw(); gRender(); },
+  'g-inside': () => openInside(), 'g-tab': el => { Sheets.top().spec.setTab(el.dataset.k); Sheets.redraw(); },
+  'g-seen': el => { const w = S.workers.get(el.dataset.id); if (!w) return; gPush({ dir: 'seen', key: gKey(w), h: w.h, room: w.room, name: displayName(w.name), emp: w.emp, note: '' }); toast('تمام، انحسب موجود'); Sheets.redraw(); gRender(); render(); },
+  'g-pin': () => openGuardPin(), 'g-pin-set': async () => { const v = normDigits($('#gp-new')?.value || '').replace(/\D/g, ''); if (v.length < 4) { toast('الرمز من 4 إلى 8 أرقام'); return; } if (await gSettings({ guardPin: v }, 'تم. أعطِ الحراس الرابط وهذا الرمز.')) Sheets.pop(); },
+  'g-pin-off': async () => { if (await gSettings({ guardPin: '' }, 'انلغى رمز الحراس')) Sheets.pop(); },
+  'g-days': el => { const n = Math.max(1, Math.min(14, (G.info.days || 3) + Number(el.dataset.v))); if (n !== G.info.days) { G.info.days = n; Sheets.redraw(); clearTimeout(G.dayT); G.dayT = setTimeout(() => call('gset', { days: G.info.days }).catch(e => toast(errText(e))), 900); } },
+  'g-check': () => ckStart(), 'ck-open': el => ckOpen(el.dataset.h, +el.dataset.n, false), 'ck-back': () => { G.cur = null; gMode('list'); }, 'ck-leave': () => gMode('scan'),
+  'ck-mark': el => { G.cur.marks[el.dataset.k] = el.dataset.v; gRender(); }, 'ck-more': () => openNoCard(true), 'ck-unx': el => { G.cur.extra.splice(+el.dataset.i, 1); gRender(); },
+  'ck-extra': el => { const w = el.dataset.id ? S.workers.get(el.dataset.id) : null; Sheets.pop(); if (w && w.code === 1 && G.cur && w.h === G.cur.h && w.room === G.cur.n) G.cur.marks[gKey(w)] = 'hand'; else ckExtra(w, 'hand'); gRender(); },
+  'ck-save': () => ckSaveRoom(), 'ck-end': () => { if (!Object.keys(G.ck.done).length) { gMode('scan'); return; } G.ck.end = Math.floor(gNow()); ckSave(); gMode('scan'); openCkResults(); }, 'ck-results': () => openCkResults(),
+  'ck-re': () => { const R = ckRuns()[0]; if (R) { if (!G.guard) openWho(); ckStart(ckSample(R)); } }, 'ck-share': el => { const R = ckRuns()[+el.dataset.i]; if (R) shareText(ckText(R)); },
+  'g-print': () => openPrintMenu(), 'g-print-go': el => { const k = el.dataset.k; openPrint(k === 'doors' ? pagesOf(printRooms(), 12, 'doors', doorHtml) : k === 'sign' ? signHtml() : pagesOf(printPeople(k === 'never' ? w => { const s = gSeenOf(w); return !(s && s.seen); } : k === 'all' ? null : w => w.h === k), 10, 'cards', cardHtml)); },
+  'g-print-now': () => window.print(), 'g-print-x': () => { document.body.classList.remove('printing'); $('#print').innerHTML = ''; },
+  'g-card': el => openCard(el.dataset.id), 'g-card-send': el => sendCard(el.dataset.id), 'g-card-print': el => { const w = S.workers.get(el.dataset.id); if (w) openPrint(pagesOf([w], 10, 'cards', cardHtml)); },
+};
+document.addEventListener('keydown', ev => { const t = Sheets.top(); if (!t || !t.spec.key || /INPUT|TEXTAREA/.test(ev.target.tagName)) return; if (/^\d$/.test(ev.key)) t.spec.key(ev.key); else if (ev.key === 'Backspace') t.spec.key('del'); else return; ev.preventDefault(); });
+
 /* =====================================================================
    19. Events
    ===================================================================== */
@@ -3037,7 +3810,7 @@ const ACT = {
   worker: el => openWorker(el.dataset.id),
   back: () => { const t = Sheets.top(); if (t && t.spec.noBack) return; if (t && t.spec.render === flowView) flowBack(); else Sheets.pop(); },
   refresh: async () => { Sheets.closeAll(); busy(true, 'جاري التحديث…'); await loadAll(); busy(false); if (!S.stale) toast('تم التحديث'); },
-  'forget-pin': () => { setPin(''); Sheets.closeAll(); S.workers = new Map(); S.rooms = { w: null, a: null }; S.ready = false; render(); openPin('enter'); },
+  'forget-pin': () => { setPin(''); if (G.open) gClose(); G.info = null; G.role = 'm'; document.body.classList.remove('guard'); Sheets.closeAll(); S.workers = new Map(); S.rooms = { w: null, a: null }; S.ready = false; render(); openPin('enter'); },
   'pin-k': el => pinKey(el.dataset.k),
   closeAll: () => Sheets.closeAll(),
   startAdd: () => startFlow('add'),
@@ -3128,6 +3901,7 @@ const ACT = {
   'sum-share': () => shareSummary(),
   ...CMP_ACT,
   ...EASY_ACT,
+  ...G_ACT,
   'w-del': el => openDelete(el.dataset.id),
   'w-del-ok': el => deleteWorker(el.dataset.id),
   'old-final': () => { Sheets.closeAll(); openOldFinals(); },
@@ -3239,11 +4013,11 @@ async function boot() {
   if (!getPin()) { openPin('enter'); return; }
   await loadAll();
 }
-const idle = () => document.visibilityState === 'visible' && !F && !PIN && !IMP && !SEND && !S.busy && S.ready && getPin();
+const idle = () => document.visibilityState === 'visible' && !G.open && !F && !PIN && !IMP && !SEND && !S.busy && S.ready && getPin();
 setInterval(() => { if (idle()) loadAll(true); }, 60000);
 document.addEventListener('visibilitychange', () => { if (idle()) loadAll(true); });
 easyInit();
-window.__app = { S, rooms, totals, bedsRows, workersOf, localParse, parseBeds, extraBeds, findMatches, natSummary, arName, eg, screenSpeech, homeSpeech, EASY, buildXlsx, StyleBook, cmpDetect, cmpRowsOf, get CMP() { return CMP; } };
+window.__app = { S, rooms, totals, bedsRows, workersOf, localParse, parseBeds, extraBeds, findMatches, natSummary, arName, eg, screenSpeech, homeSpeech, EASY, buildXlsx, StyleBook, cmpDetect, cmpRowsOf, get CMP() { return CMP; }, G, CAM, gFlags, gCode, gKey, gSeenOf, cardCode, roomCode, summaryText, ckPlan, qrMatrix };
 boot();
 </script>
 </body>
