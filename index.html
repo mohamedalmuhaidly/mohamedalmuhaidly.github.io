@@ -443,6 +443,12 @@ body.guard header.top,body.guard main,body.guard nav.bar{display:none}
 .gv-names .ok{color:var(--muted);background:var(--in-soft);border-color:transparent}.gv-names .on{border-color:var(--accent);box-shadow:0 0 0 1.5px var(--accent) inset;color:var(--ink)}
 .gv-big .pb{width:min(100%,360px)}.gv-big .pb .qr{width:min(80vw,38dvh,330px);height:auto}
 .gv-tip{display:flex;gap:8px;align-items:center;justify-content:center;margin:10px 0 0;font-size:14px}.gv-tip .ic{width:20px;height:20px;flex:none}.sh-foot.gv-foot{grid-template-columns:1.5fr 1fr}.sh-foot.gv-foot .big{font-size:18px}
+.fg-seg{display:grid;grid-template-columns:1fr 1fr;margin-bottom:12px}.fg-seg button{font-size:16.5px;min-height:48px}
+.fg-res{display:grid;gap:12px;margin-top:12px}.fg-res .big{width:100%}
+.fg-who{display:flex;align-items:center;gap:14px}.fg-who .flag{font-size:36px}.fg-who>div{display:grid;min-width:0}.fg-who b{font-family:var(--font-display);font-size:23px;line-height:1.35;overflow-wrap:anywhere}.fg-who i{font-style:normal;color:var(--muted);text-align:right}.fg-who small{font-size:14.5px;color:var(--muted)}
+.fg-ask{margin-top:12px;border-radius:18px;background:var(--idle-soft);border:2px solid var(--accent);padding:14px 16px;display:grid;gap:2px}.fg-ask small{color:var(--muted);font-size:14px}.fg-ask>b{font-family:var(--font-display);font-size:23px;line-height:1.4}.fg-ask div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.fg-ask strong{font-family:var(--font-display);font-size:34px;line-height:1.2}
+.fg-kv{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 2px 0;color:var(--muted);font-size:15px}.fg-kv b{color:var(--ink)}
+.fg-man{display:grid;gap:9px;margin-bottom:14px}.fg-man div{display:flex;justify-content:space-between;gap:14px;align-items:baseline}.fg-man small{color:var(--muted);font-size:14px;white-space:nowrap}.fg-man b{text-align:left;overflow-wrap:anywhere}
 .g-new{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;justify-items:center;gap:8px}.g-new>b{display:flex;align-items:center;gap:8px;font-size:17px}.g-new>b .ic{width:24px;height:24px;color:var(--accent)}.g-new p{margin:0}.g-new .card-view{max-width:100%}.g-new2{display:flex;gap:8px}
 .done:has(+.g-new){grid-template-columns:auto 1fr auto;justify-items:start;align-items:center;text-align:start;gap:0 12px;padding-top:2px}.done:has(+.g-new) .okmark{grid-row:1/4;width:54px;height:54px}.done:has(+.g-new) .okmark .ic{width:32px;height:32px}
 .done:has(+.g-new) .lead,.done:has(+.g-new) .big-n,.done:has(+.g-new) .muted{grid-column:2;margin:0}.done:has(+.g-new) .lead{font-size:15px}.done:has(+.g-new) .big-n{font-size:21px;line-height:1.3}.done:has(+.g-new) .muted{font-size:13px}.done:has(+.g-new) .small-btn{grid-column:3;grid-row:1/4}
@@ -1637,18 +1643,18 @@ function cmpRun() {
     if (nf && ns && nf !== ns) p.d.push({ k: 'nat', site: natAr(w.nat), file: natAr(x.nat) });
     if (x.name && displayName(w.name) && by !== 'name') {
       const h = hits(x.name, w.name);
-      if (h.hit === 0 && toks(x.name).length && toks(w.name).length) res.alerts.push({ t: 'name', w, x, text: `نفس ${by === 'iq' ? 'رقم الإقامة' : 'الرقم الوظيفي'} بس الاسم مختلف خالص: في الملف «${x.name}»` });
+      if (h.hit === 0 && toks(x.name).length && toks(w.name).length) res.alerts.push({ t: 'name', w, x, text: `نفس ${by === 'iq' ? 'رقم الإقامة' : 'الرقم الوظيفي'} بس الاسم مختلف تماماً: في الملف «${x.name}»` });
       else if (h.hit < h.n) p.m.push({ k: 'name', site: displayName(w.name), file: x.name });
     }
     const jf = canonJob(x.job), js = canonJob(w.job);
     if (jf && js && jf !== js) p.m.push({ k: 'job', site: jobInfo(w.job).ar, file: jobInfo(x.job).ar });
     if (x.dept && clean(w.dept) && normAr(x.dept) !== normAr(w.dept)) p.m.push({ k: 'dept', site: w.dept, file: x.dept });
-    if (x.status === 'final' && w.code === 1) res.alerts.push({ t: 'final', w, x, text: 'الملف بيقول خروج نهائي، وهو لسه ساكن في الموقع' });
-    if (x.status === 'absent' && w.code === 1) res.alerts.push({ t: 'absent', w, x, text: 'الملف بيقول متغيب أو هروب، وهو لسه ساكن في الموقع' });
+    if (x.status === 'final' && w.code === 1) res.alerts.push({ t: 'final', w, x, text: 'الملف يقول خروج نهائي، وهو للحين ساكن في الموقع' });
+    if (x.status === 'absent' && w.code === 1) res.alerts.push({ t: 'absent', w, x, text: 'الملف يقول متغيب أو هروب، وهو للحين ساكن في الموقع' });
     if (x.exp && w.code === 1) {
       const days = Math.round((x.exp - today) / 864e5);
       if (days < 0) res.alerts.push({ t: 'exp', w, x, text: `الإقامة خلصت من ${-days} يوم (${dmy(x.exp)})` });
-      else if (days <= 30) res.alerts.push({ t: 'exp', w, x, text: `الإقامة هتخلص بعد ${days} يوم (${dmy(x.exp)})` });
+      else if (days <= 30) res.alerts.push({ t: 'exp', w, x, text: `الإقامة تخلص بعد ${days} يوم (${dmy(x.exp)})` });
     }
     const set = {};
     if (!idNorm(w.emp) && x.empRaw) set.emp = x.empRaw;
@@ -1664,7 +1670,7 @@ function cmpRun() {
   rows.forEach(x => { if (x.flag === 0) return; for (const k of ['iq', 'emp']) if (x[k]) { if (!seen[k].has(x[k])) seen[k].set(x[k], []); seen[k].get(x[k]).push(x); } });
   for (const k of ['iq', 'emp']) for (const [v, list] of seen[k]) if (list.length > 1 && !res.alerts.some(a => a.t === 'dup' && a.x === list[1]))
     res.alerts.push({ t: 'dupnum', x: list[1], text: `${CMP_AR[k]} ${v} مكتوب ${list.length} مرات في الملف (سطور ${list.map(y => y.r).join('، ')})` });
-  rows.forEach(x => { if (x.iq && !/^[12]\d{9}$/.test(x.iq)) res.alerts.push({ t: 'badiq', x, text: `رقم الإقامة «${x.iq}» مش 10 أرقام (سطر ${x.r})` }); });
+  rows.forEach(x => { if (x.iq && !/^[12]\d{9}$/.test(x.iq)) res.alerts.push({ t: 'badiq', x, text: `رقم الإقامة «${x.iq}» مو 10 أرقام (سطر ${x.r})` }); });
   // the same number used twice on the site
   const live = site.filter(w => w.code === 1);
   for (const k of ['iq', 'emp']) { const m = new Map(); for (const w of live) { const v = idNorm(w[k]); if (!v) continue; if (m.has(v)) res.alerts.push({ t: 'dupsite', w, text: `${CMP_AR[k]} ${v} مكتوب لعاملين في الموقع: ${displayName(m.get(v).name)} و${displayName(w.name)}` }); else m.set(v, w); } }
@@ -1681,15 +1687,15 @@ function cmpRun() {
     const site = rooms(h);
     for (const fr of list) {
       const sr = site.find(r => r.n === fr.n); const d = [];
-      if (!sr || sr.phantom) { res.rooms.push({ h, n: fr.n, d: [{ k: 'room', site: 'مش موجودة', file: fr.beds || 'موجودة' }] }); continue; }
-      if (!cmpSameBeds(sr.beds, fr.beds)) d.push({ k: 'beds', site: sr.beds || 'مفيش', file: fr.beds || 'مفيش' });
+      if (!sr || sr.phantom) { res.rooms.push({ h, n: fr.n, d: [{ k: 'room', site: 'مو موجودة', file: fr.beds || 'موجودة' }] }); continue; }
+      if (!cmpSameBeds(sr.beds, fr.beds)) d.push({ k: 'beds', site: sr.beds || 'ما فيه', file: fr.beds || 'ما فيه' });
       if (!!fr.blocked !== !!sr.blocked) d.push({ k: 'blocked', site: sr.blocked ? 'ممنوع' : 'عادي', file: fr.blocked ? 'ممنوع' : 'عادي' });
       if (!!fr.util !== !!(sr.util || sr.wasUtil)) d.push({ k: 'util', site: sr.util || sr.wasUtil ? 'خدمات أو تخزين' : 'سكن', file: fr.util ? 'خدمات أو تخزين' : 'سكن' });
       if (fr.persons !== sr.p) d.push({ k: 'people', site: sr.p, file: fr.persons, minor: true });
       if (normAr(fr.note) !== normAr(sr.note) && (fr.note || sr.note)) d.push({ k: 'note', site: sr.note || '—', file: fr.note || '—', minor: true });
       if (d.length) res.rooms.push({ h, n: fr.n, d });
     }
-    for (const sr of site) if (!sr.phantom && !list.some(fr => fr.n === sr.n)) res.rooms.push({ h, n: sr.n, d: [{ k: 'room', site: sr.beds || 'موجودة', file: 'مش موجودة' }] });
+    for (const sr of site) if (!sr.phantom && !list.some(fr => fr.n === sr.n)) res.rooms.push({ h, n: sr.n, d: [{ k: 'room', site: sr.beds || 'موجودة', file: 'مو موجودة' }] });
     res.rooms.sort((a, b) => (a.d.every(x => x.minor) - b.d.every(x => x.minor)) || a.h.localeCompare(b.h) || a.n - b.n);
   }
   CMP.res = res; CMP.mapRef = S.workers;
@@ -1742,15 +1748,15 @@ async function cmpLoad(fileList) {
   } catch (e) {
     if (!e || !['xls', 'empty', 'nonames'].includes(e.code)) console.warn('compare', e);
     CMP.stage = 'pick';
-    CMP.err = e && e.code === 'xls' ? 'الملف ده بصيغة xls القديمة. افتحه في إكسل واحفظه «xlsx» وجرّب تاني.'
-      : e && e.code === 'empty' ? 'الملف فاضي أو مفيهوش جدول.'
-      : e && e.code === 'nonames' ? 'الملف ده مفيهوش أسامي أو أرقام عمال.'
-      : e && e.message === 'nostream' ? 'المتصفح قديم، مش هيقدر يفتح ملفات الإكسل.' : 'مقدرتش أفتح الملف. اتأكد إنه ملف إكسل (xlsx) أو csv.';
+    CMP.err = e && e.code === 'xls' ? 'هذا الملف بصيغة xls القديمة. افتحه في إكسل واحفظه «xlsx» وجرّب مرة ثانية.'
+      : e && e.code === 'empty' ? 'الملف فاضي أو ما فيه جدول.'
+      : e && e.code === 'nonames' ? 'هذا الملف ما فيه أسماء أو أرقام عمال.'
+      : e && e.message === 'nostream' ? 'المتصفح قديم، ما يقدر يفتح ملفات الإكسل.' : 'ما قدرت أفتح الملف. تأكد إنه ملف إكسل (xlsx) أو csv.';
   }
   Sheets.redraw();
 }
 function cmpColLabel(c) {
-  const g = cmpGeneric(); if (!g || !c) return 'مش موجود';
+  const g = cmpGeneric(); if (!g || !c) return 'مو موجود';
   const sh = g.sheets[g.si], hr = g.det.hr;
   const head = hr ? clean(String(sh.rows[hr][c] ?? '')) : '';
   const samples = [];
@@ -1758,8 +1764,8 @@ function cmpColLabel(c) {
   return `عمود ${colName(c)}${head ? `: ${head}` : ''}${samples.length ? ` — ${samples.join('، ')}` : ''}`;
 }
 const CMP_TABS = [
-  ['diff', 'مختلفين', 'warn', 'alert'], ['fill', 'ناقص والملف فيه', 'info', 'plus'], ['new', 'في الملف ومش في الموقع', 'out', 'user'],
-  ['gone', 'في الموقع ومش في الملف', 'out', 'home'], ['rooms', 'غرف مختلفة', 'info', 'door'], ['alerts', 'تنبيهات', 'warn', 'alert'], ['ok', 'مطابقين', 'in', 'check'],
+  ['diff', 'مختلفين', 'warn', 'alert'], ['fill', 'ناقص والملف فيه', 'info', 'plus'], ['new', 'في الملف ومو في الموقع', 'out', 'user'],
+  ['gone', 'في الموقع ومو في الملف', 'out', 'home'], ['rooms', 'غرف مختلفة', 'info', 'door'], ['alerts', 'تنبيهات', 'warn', 'alert'], ['ok', 'مطابقين', 'in', 'check'],
 ];
 const cmpTabs = () => CMP_TABS.filter(t => t[0] !== 'rooms' || (CMP.beds && (CMP.beds.w || CMP.beds.a)));
 function cmpCount(k) {
@@ -1770,14 +1776,14 @@ function cmpView() {
   const title = `${ICON.compare}مقارنة مع ملف إكسل`;
   if (!CMP || CMP.stage === 'pick') {
     return { title, body: `<div class="card cmp-intro">
-        <p class="lead" style="margin-top:0">اختار ملف إكسل من بره (مثلاً كشف الموظفين أو جداولك الأربعة)، والصفحة هتقارنه بالموقع.</p>
-        <p class="muted">تقدر تختار أكتر من ملف مرة واحدة: جدول العمال وجدول السراير للسكنين.</p>
-        <p class="muted">هيطلعلك: مين في الملف ومش ساكن، ومين ساكن ومش في الملف، والغرف والأرقام المختلفة، والناقص اللي الملف يكمّله، والإقامات اللي خلصت.</p>
+        <p class="lead" style="margin-top:0">اختر ملف إكسل من برّا (مثلاً كشف الموظفين أو جداولك الأربعة)، والصفحة تقارنه بالموقع.</p>
+        <p class="muted">تقدر تختار أكثر من ملف مرة وحدة: جدول العمال وجدول السراير للسكنين.</p>
+        <p class="muted">يطلع لك: مين في الملف ومو ساكن، ومين ساكن ومو في الملف، والغرف والأرقام المختلفة، والناقص اللي الملف يكمّله، والإقامات اللي خلصت.</p>
         ${CMP && CMP.err ? `<div class="warnbox">${ICON.alert}<span>${esc(CMP.err)}</span></div>` : ''}</div>`,
       foot: `<button class="big go" data-act="cmp-pick">${ICON.upload}<span>اختيار ملف الإكسل</span></button>` };
   }
-  if (CMP.stage === 'reading') return { title, body: `<div class="center"><div class="spin"></div><p class="lead">بقرا الملف…</p></div>` };
-  if (!CMP.res) return { title, body: `<div class="warnbox">${ICON.alert}<span>معرفتش فين عمود الاسم أو الأرقام في الملف. اضغط «الأعمدة» وحدّدها.</span></div>`, foot: `<button class="big neutral" data-act="cmp-map">${ICON.table}<span>الأعمدة</span></button>` };
+  if (CMP.stage === 'reading') return { title, body: `<div class="center"><div class="spin"></div><p class="lead">جاري قراءة الملف…</p></div>` };
+  if (!CMP.res) return { title, body: `<div class="warnbox">${ICON.alert}<span>ما عرفت وين عمود الاسم أو الأرقام في الملف. اضغط «الأعمدة» وحدّدها.</span></div>`, foot: `<button class="big neutral" data-act="cmp-map">${ICON.table}<span>الأعمدة</span></button>` };
   if (CMP.mapRef !== S.workers) cmpRun();
   const r = CMP.res, g = cmpGeneric();
   const tiles = cmpTabs().map(([k, label, tone, icon]) => `<button class="cmp-tile t-${tone} ${CMP.tab === k ? 'on' : ''}" data-act="cmp-tab" data-k="${k}">${ICON[icon]}<span class="cmp-n num">${cmpCount(k)}</span><span class="cmp-l">${label}</span></button>`).join('');
@@ -1788,7 +1794,7 @@ function cmpView() {
     : `<div class="cmp-file">${ICON.table}<span><b>${s.kind === 'beds' ? CMP_SRC['beds-' + s.h] : CMP_SRC[s.kind]}</b><small>${s.kind === 'beds' ? `${s.list.length} غرفة` : `${s.rows.length} سطر`}</small></span></div>`;
   const head = `<div class="cmp-head">${CMP.srcs.map(srcRow).join('')}
     <small class="muted">${CMP.rows.length ? `لقيت ${r.pairs.length} من ${CMP.rows.length} اللي في ${CMP.srcs.length > 1 ? 'الملفات' : 'الملف'} في الموقع` : ''}</small>
-    <div class="cmp-btns">${g ? `<button class="small-btn" data-act="cmp-map">${ICON.edit}الأعمدة</button>` : ''}<button class="small-btn" data-act="cmp-pick">${ICON.upload}ملفات تانية</button></div></div>`;
+    <div class="cmp-btns">${g ? `<button class="small-btn" data-act="cmp-map">${ICON.edit}الأعمدة</button>` : ''}<button class="small-btn" data-act="cmp-pick">${ICON.upload}ملفات ثانية</button></div></div>`;
   let list = '', foot = `<button class="big neutral" data-act="cmp-export">${ICON.download}<span>تنزيل التقرير</span></button>`;
   const T = CMP.tab;
   if (T === 'diff') {
@@ -1796,36 +1802,36 @@ function cmpView() {
       ${p.d.some(d => d.k === 'room') && p.w.code === 1 ? `<button class="small-btn" data-act="cmp-move" data-id="${esc(p.w.id)}" data-n="${p.x.room}">${ICON.move}انقله لغرفة <span class="num">${p.x.room}</span></button>` : ''}</div>`;
     list = r.diff.length || r.minor.length
       ? `${r.diff.map(item).join('')}${r.minor.length ? `<div class="sec-title">${ICON.note}فروق بسيطة (كتابة الاسم، المهنة، القسم): ${r.minor.length}</div>${r.minor.map(item).join('')}` : ''}`
-      : '<div class="empty-note">مفيش اختلافات.</div>';
+      : '<div class="empty-note">ما فيه اختلافات.</div>';
   } else if (T === 'fill') {
     const on = r.fill.filter(f => !CMP.off.has(f.w.id)).length;
-    list = r.fill.length ? `<p class="muted" style="margin-top:0">دول ناقصة بياناتهم في الموقع والملف فيه الناقص. علّم اللي عايز تكمّله واضغط الزرار تحت. مش هيغيّر أي حاجة مكتوبة.</p>
+    list = r.fill.length ? `<p class="muted" style="margin-top:0">هذولي بياناتهم ناقصة في الموقع، والناقص موجود في الملف. علّم اللي تبي تكمّله واضغط الزر اللي تحت. ما يتغيّر أي شي مكتوب.</p>
       ${r.fill.map(f => `<button class="wrow ${CMP.off.has(f.w.id) ? 'unsel' : 'sel'}" data-act="cmp-tick" data-id="${esc(f.w.id)}"><span class="tickbox">${ICON.check}</span><span class="wb"><span class="wn">${esc(displayName(f.w.name) || '—')}</span>
         <span class="ws">${Object.entries(f.set).map(([k, v]) => `${CMP_AR[k]}: <bdi class="num">${esc(v)}</bdi>`).join(' · ')}</span></span><span class="rbadge">${f.w.h === 'a' ? 'إداري ' : ''}<span class="num">${f.w.room}</span></span></button>`).join('')}`
-      : '<div class="empty-note">مفيش حاجة ناقصة الملف يكمّلها.</div>';
+      : '<div class="empty-note">ما فيه شي ناقص يكمّله الملف.</div>';
     if (CMP.filled && CMP.filled.length) foot = `<button class="big neutral" data-act="cmp-undo">${ICON.undo}<span>تراجع عن التكميل (${CMP.filled.length})</span></button>`;
     else if (r.fill.length) foot = `<button class="big go" data-act="cmp-fill" ${on ? '' : 'disabled'}>${ICON.check}<span>كمّل الناقص (${on})</span></button>`;
   } else if (T === 'new') {
-    list = r.fileOnly.length ? `<p class="muted" style="margin-top:0">دول في الملف ومش لاقيهم في الموقع. لو حد فيهم ساكن فعلاً اضغط «دخّله السكن».</p>${r.fileOnly.map(({ i, x }) => `<div class="cmp-item"><div class="wrow static"><span class="flag emoji">${natFlag(x.nat)}</span><span class="wb"><span class="wn">${esc(x.name || '—')}</span>
+    list = r.fileOnly.length ? `<p class="muted" style="margin-top:0">هذولي في الملف وما لقيناهم في الموقع. إذا أحد منهم ساكن فعلاً اضغط «دخّله السكن».</p>${r.fileOnly.map(({ i, x }) => `<div class="cmp-item"><div class="wrow static"><span class="flag emoji">${natFlag(x.nat)}</span><span class="wb"><span class="wn">${esc(x.name || '—')}</span>
         <span class="ws">${[x.empRaw ? `<span class="num">${esc(x.empRaw)}</span>` : '', x.iq ? `إقامة <span class="num">${esc(x.iq)}</span>` : '', x.room ? `غرفة <span class="num">${x.room}</span>` : '', x.job ? esc(jobInfo(x.job).ar) : '', x.status === 'final' ? 'خروج نهائي' : x.status === 'vac' ? 'إجازة' : ''].filter(Boolean).join(' · ')}</span></span></div>
         ${x.status === 'final' ? '' : `<button class="small-btn" data-act="cmp-add" data-i="${i}">${ICON.in}دخّله السكن</button>`}</div>`).join('')}`
       : '<div class="empty-note">كل اللي ساكنين في الملف موجودين في الموقع.</div>';
-    if (r.fileOut.length) list += `<div class="sec-title">${ICON.note}خارج السكن في الملف ومش موجودين في الموقع: ${r.fileOut.length}</div><div class="list">${r.fileOut.map(({ x }) => `<div class="wrow static gone"><span class="flag emoji">${natFlag(x.nat)}</span><span class="wb"><span class="wn">${esc(x.name || '—')}</span><span class="ws">${[x.empRaw ? `<span class="num">${esc(x.empRaw)}</span>` : '', x.room ? `غرفة <span class="num">${x.room}</span>` : '', esc(cmpLastNote(x.notes))].filter(Boolean).join(' · ')}</span></span></div>`).join('')}</div>`;
+    if (r.fileOut.length) list += `<div class="sec-title">${ICON.note}خارج السكن في الملف ومو موجودين في الموقع: ${r.fileOut.length}</div><div class="list">${r.fileOut.map(({ x }) => `<div class="wrow static gone"><span class="flag emoji">${natFlag(x.nat)}</span><span class="wb"><span class="wn">${esc(x.name || '—')}</span><span class="ws">${[x.empRaw ? `<span class="num">${esc(x.empRaw)}</span>` : '', x.room ? `غرفة <span class="num">${x.room}</span>` : '', esc(cmpLastNote(x.notes))].filter(Boolean).join(' · ')}</span></span></div>`).join('')}</div>`;
   } else if (T === 'gone') {
-    const seg = `<div class="seg" style="margin-bottom:10px">${[['w', H.w.name], ['a', H.a.name], ['wa', 'الاتنين']].map(([k, l]) => `<button class="${r.scope.join('') === k ? 'on' : ''}" data-act="cmp-scope" data-k="${k}">${l}</button>`).join('')}</div>`;
-    list = !r.pairs.length ? '<div class="empty-note">ولا عامل من الملف موجود في الموقع. اتأكد إن ده الملف الصح، أو اضغط «الأعمدة».</div>'
-      : !r.scope.length ? `${seg}<p class="muted" style="margin-top:0">الملف فيه جزء بس من العمال، فمش هقدر أقول مين مش موجود فيه. لو الملف فيه كل عمال سكن معيّن، اختاره من فوق.</p>`
-      : `${seg}<p class="muted" style="margin-top:0">ساكنين في ${scopeTxt} ومش موجودين في الملف.</p>${r.siteOnly.length ? `<div class="list">${r.siteOnly.map(w => workerRow(w)).join('')}</div>` : '<div class="empty-note">مفيش.</div>'}`;
+    const seg = `<div class="seg" style="margin-bottom:10px">${[['w', H.w.name], ['a', H.a.name], ['wa', 'السكنين']].map(([k, l]) => `<button class="${r.scope.join('') === k ? 'on' : ''}" data-act="cmp-scope" data-k="${k}">${l}</button>`).join('')}</div>`;
+    list = !r.pairs.length ? '<div class="empty-note">ولا عامل من الملف موجود في الموقع. تأكد إن هذا الملف الصح، أو اضغط «الأعمدة».</div>'
+      : !r.scope.length ? `${seg}<p class="muted" style="margin-top:0">الملف فيه جزء بس من العمال، فما أقدر أقول مين مو موجود فيه. إذا الملف فيه كل عمال سكن معيّن، اختره من فوق.</p>`
+      : `${seg}<p class="muted" style="margin-top:0">ساكنين في ${scopeTxt} ومو موجودين في الملف.</p>${r.siteOnly.length ? `<div class="list">${r.siteOnly.map(w => workerRow(w)).join('')}</div>` : '<div class="empty-note">ما فيه أحد.</div>'}`;
   } else if (T === 'rooms') {
     list = r.rooms.length ? r.rooms.map(x => `<div class="cmp-item"><div class="cmp-file">${ICON.door}<b>${H[x.h].name}: غرفة <span class="num">${x.n}</span></b></div>
       <div class="cmp-ds">${x.d.map(d => `<div class="cmp-d ${d.minor ? 'minor' : ''}"><b>${CMP_AR[d.k]}</b><span>الموقع: <bdi class="v">${esc(d.site)}</bdi></span><span>الملف: <bdi class="v">${esc(d.file)}</bdi></span></div>`).join('')}</div>
-      ${x.d.some(d => d.k === 'room' && d.site === 'مش موجودة') ? '' : `<button class="small-btn" data-act="room" data-h="${x.h}" data-n="${x.n}">${ICON.door}افتح الغرفة</button>`}</div>`).join('')
-      : '<div class="empty-note">الغرف زي بعض.</div>';
+      ${x.d.some(d => d.k === 'room' && d.site === 'مو موجودة') ? '' : `<button class="small-btn" data-act="room" data-h="${x.h}" data-n="${x.n}">${ICON.door}افتح الغرفة</button>`}</div>`).join('')
+      : '<div class="empty-note">الغرف مثل بعض.</div>';
   } else if (T === 'alerts') {
     list = r.alerts.length ? r.alerts.map(a => `<div class="cmp-item"><div class="cmp-alert">${ICON.alert}<span>${esc(a.text)}</span></div>${a.w ? workerRow(a.w) : a.x && a.x.name ? `<div class="muted">${esc(a.x.name)}${a.x.empRaw ? ` · <span class="num">${esc(a.x.empRaw)}</span>` : ''}</div>` : ''}</div>`).join('')
-      : '<div class="empty-note">مفيش تنبيهات.</div>';
+      : '<div class="empty-note">ما فيه تنبيهات.</div>';
   } else {
-    list = r.ok.length ? `<div class="list">${r.ok.slice(0, 300).map(p => workerRow(p.w)).join('')}</div>${r.ok.length > 300 ? `<p class="muted">و${r.ok.length - 300} كمان…</p>` : ''}` : '<div class="empty-note">مفيش.</div>';
+    list = r.ok.length ? `<div class="list">${r.ok.slice(0, 300).map(p => workerRow(p.w)).join('')}</div>${r.ok.length > 300 ? `<p class="muted">و${r.ok.length - 300} غيرهم…</p>` : ''}` : '<div class="empty-note">ما فيه أحد.</div>';
   }
   const tt = CMP_TABS.find(t => t[0] === T) || CMP_TABS[0];
   return { title, body: `<div class="cmp">${head}<div class="cmp-tiles">${tiles}</div><div class="sec-title">${ICON[tt[3]]}${tt[1]}</div><div class="cmp-list">${list}</div></div>`, foot };
@@ -1836,7 +1842,7 @@ function openCmpMap() {
     if (!g) return { title: 'الأعمدة', body: '' };
     const sheetsSeg = g.sheets.length > 1 ? `<div class="sec-title">${ICON.table}الورقة</div><div class="chooser">${g.sheets.map((s, i) => `<button class="opt ${i === g.si ? 'sel' : ''}" data-act="cmp-sheet" data-i="${i}">${esc(s.name)}</button>`).join('')}</div>` : '';
     const rows = CMP_ROLES.map(k => `<button class="mitem" data-act="cmp-role" data-k="${k}"><span>${CMP_AR[k]}<small dir="auto">${esc(cmpColLabel(g.det.cols[k]))}</small></span></button>`).join('');
-    return { title: `${ICON.table}الأعمدة`, body: `${CMP.srcs.length > 1 ? `<p class="lead" style="margin-top:0" dir="auto">${esc(g.file)}</p>` : ''}${sheetsSeg}<p class="muted">اتأكد إن كل خانة مربوطة بالعمود الصح. اضغط على الخانة عشان تغيّرها.</p><div class="menu">${rows}</div>`,
+    return { title: `${ICON.table}الأعمدة`, body: `${CMP.srcs.length > 1 ? `<p class="lead" style="margin-top:0" dir="auto">${esc(g.file)}</p>` : ''}${sheetsSeg}<p class="muted">تأكد إن كل خانة مربوطة بالعمود الصح. اضغط على الخانة عشان تغيّرها.</p><div class="menu">${rows}</div>`,
       foot: `<button class="big go" data-act="cmp-remap">${ICON.check}<span>قارن</span></button>` };
   } });
 }
@@ -1844,7 +1850,7 @@ function openCmpCol(k) {
   const g = cmpGeneric(), sh = g.sheets[g.si], max = cmpMaxCol(sh.rows, g.det.hr);
   Sheets.push({ render: () => ({
     title: `${ICON.table}${CMP_AR[k]}`,
-    body: `<div class="menu"><button class="mitem" data-act="cmp-col" data-k="${k}" data-c="0"><span>مش موجود في الملف</span></button>
+    body: `<div class="menu"><button class="mitem" data-act="cmp-col" data-k="${k}" data-c="0"><span>مو موجود في الملف</span></button>
       ${Array.from({ length: max }, (_, j) => j + 1).map(c => `<button class="mitem ${g.det.cols[k] === c ? 'on' : ''}" data-act="cmp-col" data-k="${k}" data-c="${c}"><span dir="auto">${esc(cmpColLabel(c))}</span></button>`).join('')}</div>`,
   }) });
 }
@@ -1866,14 +1872,14 @@ async function cmpFill() {
     }
   } finally { busy(false); CMP.busy = false; }
   CMP.filled = done; if (done.length) chime();
-  toast(failed ? `اتكمّل ${done.length}، و${failed} ما اتحفظوش. جرّب تاني.` : `اتكمّلت بيانات ${done.length} عامل`);
+  toast(failed ? `اكتمل ${done.length}، و${failed} ما انحفظوا. جرّب مرة ثانية.` : `اكتملت بيانات ${done.length} عامل`);
   Sheets.redraw();
 }
 async function cmpUndo() {
   const list = (CMP && CMP.filled) || []; if (!list.length) return;
   busy(true, 'جاري التراجع…'); let ok = 0;
   try { for (const r of [...list].reverse()) { try { if (await undoResult(r)) ok++; } catch (e) { console.warn(e); } } } finally { busy(false); }
-  CMP.filled = null; toast(ok ? 'تم التراجع' : 'مقدرتش أتراجع'); Sheets.redraw();
+  CMP.filled = null; toast(ok ? 'تم التراجع' : 'ما قدرت أتراجع'); Sheets.redraw();
 }
 async function cmpExport() {
   if (!CMP || !CMP.res) return;
@@ -1887,8 +1893,8 @@ async function cmpExport() {
     sheet('ملخص', ['البند', 'العدد'], [['الملفات', CMP.file], ['سطور العمال', CMP.rows.length], ['موجودين في الموقع', r.pairs.length], ...cmpTabs().map(([k, l]) => [l, cmpCount(k)]), ['التاريخ', todayStr()]], [34, 40]),
     sheet('مختلفين', [...W, 'الخانة', 'في الموقع', 'في الملف'], [...r.diff, ...r.minor].flatMap(p => [...p.d, ...p.m].map(d => [...wcells(p.w), CMP_AR[d.k], d.site, d.file])), [14, 8, 30, 14, 14, 16, 20, 20]),
     sheet('ناقص والملف فيه', [...W, 'الناقص', 'من الملف'], r.fill.flatMap(f => Object.entries(f.set).map(([k, v]) => [...wcells(f.w), CMP_AR[k], v])), [14, 8, 30, 14, 14, 16, 20]),
-    sheet('في الملف مش في الموقع', ['السكن', 'سطر', 'الاسم', 'الرقم الوظيفي', 'رقم الإقامة', 'الغرفة', 'الجنسية', 'المهنة', 'في الملف'], [...r.fileOnly, ...r.fileOut].map(({ x }) => [x.house ? H[x.house].name : '', x.r, x.name, x.empRaw, x.iq, x.room || '', x.nat, x.job, x.flag === 0 ? 'خارج السكن' : 'ساكن']), [14, 7, 30, 14, 14, 8, 14, 16, 12]),
-    sheet('في الموقع مش في الملف', W, r.siteOnly.map(wcells), [14, 8, 30, 14, 14]),
+    sheet('في الملف مو في الموقع', ['السكن', 'سطر', 'الاسم', 'الرقم الوظيفي', 'رقم الإقامة', 'الغرفة', 'الجنسية', 'المهنة', 'في الملف'], [...r.fileOnly, ...r.fileOut].map(({ x }) => [x.house ? H[x.house].name : '', x.r, x.name, x.empRaw, x.iq, x.room || '', x.nat, x.job, x.flag === 0 ? 'خارج السكن' : 'ساكن']), [14, 7, 30, 14, 14, 8, 14, 16, 12]),
+    sheet('في الموقع مو في الملف', W, r.siteOnly.map(wcells), [14, 8, 30, 14, 14]),
     ...(r.rooms.length ? [sheet('غرف مختلفة', ['السكن', 'الغرفة', 'الخانة', 'في الموقع', 'في الملف'], r.rooms.flatMap(x => x.d.map(d => [H[x.h].name, x.n, CMP_AR[d.k], d.site, d.file])), [14, 8, 16, 22, 22])] : []),
     sheet('تنبيهات', ['التنبيه', 'الاسم', 'الرقم الوظيفي', 'رقم الإقامة'], r.alerts.map(a => [a.text, a.w ? displayName(a.w.name) : (a.x && a.x.name) || '', a.w ? a.w.emp : (a.x && a.x.empRaw) || '', a.w ? a.w.iq : (a.x && a.x.iq) || '']), [60, 30, 14, 14]),
   ];
@@ -1897,7 +1903,7 @@ async function cmpExport() {
     const f = new File([blob], `مقارنة ${CMP.srcs.length > 1 ? 'الجداول' : CMP.file.replace(/\.[^.]+$/, '')} ${isoDay()}.xlsx`, { type: XLSX_TYPE });
     if (canShareFile(f)) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
     saveFile(f);
-  } catch (e) { console.warn('cmp export', e); toast('مقدرتش أجهّز التقرير'); }
+  } catch (e) { console.warn('cmp export', e); toast('ما قدرت أجهّز التقرير'); }
 }
 const CMP_ACT = {
   'cmp-open': () => { Sheets.closeAll(); openCompare(); },
@@ -1927,8 +1933,8 @@ const CMP_ACT = {
    a voice that reads the screen, simple Egyptian words, bigger text.
    ===================================================================== */
 const EASY_KEY = 'housing-easy-v1';
-const EASY = (() => { let o = {}; try { o = JSON.parse(localStorage.getItem(EASY_KEY) || '{}') || {}; } catch (e) { /* storage may be blocked */ } return { names: o.names !== false, eg: o.eg !== false, voice: !!o.voice, big: !!o.big, lastKey: '' }; })();
-function easySave() { try { localStorage.setItem(EASY_KEY, JSON.stringify({ names: EASY.names, eg: EASY.eg, voice: EASY.voice, big: EASY.big })); } catch (e) { /* ignore */ } }
+const EASY = (() => { let o = {}; try { o = JSON.parse(localStorage.getItem(EASY_KEY) || '{}') || {}; } catch (e) { /* storage may be blocked */ } return { names: o.names !== false, voice: !!o.voice, big: !!o.big, lastKey: '' }; })();
+function easySave() { try { localStorage.setItem(EASY_KEY, JSON.stringify({ names: EASY.names, voice: EASY.voice, big: EASY.big })); } catch (e) { /* ignore */ } }
 
 /* ---------- names in Arabic letters ---------- */
 // Common names spelled the usual Arabic way (g is written ج, as an Egyptian reads it).
@@ -1997,38 +2003,6 @@ function easySearchHit(q, w) {
   return qs.every(x => ns.some(y => y === x || y.startsWith(x) || (x.length >= 3 && y.length >= 3 && x.startsWith(y))));
 }
 
-/* ---------- simple Egyptian words ---------- */
-const EG_RULES = [
-  ['وما رجع للحين', 'ولسه مرجعش'], ['وما رجعوا للحين', 'ولسه مرجعوش'], ['وما رجعوا', 'ولسه مرجعوش'], ['وما رجع', 'ولسه مرجعش'], ['ما رجعوا', 'مرجعوش'], ['ما رجع', 'مرجعش'],
-  ['ما فيه', 'مفيش'], ['ما فيها', 'مفيهاش'], ['ما لقيت', 'ملقتش'], ['ما قدرت', 'مقدرتش'], ['ما عرفت', 'معرفتش'], ['ما انحفظ', 'ما اتحفظش'], ['ما انحفظت', 'ما اتحفظتش'],
-  ['ما يقدر', 'مش هيقدر'], ['ما عنده', 'معندوش'], ['ما عندهم', 'معندهمش'], ['ما تحتاج', 'مش محتاج'], ['يسكن برّا', 'ساكن بره'], ['يسكن برا', 'ساكن بره'],
-  ['مرة ثانية', 'تاني'], ['جرّب مرة ثانية', 'جرّب تاني'],
-  ['لهذي ال([\\p{L}\\p{M}]+)', 'لل$1 دي'], ['لهذا ال([\\p{L}\\p{M}]+)', 'لل$1 ده'], ['بهذي ال([\\p{L}\\p{M}]+)', 'بال$1 دي'], ['بهذا ال([\\p{L}\\p{M}]+)', 'بال$1 ده'], ['هذولي', 'دول'],
-  ['هذي (ال[\\p{L}\\p{M}]+)', '$1 دي'], ['هذا (ال[\\p{L}\\p{M}]+)', '$1 ده'], ['هذول (ال[\\p{L}\\p{M}]+)', '$1 دول'], ['هذي', 'دي'], ['هذا', 'ده'], ['هذول', 'دول'],
-  ['مو', 'مش'], ['وش', 'إيه'], ['ليش', 'ليه'], ['للحين', 'لسه'], ['الحين', 'دلوقتي'], ['وين', 'فين'], ['كذا', 'كده'], ['لين', 'لحد ما'],
-  ['الثاني', 'التاني'], ['الثانية', 'التانية'], ['ثاني', 'تاني'], ['ثانية', 'تانية'], ['ثانيه', 'تانية'],
-  ['برّا', 'بره'], ['برا', 'بره'], ['تبي', 'عايز'], ['يبي', 'عايز'], ['تبغى', 'عايز'],
-  ['القروب', 'الجروب'], ['قروب', 'جروب'], ['الجوال', 'الموبايل'], ['جوال', 'موبايل'], ['جوالك', 'موبايلك'],
-  ['انحفظ', 'اتحفظ'], ['انحفظت', 'اتحفظت'], ['انحذف', 'اتمسح'], ['انحذفوا', 'اتمسحوا'], ['انحذفت', 'اتمسحت'], ['ينحذف', 'هيتمسح'], ['ينحذفون', 'هيتمسحوا'], ['تنحذف', 'تتمسح'],
-  ['انضاف', 'اتضاف'], ['انضافوا', 'اتضافوا'], ['انتسخ', 'اتنسخ'], ['انقفل', 'اتقفل'],
-  ['بتطلع', 'هتطلع'], ['بيطلع', 'هيطلع'], ['بيصير', 'هيبقى'], ['بتصير', 'هتبقى'], ['بيروح', 'هيروح'], ['بيرجع', 'هيرجع'], ['بيكون', 'هيكون'],
-  ['إذا', 'لو'], ['اذا', 'لو'], ['وإذا', 'ولو'], ['واذا', 'ولو'], ['فإذا', 'فلو'], ['اختر', 'اختار'], ['واختر', 'واختار'], ['سوّى', 'عمل'], ['سوى', 'عمل'],
-  ['للقروب', 'للجروب'], ['بالقروب', 'بالجروب'], ['والقروب', 'والجروب'], ['يصير', 'يبقى'], ['ويصير', 'ويبقى'], ['تصير', 'تبقى'], ['بينحذف', 'هيتمسح'], ['ينشال', 'هيتشال'],
-  ['أحد', 'حد'], ['مثل', 'زي'], ['لحالها', 'لوحدها'], ['لحاله', 'لوحده'],
-].map(([a, b]) => [new RegExp(`(?<![\\p{L}\\p{M}])(?:${a})(?![\\p{L}\\p{M}])`, 'gu'), b]);
-function eg(t) {
-  if (!t || !/[؀-ۿ]/.test(t)) return t;
-  let s = t; for (const [re, b] of EG_RULES) s = s.replace(re, b);
-  return s;
-}
-const EG_SKIP = 'script,style,textarea,input,select,.arn,.wn,.wname,.num,.ltr,[data-raw],[dir="ltr"]';
-function easyDialect(root) {
-  if (!EASY.eg || !root) return;
-  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => (/[؀-ۿ]/.test(n.nodeValue) && !(n.parentElement && n.parentElement.closest(EG_SKIP))) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
-  const list = []; while (tw.nextNode()) list.push(tw.currentNode);
-  for (const n of list) { const v = eg(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
-  if (root.querySelectorAll) root.querySelectorAll('input[placeholder]').forEach(i => { const v = eg(i.placeholder); if (v !== i.placeholder) i.placeholder = v; });
-}
 function easyNames(root) {
   if (!root || !root.querySelectorAll) return;
   root.querySelectorAll('.wn, .wname').forEach(el => {
@@ -2040,13 +2014,13 @@ function easyNames(root) {
     el.after(s);
   });
 }
-function easyApply(root) { easyNames(root); easyDialect(root); }
+const easyApply = easyNames;
 let easyQueued = false;
 function easyQueue() { if (easyQueued) return; easyQueued = true; requestAnimationFrame(() => { easyQueued = false; easyApply(document.body); }); }
 
 /* ---------- a voice that reads the screen ---------- */
 function easyVoice() {
-  try { const ar = speechSynthesis.getVoices().filter(v => /^ar/i.test(v.lang)); return ar.find(v => /eg/i.test(v.lang)) || ar.find(v => /sa/i.test(v.lang)) || ar[0] || null; } catch (e) { return null; }
+  try { const ar = speechSynthesis.getVoices().filter(v => /^ar/i.test(v.lang)); return ar.find(v => /sa/i.test(v.lang)) || ar[0] || null; } catch (e) { return null; }
 }
 function speakText(t) {
   return String(t || '')
@@ -2056,12 +2030,12 @@ function speakText(t) {
 }
 function say(text) {
   let syn; try { syn = window.speechSynthesis; } catch (e) { syn = null; }
-  if (!syn || typeof SpeechSynthesisUtterance === 'undefined') { toast(eg('الموبايل ده مفيهوش صوت للقراءة')); return false; }
-  const t = speakText(eg(text)); if (!t) return false;
+  if (!syn || typeof SpeechSynthesisUtterance === 'undefined') { toast('هذا الجوال ما فيه صوت للقراءة'); return false; }
+  const t = speakText(text); if (!t) return false;
   try {
     syn.cancel();
     const u = new SpeechSynthesisUtterance(t), v = easyVoice();
-    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'ar-EG';
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'ar-SA';
     u.rate = 0.92; syn.speak(u);
     EASY.said = t;
   } catch (e) { console.warn('say', e); return false; }
@@ -2069,11 +2043,11 @@ function say(text) {
 }
 function easyLabel(b) { const c = b.cloneNode(true); c.querySelectorAll('small, svg, .arn').forEach(x => x.remove()); return c.innerText.replace(/\s+/g, ' ').trim(); }
 function homeSpeech() {
-  if (!S.ready) return 'لسه بيحمّل.';
+  if (!S.ready) return 'جاري التحميل.';
   const h = S.h, t = totals(h), parts = [`${H[h].name}. ساكنين ${t.present}، وفيه ${t.free} سرير فاضي.`];
-  const vd = vacationsDue().length; if (vd) parts.push(`فيه ${vd} عمال إجازتهم خلصت ولسه مرجعوش.`);
-  if (S.q) parts.push(`بتدوّر على ${S.q}.`);
-  parts.push('لو حد داخل السكن اضغط الزرار الأخضر «دخول». لو حد خارج اضغط الزرار الأحمر «خروج».');
+  const vd = vacationsDue().length; if (vd) parts.push(`فيه ${vd} عمال خلصت إجازتهم وما رجعوا.`);
+  if (S.q) parts.push(`تدوّر على ${S.q}.`);
+  parts.push('إذا أحد داخل السكن اضغط الزر الأخضر «دخول». وإذا أحد طالع اضغط الزر الأحمر «خروج».');
   return parts.join(' ');
 }
 function screenSpeech() {
@@ -2087,9 +2061,9 @@ function screenSpeech() {
     body.querySelectorAll('.lead, .warnbox, .banner, .kp-label, .empty-note, .cmp-alert, .bigroom').forEach(x => parts.push(tx(x)));
     const rows = [...body.querySelectorAll('.wrow')];
     if (rows.length && rows.length <= 8) rows.forEach(r => { const a = r.querySelector('.arn') || r.querySelector('.wn'), num = r.querySelector('.ws .num'), rb = r.querySelector('.rbadge'); parts.push(`${tx(a)}${num && tx(num) ? '، رقم ' + tx(num) : ''}${rb ? '، غرفة ' + tx(rb).replace(/\D+/g, '') : ''}`); });
-    else if (rows.length) parts.push(`فيه ${rows.length} عامل في القايمة`);
+    else if (rows.length) parts.push(`فيه ${rows.length} عامل في القائمة`);
     const tiles = [...body.querySelectorAll('.tile')].map(easyLabel).filter(Boolean);
-    if (tiles.length) parts.push('اختار: ' + tiles.join('، أو '));
+    if (tiles.length) parts.push('اختر: ' + tiles.join('، أو '));
     const rooms = [...body.querySelectorAll('[data-act="pick-room"]')].slice(0, 3).map(b => b.dataset.n);
     if (rooms.length) parts.push(`الغرف المقترحة: ${rooms.join('، ')}`);
     if (parts.length < 3) { const c = body.querySelector('.card, .menu'); if (c) parts.push(tx(c).slice(0, 220)); }
@@ -2111,15 +2085,14 @@ function openEasy() {
   const tog = (k, icon, label, sub) => `<button class="mitem tog ${EASY[k] ? 'on' : ''}" data-act="easy-tog" data-k="${k}">${icon}<span>${label}<small>${sub}</small></span><span class="sw" aria-hidden="true"></span></button>`;
   Sheets.push({ live: true, render: () => ({
     title: `${ICON.speaker}تسهيلات`,
-    body: `<p class="lead" style="margin-top:0">عشان اللي بيعدّل يقدر يشتغل حتى لو القراية صعبة عليه.</p>
+    body: `<p class="lead" style="margin-top:0">عشان اللي يعدّل يقدر يشتغل حتى لو القراءة صعبة عليه.</p>
       <div class="menu">
-        ${tog('voice', ICON.speaker, 'الصوت يقرا كل شاشة لوحده', 'أول ما تفتح شاشة جديدة يقرالك المكتوب فيها')}
+        ${tog('voice', ICON.speaker, 'الصوت يقرا كل شاشة لحاله', 'أول ما تفتح شاشة جديدة يقرا لك المكتوب فيها')}
         ${tog('names', ICON.user, 'الأسماء بالعربي', 'يكتب اسم العامل بالعربي تحت الاسم الإنجليزي')}
-        ${tog('eg', ICON.note, 'كلام مصري بسيط', 'الكلام اللي في الصفحة باللهجة المصرية')}
-        ${tog('big', ICON.search, 'خط كبير', 'يكبّر الكلام والزراير')}
-        <button class="mitem" data-act="say-test">${ICON.speaker}<span>جرّب الصوت<small>اضغط وهتسمع</small></span></button>
+        ${tog('big', ICON.search, 'خط كبير', 'يكبّر الكلام والأزرار')}
+        <button class="mitem" data-act="say-test">${ICON.speaker}<span>جرّب الصوت<small>اضغط واسمع</small></span></button>
       </div>
-      <div class="banner info" style="margin-top:14px">${ICON.info}<div>في كل شاشة فيه زرار 🔊 فوق. اضغطه والصفحة تقرالك المكتوب. ولو عايز تكتب اسم من غير كيبورد، اضغط المايك 🎤 اللي في كيبورد الموبايل واتكلم.</div></div>`,
+      <div class="banner info" style="margin-top:14px">${ICON.info}<div>في كل شاشة فيه زر 🔊 فوق. اضغطه والصفحة تقرا لك المكتوب. وإذا تبي تكتب اسم بصوتك، اضغط المايك 🎤 اللي في كيبورد الجوال وتكلّم.</div></div>`,
   }) });
 }
 function easyInit() {
@@ -2134,13 +2107,13 @@ function easyInit() {
 }
 const EASY_ACT = {
   say: () => { try { if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; } } catch (e) { /* ignore */ } say(screenSpeech()); },
-  'say-test': () => say('أهلاً. أنا هقرالك الشاشة. اضغط الزرار الأخضر لما حد يدخل السكن، والزرار الأحمر لما حد يخرج.'),
+  'say-test': () => say('أهلاً. أنا أقرا لك الشاشة. اضغط الزر الأخضر إذا أحد دخل السكن، والزر الأحمر إذا أحد طلع.'),
   'easy-open': () => { Sheets.closeAll(); openEasy(); },
   'easy-tog': el => {
     const k = el.dataset.k; EASY[k] = !EASY[k]; easySave(); easyBig(); EASY.lastKey = '';
     if (k === 'voice' && !EASY.voice) { try { speechSynthesis.cancel(); } catch (e) { /* ignore */ } }
     render(); Sheets.redraw();
-    if (k === 'voice' && EASY.voice) say('تمام. الصوت شغال، وهقرالك كل شاشة جديدة.');
+    if (k === 'voice' && EASY.voice) say('تمام. الصوت شغال، وأقرا لك كل شاشة جديدة.');
   },
 };
 /* =====================================================================
@@ -2603,7 +2576,7 @@ const Sheets = {
     const el = document.createElement('section'); el.className = 'sheet' + (spec.wide ? ' wide' : '');
     el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
     $('#sheets').append(el); this.stack.push({ spec, el }); this.draw(this.stack.length - 1);
-    setTimeout(() => { const f = el.querySelector('[autofocus]') || el.querySelector('.sh-head button'); f && f.focus({ preventScroll: true }); }, 30);
+    setTimeout(() => { if (el.contains(document.activeElement)) return; const f = el.querySelector('[autofocus]') || el.querySelector('.sh-head button'); f && f.focus({ preventScroll: true }); }, 30);
   },
   draw(i) {
     const { spec, el } = this.stack[i]; const v = spec.render();
@@ -3379,7 +3352,7 @@ window.addEventListener('online', () => gFlushSoon(300));
 
 /* ---------- who needs attention ---------- */
 function gFlags() {
-  const out = { unseen: [], back: [], vis: [], tmp: [], n: 0 }; if (!G.info) return out;
+  const out = { unseen: [], back: [], vis: [], tmp: [], man: [], n: 0 }; if (!G.info) return out;
   const lim = gNow() - (G.info.days || 3) * 864e5, start = G.info.start || 0, here = new Set(), last = new Map();
   for (const w of S.workers.values()) if (!w.label && w.code === 1) gKeys(w).forEach(k => here.add(k));
   for (const w of S.workers.values()) {
@@ -3391,12 +3364,13 @@ function gFlags() {
   out.unseen.sort((a, b) => a.t - b.t || a.w.room - b.w.room);
   out.vis = [...G.seen.values()].filter(s => s.dir === 'vin').sort((a, b) => a.ts - b.ts);
   out.fin = G.role === 'g' ? [] : oldFinals().filter(w => { const s = gSeenOf(w); return s && /^-[اإ]خلاء/.test(s.chg); });      // final exits from the gate, waiting for a yes
-  out.n = out.unseen.length + out.back.length + out.fin.length + out.tmp.length + out.vis.filter(s => gNow() - s.ts > 12 * 36e5).length;
+  out.man = manRows();
+  out.n = out.man.length + out.unseen.length + out.back.length + out.fin.length + out.tmp.length + out.vis.filter(s => gNow() - s.ts > 12 * 36e5).length;
   return out;
 }
 let gFlagN = 0, gFlagAt = 0;
 function gFlagCount() { const t = Date.now(); if (t - gFlagAt > 1200) { gFlagAt = t; gFlagN = gFlags().n; } return gFlagN; }      // counting everyone on every scan would slow a cheap phone
-const gToday = () => { const d = (G.info && G.info.day && G.info.day[isoDay()]) || [0, 0, 0, 0, 0]; const add = [0, 0]; for (const e of G.q) if (e.dir === 'in') add[0]++; else if (e.dir === 'out') add[1]++; return [d[0] + add[0], d[1] + add[1], d[2], d[3], d[4]]; };
+const gToday = () => { const d = (G.info && G.info.day && G.info.day[isoDay()]) || [0, 0, 0, 0, 0]; const add = [0, 0, 0]; for (const e of G.q) if (e.dir === 'in' || e.dir === 'out') { add[e.dir === 'in' ? 0 : 1]++; if (e.how !== 'card') add[2]++; } return [d[0] + add[0], d[1] + add[1], d[2], d[3], d[4] + add[2]]; };
 
 /* ---------- the camera ---------- */
 const CAM = { stream: null, run: false, starting: false, det: null, err: '', torch: false, canTorch: false, timer: null, cv: null, lock: null, hot: 0 };
@@ -3503,7 +3477,7 @@ function gTodo(t) { const k = t.key || t.code; G.todo = [{ id: gId(), ts: gNow()
 function gPass(w, how, tmp = '') {      // tmp: something about his temporary card. The pass is always saved, and the guard is asked.
   const dir = G.dir, s = gSeenOf(w), now = gNow(), ask = tmp && w.code === 1 ? { kind: 'temp', tmp, dir, w } : null;
   if (s && s.dir === dir && now - s.ts < 120000) { if (ask) { gBeep('warn'); gShow(ask); return; } gBeep(dir); gShow({ kind: 'dup', dir, w }); return; }
-  const ev = gPush({ dir, how, key: gKey(w), h: w.h, room: w.room, name: displayName(w.name), emp: w.emp, note: w.code !== 1 ? 'مسجل خارج السكن' : tmp === 'end' ? 'بطاقته المؤقتة انتهت' : '' });
+  const ev = gPush({ dir, how, key: gKey(w), h: w.h, room: w.room, name: displayName(w.name), emp: w.emp, note: [w.code !== 1 ? 'مسجل خارج السكن' : tmp === 'end' ? 'بطاقته المؤقتة انتهت' : '', how === 'num' || how === 'hand' ? noCodeNote(w) : ''].filter(Boolean).join(' · ') });
   G.recent.unshift({ id: ev.id, key: ev.key, dir, w: { h: w.h, room: w.room, name: w.name }, ts: ev.ts, out: w.code !== 1 }); G.recent.length = Math.min(G.recent.length, 12);
   if (ask) { ask.ev = ev; gBeep('warn'); gOdd(ev); gTodo({ kind: 'temp', key: ev.key }); gShow(ask); return; }
   if (w.code === 1) { gBeep(dir); gOdd(ev); gShow({ kind: 'ok', dir, w, ev }); return; }
@@ -3545,8 +3519,8 @@ let gResT = null;
 function gShow(r) {
   const o = G.res, now = Date.now(); if (r.kind === 'ok' && o && o.kind === 'ok' && o.dir === r.dir && now - o.at0 < 1600) r.prev = o.w;      // two cards at once: both names stay on the screen
   r.at0 = now; G.res = r; clearTimeout(gResT);
-  gResT = setTimeout(() => { if (G.res === r) { G.res = null; gRes(); } }, r.kind === 'ok' && (r.dir === 'out' || (r.ev && r.ev.how === 'num')) ? 9000 : r.kind === 'note' ? 2200 : r.kind === 'ok' || r.kind === 'dup' ? 4000 : 12000);
-  const k = r.kind === 'ok' || r.kind === 'dup' ? r.dir : r.kind === 'note' ? '' : 'warn', el = $('.g-cam');
+  gResT = setTimeout(() => { if (G.res === r) { G.res = null; gRes(); } }, r.kind === 'ok' && (r.dir === 'out' || (r.ev && r.ev.how !== 'card')) ? 9000 : r.kind === 'note' ? 2200 : r.kind === 'ok' || r.kind === 'dup' ? 4000 : 12000);
+  const k = r.kind === 'ok' || r.kind === 'dup' || r.kind === 'man' ? r.dir : r.kind === 'note' ? '' : 'warn', el = $('.g-cam');
   if (el && k) { el.classList.remove('fl-in', 'fl-out', 'fl-warn'); void el.offsetWidth; el.classList.add('fl-' + k); }      // the whole picture flashes, so the resident sees it from a step away
   gRender();
 }
@@ -3577,7 +3551,7 @@ function gDirs() {
 }
 function gCam() {
   if (!G.open) return; const e = CAM.err;
-  gSet('g-msg', e ? `<div class="g-err">${ICON.camera}<b>${e === 'denied' ? 'الكاميرا مقفلة' : e === 'net' ? 'ما قدرت أجهّز القارئ' : 'ما فيه كاميرا'}</b><span>${e === 'denied' ? 'اسمح للصفحة تستخدم الكاميرا من إعدادات المتصفح، أو سجّل بزر «بدون بطاقة».' : e === 'net' ? 'تأكد من الإنترنت وجرّب مرة ثانية.' : 'سجّل بزر «بدون بطاقة».'}</span><button class="small-btn" data-act="g-cam">${ICON.camera}جرّب مرة ثانية</button></div>`
+  gSet('g-msg', e ? `<div class="g-err">${ICON.camera}<b>${e === 'denied' ? 'الكاميرا مقفلة' : e === 'net' ? 'ما قدرت أجهّز القارئ' : 'ما فيه كاميرا'}</b><span>${e === 'denied' ? 'اسمح للصفحة تستخدم الكاميرا من إعدادات المتصفح، أو سجّل بزر «نسي الكود».' : e === 'net' ? 'تأكد من الإنترنت وجرّب مرة ثانية.' : 'سجّل بزر «نسي الكود».'}</span><button class="small-btn" data-act="g-cam">${ICON.camera}جرّب مرة ثانية</button></div>`
     : CAM.run ? '' : '<div class="g-err"><div class="spin"></div><span>جاري فتح الكاميرا…</span></div>');
   gSet('g-tools', CAM.run ? `${CAM.canTorch ? `<button class="icon-btn ${CAM.torch ? 'on' : ''}" data-act="g-torch" aria-label="الكشاف">${ICON.torch}</button>` : ''}<button class="icon-btn" data-act="g-flip" aria-label="بدّل الكاميرا">${ICON.flip}</button>` : '');
 }
@@ -3589,12 +3563,15 @@ function gRes() {
     const head = r.kind === 'dead' ? 'بطاقة ملغية' : 'بطاقة مو معروفة', sub = r.kind === 'dead' ? `${esc(r.name)} · ${esc(r.why)}${r.at ? ` <bdi>${gDay(r.at)}</bdi>` : ''}` : r.name ? `رقمها <b class="num">${esc(r.name)}</b>` : 'صاحبها مو في الجداول';
     gSet('g-res', `<div class="g-r warn stop"><div class="g-rt">${ICON.xcircle}<span class="g-txt"><b>${head}</b><small>${sub}</small></span></div>${why('وقّفه على جنب، وكمّل المسح:', [['g-nocard', 'دوّر عليه'], ['g-new', 'عامل جديد'], ['g-visitor', 'زائر']])}</div>`); return;
   }
+  if (r.kind === 'man') {
+    gSet('g-res', `<div class="g-r ${r.dir}" data-id="${r.ev.id}"><div class="g-rt">${ICON.edit}<span class="g-txt"><b>${esc(arName(r.name) || r.name)}</b><small>انكتب يدوي${r.room ? ` · يقول غرفة <b class="num">${r.room}</b>` : ''}</small></span><em>${r.dir === 'in' ? 'دخول' : 'خروج'}</em></div>${r.dir === 'in' ? why('ساكن جديد عندنا؟', [['g-man-add', 'نعم، أضفه للسكن', `data-k="${esc(r.key)}"`], ['g-res-x', 'لا']]) : ''}</div>`); return;
+  }
   const w = r.w, ok = r.kind === 'ok' || r.kind === 'dup', word = r.dir === 'in' ? 'دخول' : 'خروج', id = `data-id="${esc(w.id)}"`, tl = tempLive(w);
   const last = clean(String(w.notes || '').split('|').pop()).slice(0, 60);
   const sub = r.kind === 'dup' ? 'انسجل من شوي' : r.kind === 'back' ? `مسجل خارج السكن${last ? `: ${last}` : ''}` : r.kind === 'gone' ? 'مسجل خارج السكن من قبل' : r.kind === 'temp' ? { end: 'بطاقته المؤقتة انتهت', old: 'هذي بطاقته القديمة', num: 'صار عنده رقم وظيفي' }[r.tmp] : gPlace(w.h, w.room) + (tl ? ` · مؤقتة، ${tempLeft(tl)}` : '');
   const bed = r.kind === 'back' && (x => x && x.available)(roomOf(w.h, w.room));
   gSet('g-res', `<div class="g-r ${ok ? r.dir : 'warn'}" data-id="${r.ev ? r.ev.id : ''}">${r.prev ? `<div class="g-prev">${ICON.check}<span>${esc(gName(r.prev))}</span></div>` : ''}<div class="g-rt">${ok ? ICON.check : ICON.alert}<span class="g-txt"><b>${esc(gName(w))}</b><i dir="ltr">${esc(displayName(w.name))}</i><small>${esc(sub)}</small></span><em>${word}</em></div>
-    ${r.kind === 'ok' && r.ev && r.ev.how === 'num' ? why('ما معه الكود؟', [['g-card', 'خلّيه يصوّره الحين', id]]) : ''}
+    ${r.kind === 'ok' && r.ev && (r.ev.how === 'num' || r.ev.how === 'hand') ? why('ما معه الكود؟', [['g-card', 'خلّيه يصوّره الحين', id]]) : ''}
     ${r.kind === 'temp' ? (r.tmp === 'end' ? why('استلم رقم وظيفي؟', [['g-num', 'نعم، اكتبه', id], ['g-renew', 'لا، جدّد أسبوع', id]]) : why('سلّمه بطاقته الجديدة:', [['g-card', 'اعرض البطاقة', id]])) : ''}
     ${(r.kind === 'ok' || r.kind === 'temp') && r.dir === 'out' ? why('مو راجع اليوم؟', [['g-left', 'إجازة', 'data-k="vacation"'], ['g-left', 'موقع ثاني', 'data-k="site"'], ['g-left', 'خروج نهائي', 'data-k="final"']]) : ''}
     ${r.kind === 'back' ? why('رجع يسكن معنا؟', [...(bed ? [['g-return', `نعم، غرفته ${w.room}`, id]] : []), ['g-return2', bed ? 'غرفة ثانية' : 'نعم، اختر غرفة', id], ['g-res-x', 'زيارة بس']]) : ''}</div>`);
@@ -3611,14 +3588,14 @@ function gRecent() {
   gSet('g-body', `<div class="g-count"><span>${ICON.in}<b class="num">${t[0]}</b> دخول</span><span>${ICON.out}<b class="num">${t[1]}</b> خروج</span><small>اليوم</small></div>
     ${gTodoHtml()}
     ${window.DEMO ? demoStrip() : ''}
-    ${G.recent.length ? `<div class="g-rec">${G.recent.map((x, i) => `<div class="g-row ${x.dir}">${ICON[x.dir]}<span class="g-rn">${esc(gName(x.w))}</span><small>${gPlace(x.w.h, x.w.room)} · <bdi>${gTime(x.ts)}</bdi></small>${i === 0 ? `<button class="small-btn" data-act="g-flipdir" data-id="${x.id}">${ICON.undo}غلط، اعكسها</button>` : ''}</div>`).join('')}</div>` : `<p class="g-hint">${ICON.qr}<span>اختر «دخول» أو «خروج»، وخلّ العامل يقرّب الكود من الكاميرا. الكل يمسح، معه شنطة أو ما معه.</span></p>`}`);
+    ${G.recent.length ? `<div class="g-rec">${G.recent.map((x, i) => `<div class="g-row ${x.dir}">${ICON[x.dir]}<span class="g-rn">${esc(gName(x.w))}</span><small>${x.man ? 'انكتب يدوي' : gPlace(x.w.h, x.w.room)} · <bdi>${gTime(x.ts)}</bdi></small>${i === 0 ? `<button class="small-btn" data-act="g-flipdir" data-id="${x.id}">${ICON.undo}غلط، اعكسها</button>` : ''}</div>`).join('')}</div>` : `<p class="g-hint">${ICON.qr}<span>اختر «دخول» أو «خروج»، وخلّ العامل يقرّب الكود من الكاميرا. الكل يمسح، معه شنطة أو ما معه.</span></p>`}`);
   const n = gFlagCount();
-  gSet('g-bar', `<button data-act="g-nocard">${ICON.keypad}<span>بدون بطاقة</span></button><button data-act="g-visitor">${ICON.user}<span>زائر</span></button><button data-act="g-alerts">${ICON.alert}<span>تنبيهات</span>${n ? `<b class="g-badge num">${n}</b>` : ''}</button>`);
+  gSet('g-bar', `<button class="go" data-act="g-nocard">${ICON.keypad}<span>نسي الكود</span></button><button data-act="g-visitor">${ICON.user}<span>زائر</span></button><button data-act="g-alerts">${ICON.alert}<span>تنبيهات</span>${n ? `<b class="g-badge num">${n}</b>` : ''}</button>`);
 }
 function gSpeech() {
   if (G.mode === 'list') return 'تفتيش الغرف. روح لأول غرفة وامسح الملصق اللي على الباب.';
   if (G.mode === 'room') return G.cur ? `غرفة ${G.cur.n}. امسح بطاقة كل واحد موجود، واللي مو موجود اضغط مو موجود.` : '';
-  return `البوابة. الحين على ${G.dir === 'in' ? 'دخول' : 'خروج'}. خلّ العامل يقرّب الكود من الكاميرا. لو ما معه الكود اضغط بدون بطاقة.`;
+  return `البوابة. الحين على ${G.dir === 'in' ? 'دخول' : 'خروج'}. خلّ العامل يقرّب الكود من الكاميرا. لو ما معه الكود اضغط نسي الكود.`;
 }
 
 /* ---------- panels ---------- */
@@ -3640,19 +3617,6 @@ function gHits(v) {
     if (sc) out.push([sc + (w.code === 1 ? .5 : 0), w]);
   }
   const seen = new Set(); return out.sort((a, b) => b[0] - a[0] || a[1].room - b[1].room || byOrd(a[1], b[1])).map(x => x[1]).filter(w => { const k = gKey(w); return seen.has(k) ? false : seen.add(k); }).slice(0, 14);
-}
-function openNoCard(extra) {
-  let v = '';
-  Sheets.push({ keepScroll: true, render: () => {
-    const hits = gHits(v);
-    return {
-      title: extra ? `${ICON.plus}شخص زيادة بالغرفة` : `${G.dir === 'in' ? ICON.in : ICON.out}${G.dir === 'in' ? 'دخول' : 'خروج'} بدون بطاقة`, tone: extra ? '' : G.dir,
-      body: `<div class="kp-label">${ICON.hash}الرقم الوظيفي أو رقم الغرفة</div><div class="kp-show" aria-live="polite">${v ? esc(v) : '<span class="ph">– – – –</span>'}</div>
-        ${hits.length ? `<div class="list" style="margin-top:12px">${hits.map(w => gRowBtn(w, extra ? 'ck-extra' : 'g-pick')).join('')}</div>` : v.length > 2 ? '<div class="empty-note">ما لقيت أحد بهذا الرقم.</div>' : ''}
-        ${extra ? `<button class="big ghost" style="width:100%;margin-top:14px" data-act="ck-extra">${ICON.help}<span>ما عنده رقم</span></button>` : ''}`,
-      footCls: 'g-keys', foot: `<div class="kp-keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button class="key" data-act="g-kp" data-k="${n}">${n}</button>`).join('')}<button class="key del" data-act="g-kp" data-k="del" aria-label="مسح رقم">⌫</button><button class="key" data-act="g-kp" data-k="0">0</button><button class="key" data-act="g-kp" data-k="clr" aria-label="من جديد">${ICON.undo}</button></div>`,
-    };
-  }, key: k => { v = k === 'del' ? v.slice(0, -1) : k === 'clr' ? '' : v.length < 10 ? v + k : v; Sheets.redraw(); } });
 }
 function openWhich(list, how) {
   Sheets.push({ how, render: () => ({ title: `${ICON.user}مين هو؟`, body: `<p class="lead" style="margin-top:0">الرقم هذا لأكثر من شخص. اختر اللي قدامك:</p><div class="list">${list.map(w => gRowBtn(w, 'g-pick')).join('')}</div>` }) });
@@ -3692,6 +3656,7 @@ function openAlerts() {
     const sec = (icon, t, n, sub, html) => n ? `<div class="sec-title">${icon}<span>${t} (${n})</span></div><p class="muted" style="margin:-4px 0 8px">${sub}</p><div class="list">${html}</div>` : '';
     const wait = G.info && G.info.start && gNow() - G.info.start < days * 864e5;
     const body = sec(ICON.in, 'دخلوا وهم مسجلين خارج السكن', f.back.length, 'رجعوا، والجدول للحين يقول إنهم برّا. اضغط على الشخص ورجّعه.', f.back.map(x => gRowBtn(x.w, 'g-back', `دخل ${gWhen(x.s.ts)}`)).join(''))
+      + sec(ICON.edit, 'انكتبوا يدوي، مو في الجداول', f.man.length, 'ما معهم كود، وما لقيناهم بالرقم ولا بالاسم. اضغط على الاسم وراجعه.', f.man.map(s => `<button class="wrow" data-act="g-man" data-k="${esc(s.key)}"><span class="flag emoji">✍️</span><span class="wb"><span class="wn">${esc(s.name)}</span><span class="ws">${s.emp ? `<span class="num">${esc(s.emp)}</span> · ` : ''}${s.dir === 'in' ? 'دخل' : 'طلع'} ${gWhen(s.ts)}</span></span>${s.room ? `<span class="rbadge num">${esc(s.room)}</span>` : ''}</button>`).join(''))
       + sec(ICON.idcard, 'بطاقات مؤقتة انتهت', f.tmp.length, 'اسألهم: استلموا رقم وظيفي؟ اضغط على الشخص.', f.tmp.map(w => gRowBtn(w, 'g-card', `انتهت ${dayAr(G.temps.get(cardBase(w)).until)}`)).join(''))
       + sec(ICON.help, `ما شفناهم من ${days === 1 ? 'يوم' : days === 2 ? 'يومين' : days + ' أيام'}`, f.unseen.length, 'مسجلين ساكنين، بس بطاقاتهم ما انمسحت. ممكن طلعوا إجازة أو موقع بدون تسجيل.', f.unseen.map(x => gRowBtn(x.w, 'worker', x.s && x.s.seen ? `آخر مرة ${gWhen(x.s.seen)}${x.s.dir === 'out' ? '، طلع' : ''}` : 'ما انمسحت بطاقته أبد')).join(''))
       + sec(ICON.user, 'زوار داخل', f.vis.length, 'اضغط على الزائر إذا طلع.', f.vis.map(s => `<button class="wrow" data-act="g-vout" data-k="${esc(s.key)}"><span class="flag emoji">👤</span><span class="wb"><span class="wn">${esc(s.name || 'زائر')}</span><span class="ws">دخل ${gWhen(s.ts)}${s.room ? ` · يزور غرفة <span class="num">${esc(s.room)}</span>` : ''}</span></span><span class="rbadge">طلع؟</span></button>`).join(''))
@@ -3867,7 +3832,8 @@ function gSummary() {
   const inn = chg.filter(s => s.chg[0] === '+' && K.get(s.key) && K.get(s.key).code === 1), out = chg.filter(s => s.chg[0] === '-' && !(K.get(s.key) && K.get(s.key).code === 1));
   if (inn.length) L.push('', `🟢 دخلوا يسكنون اليوم (${inn.length}):`, ...inn.map(s => { const w = K.get(s.key); return `• ${gName(w)} — ${gPlace(w.h, w.room)}${s.chg.length > 1 ? ` (${s.chg.slice(1)})` : ''}`; }));
   if (out.length) L.push('', `🔴 طلعوا اليوم (${out.length}):`, ...out.map(s => `• ${gName({ name: s.name })} — ${s.chg.slice(1) || 'خروج'}`));
-  if (t[0] || t[1]) L.push('', `🚪 البوابة اليوم: ${t[0]} دخول · ${t[1]} خروج${t[2] ? ` · ${t[2]} زوار` : ''}`);
+  if (t[0] || t[1]) L.push('', `🚪 البوابة اليوم: ${t[0]} دخول · ${t[1]} خروج${t[4] ? ` · ${t[4]} بدون كود` : ''}${t[2] ? ` · ${t[2]} زوار` : ''}`);
+  if (f.man.length) L.push('', `✍️ انكتبوا يدوي وهم مو في الجداول، راجعوهم (${f.man.length}): ${f.man.slice(0, 20).map(s => `${s.name}${s.emp ? ` (${s.emp})` : ''}`).join('، ')}${f.man.length > 20 ? '…' : ''}`);
   if (f.tmp.length) L.push('', `🪪 بطاقاتهم المؤقتة انتهت، اسألوهم عن الرقم الوظيفي (${f.tmp.length}): ${f.tmp.slice(0, 20).map(w => `${gName(w)} (${gPlace(w.h, w.room)})`).join('، ')}${f.tmp.length > 20 ? '…' : ''}`);
   if (f.unseen.length) L.push('', `👀 ما شفناهم من ${G.info.days} أيام (${f.unseen.length}): ${f.unseen.slice(0, 20).map(x => `${gName(x.w)} (${gPlace(x.w.h, x.w.room)})`).join('، ')}${f.unseen.length > 20 ? '…' : ''}`);
   return L;
@@ -3912,6 +3878,128 @@ function openGive(room) {
   };
   Sheets.push(spec); try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(l => { lock = l; }, () => {}); } catch (e) { /* optional */ }
 }
+
+/* ---------- he came without his code: the guard finds him by number or by name and asks him one question.
+   Whoever is not in the tables is written down by hand, and stays in «تنبيهات» until someone looks at it. ---------- */
+const NOCODE = /نسي الكود(?: · المرة (\d+))?/;
+const noCodeRun = s => { const m = s && (s.dir === 'in' || s.dir === 'out') && NOCODE.exec(s.note || ''); return m ? +(m[1] || 1) : 0; };      // how many passes in a row without the code
+const noCodeNote = w => { const n = noCodeRun(gSeenOf(w)) + 1; return 'نسي الكود' + (n > 1 ? ` · المرة ${n} ورا بعض` : ''); };
+function gNameHits(q) {      // Arabic or English letters, and spelling does not have to be exact. The closest names come first.
+  const n = normAr(q), qs = clean(q).split(/\s+/).map(skel).filter(x => x.length >= 2), seen = new Set(), out = []; if (n.length < 2) return out;
+  for (const w of S.workers.values()) {
+    if (w.label) continue; const a = normAr(displayName(w.name)), b = normAr(arName(w.name));
+    const sc = a === n || b === n ? 4 : a.startsWith(n) || (b && b.startsWith(n)) ? 3 : a.includes(n) || (b && b.includes(n)) ? 2 : easySearchHit(q, w) || (qs.length && (N => qs.every(x => N.some(y => y.startsWith(x))))(nameToks(w.name))) ? 1 : 0;
+    if (sc) out.push([sc + (w.code === 1 ? .5 : 0), w]);
+  }
+  return out.sort((x, y) => y[0] - x[0] || x[1].room - y[1].room || byOrd(x[1], y[1])).map(x => x[1]).filter(w => { const k = gKey(w); return seen.has(k) ? false : seen.add(k); });
+}
+// extra: a person found in a room during the weekend check · link: someone written by hand, now looked up in the tables
+function openNoCard(extra, link) {
+  let tab = 'num', v = '', q = '';
+  const rows = () => {
+    const num = tab === 'num' || /^[\d٠-٩\s]+$/.test(q), hits = tab === 'num' ? gHits(v) : num ? gHits(q) : gNameHits(q), many = hits.length > 25, none = !hits.length && (tab === 'num' ? v : clean(q)).length > 2;
+    return (hits.length ? `<div class="list">${hits.slice(0, 25).map(w => gRowBtn(w, extra ? 'ck-extra' : 'g-ask')).join('')}</div>${many ? '<p class="muted center" style="margin:0">فيه غيرهم. اكتب اسمه كامل.</p>' : ''}` : none ? `<div class="empty-note">ما لقيت أحد ${num ? 'بهذا الرقم' : 'بهذا الاسم'}.</div>` : '')
+      + (link ? '' : extra ? `<button class="big ghost" data-act="ck-extra">${ICON.help}<span>ما عنده رقم</span></button>` : `<button class="big ${none ? 'neutral' : 'ghost'}" data-act="g-write">${ICON.edit}<span>ما لقيته؟ اكتب بياناته</span></button>`);
+  };
+  Sheets.push({
+    keepScroll: true, rows, link, typed: () => ({ num: tab === 'num' ? v : '', name: tab === 'num' ? '' : clean(q) }), setQ: x => { q = x; }, setTab: x => { tab = x; },
+    after: el => { const i = el.querySelector('#g-q'); if (i) { i.focus({ preventScroll: true }); i.setSelectionRange(q.length, q.length); } },
+    render: () => ({
+      title: extra ? `${ICON.plus}شخص زيادة بالغرفة` : link ? `${ICON.search}مين هو من الساكنين؟` : `${G.dir === 'in' ? ICON.in : ICON.out}نسي الكود · ${G.dir === 'in' ? 'دخول' : 'خروج'}`, tone: extra || link ? '' : G.dir,
+      body: `<div class="seg fg-seg"><button class="${tab === 'num' ? 'on' : ''}" data-act="fg-tab" data-k="num">برقمه</button><button class="${tab === 'num' ? '' : 'on'}" data-act="fg-tab" data-k="name">باسمه</button></div>
+        ${tab === 'num' ? `<div class="kp-label">${ICON.hash}الرقم الوظيفي، أو الإقامة، أو رقم الغرفة</div><div class="kp-show" aria-live="polite">${v ? esc(v) : '<span class="ph">– – – –</span>'}</div>` : `<div class="form"><label for="g-q">اكتب اسمه، بالعربي أو الإنجليزي<input id="g-q" value="${esc(q)}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label></div>`}
+        <div class="fg-res">${rows()}</div>`,
+      footCls: tab === 'num' ? 'g-keys' : '', foot: tab !== 'num' ? '' : `<div class="kp-keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button class="key" data-act="g-kp" data-k="${n}">${n}</button>`).join('')}<button class="key del" data-act="g-kp" data-k="del" aria-label="مسح رقم">⌫</button><button class="key" data-act="g-kp" data-k="0">0</button><button class="key" data-act="g-kp" data-k="clr" aria-label="من جديد">${ICON.undo}</button></div>`,
+    }),
+    key: k => { if (tab !== 'num') return; v = k === 'del' ? v.slice(0, -1) : k === 'clr' ? '' : v.length < 10 ? v + k : v; Sheets.redraw(); },
+  });
+}
+document.addEventListener('input', ev => {      // only the names under the box change, so the keyboard stays open
+  const t = Sheets.top(); if (!ev.target || ev.target.id !== 'g-q' || !t || !t.spec.setQ) return;
+  t.spec.setQ(ev.target.value); const el = t.el.querySelector('.fg-res'); if (el) el.innerHTML = t.spec.rows();
+});
+
+/* One question, so nobody passes with the number of someone else. What was typed to find him is never the question. */
+const roomSay = w => w.h === 'a' ? `${w.room}، الإداري` : String(w.room);
+function openIsHim(w, by, o = {}) {
+  const iq = idNorm(w.iq).slice(-4), emp = idNorm(w.emp), run = noCodeRun(gSeenOf(w)) + 1, dir = o.link ? '' : G.dir;
+  const [ask, ans] = by !== 'room' ? ['كم رقم غرفتك؟', roomSay(w)] : emp ? ['كم رقمك الوظيفي؟', w.emp] : iq ? ['كم آخر أربع أرقام في إقامتك؟', iq] : ['وش اسمك كامل؟', gName(w)], job = jobInfo(w.job);
+  Sheets.push({ yes: o.yes, no: o.no, how: by === 'name' ? 'hand' : 'num', id: w.id, render: () => ({
+    title: o.link ? `${ICON.user}هو هذا؟` : `${ICON.user}تأكد إنه هو`, tone: dir,
+    body: `${o.warn ? `<div class="warnbox" style="margin-bottom:12px">${ICON.alert}<span>${o.warn}</span></div>` : ''}<div class="card fg-who"><span class="flag emoji">${natFlag(w.nat)}</span><div><b>${esc(gName(w))}</b><i dir="ltr">${esc(displayName(w.name))}</i><small>${job ? `<span class="emoji">${job.e}</span> ${esc(job.ar)}` : ''}${w.code === 1 ? '' : ' · مسجل خارج السكن'}</small></div></div>
+      ${o.link ? '' : `<div class="fg-ask"><small>اسأله:</small><b>${ask}</b><div><small>الجواب الصحيح</small><strong class="${/^\d/.test(String(ans)) ? 'num' : ''}">${esc(ans)}</strong></div></div>`}
+      <div class="fg-kv">${emp ? `<span>الرقم الوظيفي <b class="num">${esc(w.emp)}</b></span>` : ''}<span>غرفة <b class="num">${esc(roomSay(w))}</b></span>${iq ? `<span>آخر الإقامة <b class="num">${iq}</b></span>` : ''}</div>
+      ${!o.link && run > 2 ? `<div class="hint">${ICON.info}<span>جاء بدون كود <b class="num">${run}</b> ${run > 10 ? 'مرة' : 'مرات'} ورا بعض. خلّه يصوّر الكود من جديد، أو اطبعوا له بطاقة.</span></div>` : ''}`,
+    foot: `<button class="big ${dir || 'neutral'}" data-act="g-yes">${ICON.check}<span>${o.link ? 'نعم، هو' : `نعم هو، ${dir === 'in' ? 'سجّل دخوله' : 'سجّل خروجه'}`}</span></button><button class="big ghost" data-act="g-nohim">مو هو</button>`,
+  }) });
+}
+
+/* Not in the tables: the guard writes what the man says. The pass is saved like any other, by hand. */
+function openWrite() {
+  const t = Sheets.top(), typed = t && t.spec.typed ? t.spec.typed() : {}, n = typed.num || '';
+  Sheets.push({ asked: new Set(), render: () => ({
+    title: `${ICON.edit}اكتب بياناته`, tone: G.dir,
+    body: `<p class="lead" style="margin-top:0">اسأله واكتب اللي يقوله.</p><div class="form">
+      <label for="fw-name">الاسم<input id="fw-name" value="${esc(typed.name || '')}" autocomplete="off"></label>
+      <label for="fw-emp">الرقم الوظيفي<input id="fw-emp" class="ltr" value="${n.length > 3 && n.length < 9 ? n : ''}" inputmode="numeric" maxlength="9" autocomplete="off"></label>
+      <label for="fw-iq">رقم الإقامة<input id="fw-iq" class="ltr" value="${n.length > 8 ? n : ''}" inputmode="numeric" maxlength="12" autocomplete="off"></label>
+      <label for="fw-room">رقم الغرفة<input id="fw-room" class="ltr" value="${n.length && n.length < 4 ? n : ''}" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+      <label for="fw-more">ملاحظة (اختياري)<input id="fw-more" autocomplete="off"></label></div>
+      <p class="muted">يكفي الاسم أو رقم واحد. اسمه يطلع في «تنبيهات» عشان المشرف يراجعه.</p>`,
+    foot: `<button class="big ${G.dir}" data-act="g-write-ok">${ICON.check}<span>${G.dir === 'in' ? 'سجّل دخوله' : 'سجّل خروجه'}</span></button>`,
+  }) });
+}
+const manKeyOf = (k, w) => k[1] === 'e' ? idNorm(w.emp) === k.slice(2) : k[1] === 'i' ? idNorm(w.iq) === k.slice(2) : k[1] === 'n' && nameKey(w) === k.slice(2);
+function saveWrite() {
+  const t = Sheets.top(), g = k => clean($('#fw-' + k)?.value || ''); if (!t || !t.spec.asked) return;
+  const name = g('name').slice(0, 60), emp = idNorm(g('emp')), iq = idNorm(g('iq')), room = Number(normDigits(g('room')).replace(/\D/g, '')) || '', more = g('more').slice(0, 60);
+  if (!name && !emp && !iq) { toast('اكتب اسمه أو رقمه أول'); return; } if (iq && !/^[12]\d{9}$/.test(iq)) { toast('رقم الإقامة 10 أرقام. صحّحه، أو اتركه فاضي.'); return; }
+  const all = [...S.workers.values()].filter(w => !w.label).sort((a, b) => (b.code === 1) - (a.code === 1) || (b.ord || 0) - (a.ord || 0)), toks = nameToks(name).length;
+  const byNum = all.find(w => (emp && idNorm(w.emp) === emp) || (iq && idNorm(w.iq) === iq)), byName = toks > 1 && all.find(w => nameKey(w) === nameKey({ name })), him = [byNum, byName].find(w => w && !t.spec.asked.has(gKey(w)));
+  if (him) {      // someone with this number or this name is in the tables: is it him?
+    openIsHim(him, 'num', { warn: him === byNum ? 'الرقم اللي كتبته مسجل بهذا الاسم.' : 'فيه ساكن بنفس الاسم.', no: () => { t.spec.asked.add(gKey(him)); toast('طيب. إذا البيانات صحيحة اضغط «سجّل» مرة ثانية'); } }); return;
+  }
+  const dir = G.dir, k = byNum || (!emp && !iq && (byName || !toks)) ? 'x' + gHash([name, emp, iq].join('|')) : emp ? 'e' + emp : iq ? 'i' + iq : 'n' + nameKey({ name }), key = 'm' + k, say = name || 'بدون اسم', s = G.seen.get(key);
+  if (s && s.dir === dir && gNow() - s.ts < 120000) { Sheets.closeAll(); gBeep(dir); gNote(`${say}: انسجل من شوي`); return; }
+  const ev = gPush({ dir, how: 'hand', key, h: '', room, name: say, emp, note: ['مو في الجداول', iq ? 'إقامة ' + iq : '', byNum ? `رقمه مسجل لـ ${displayName(byNum.name)}` : '', more].filter(Boolean).join(' · ') });
+  G.recent.unshift({ id: ev.id, key, dir, w: { h: '', room, name: say }, ts: ev.ts, man: true }); G.recent.length = Math.min(G.recent.length, 12);
+  Sheets.closeAll(); gBeep(dir); gShow({ kind: 'man', dir, name: say, room, key, ev });
+}
+
+/* Whoever was written by hand: he leaves the list when he is added to the tables with that number, or when someone says who he is. */
+const MAN_OK = 'راجعناه: ';
+function manRows() {
+  const L = [...G.seen.values()].filter(s => s.key[0] === 'm' && (s.dir === 'in' || s.dir === 'out') && !s.name.startsWith(MAN_OK) && s.ts > gNow() - 30 * 864e5); if (!L.length) return L;
+  const here = [...S.workers.values()].filter(w => !w.label && w.code === 1); return L.filter(s => !here.some(w => manKeyOf(s.key, w))).sort((a, b) => b.ts - a.ts);
+}
+const manIq = s => (/إقامة (\d{10})/.exec(s.note || '') || [])[1] || '';
+function manClose(s, note) { gPush({ dir: 'fix', to: s.dir, key: s.key, h: '', room: s.room, name: MAN_OK + s.name, emp: s.emp, note }); }
+function openMan(key) {
+  Sheets.push({ live: true, render: () => {
+    const s = manRows().find(x => x.key === key); if (!s) return { title: `${ICON.user}انكتب يدوي`, body: `<div class="empty-note">${ICON.check}<br>خلصت مراجعته.</div>` };
+    const kv = (a, b, num) => b ? `<div><small>${a}</small><b class="${num ? 'num' : ''}" ${num ? '' : 'data-raw'}>${b}</b></div>` : '', more = (s.note || '').split(' · ').filter(x => x !== 'مو في الجداول' && !/^إقامة \d/.test(x)).join(' · ');
+    return { title: `${ICON.user}انكتب يدوي`, body: `<div class="card fg-man">${kv('الاسم', esc(s.name))}${kv('الرقم الوظيفي', esc(s.emp), 1)}${kv('رقم الإقامة', manIq(s), 1)}${kv('الغرفة اللي قالها', esc(s.room), 1)}${kv(s.dir === 'in' ? 'دخل' : 'طلع', gWhen(s.ts))}${kv('الحارس', esc(s.by))}${kv('ملاحظة', esc(more))}</div>
+      <div class="menu"><button class="mitem" data-act="g-man-add" data-k="${esc(key)}">${ICON.plus}<span>ساكن جديد، أضفه للسكن<small>بياناته تنكتب لحالها، وتختار غرفته</small></span></button>
+      <button class="mitem" data-act="g-man-who" data-k="${esc(key)}">${ICON.search}<span>هو ساكن عندنا، دوّر عليه<small>الحارس كتب رقمه أو اسمه غلط</small></span></button>
+      ${G.role === 'g' ? '' : `<button class="mitem" data-act="g-man-ok" data-k="${esc(key)}">${ICON.check}<span>راجعته، شيله من القائمة<small>حركته تبقى محفوظة في الجدول</small></span></button>`}</div>` };
+  } });
+}
+const FORGOT_ACT = {
+  'g-nocard': () => openNoCard(), 'fg-tab': el => { Sheets.top().spec.setTab(el.dataset.k); Sheets.redraw(); },
+  'g-ask': el => {
+    const w = S.workers.get(el.dataset.id), t = Sheets.top(); if (!w || !t) return; const { num, name } = t.spec.typed(), n = idNorm(num || name), by = !n ? 'name' : n.length <= 3 && idNorm(w.emp) !== n && w.room === +n ? 'room' : 'num', s = t.spec.link;
+    openIsHim(w, by, s ? { link: true, yes: () => {
+      const o = gSeenOf(w); if (!o || s.ts > o.ts) gPush({ dir: 'fix', to: s.dir, ts: s.ts, key: gKey(w), h: w.h, room: w.room, name: displayName(w.name), emp: w.emp, note: `انكتب يدوي: ${s.name}` });
+      manClose(s, `هو ${displayName(w.name)}${w.emp ? ' ' + w.emp : ''}`); Sheets.closeAll(); toast('تمام، انربطت حركته بالساكن'); gRender(); render();
+    } } : {});
+  },
+  'g-yes': () => { const t = Sheets.top(), w = t && S.workers.get(t.spec.id); if (!w) return; if (t.spec.yes) { t.spec.yes(); return; } const how = t.spec.how; Sheets.closeAll(); gPass(w, how); },
+  'g-nohim': () => { const t = Sheets.top(), no = t && t.spec.no; Sheets.pop(); if (no) no(); },
+  'g-write': () => openWrite(), 'g-write-ok': () => saveWrite(),
+  'g-man': el => openMan(el.dataset.k), 'g-man-who': el => { const s = G.seen.get(el.dataset.k); if (s) openNoCard(false, { ...s }); },
+  'g-man-add': el => { const s = G.seen.get(el.dataset.k); if (!s) return; G.res = null; Sheets.closeAll(); startFlow('add'); F.queue = [enrich({ ...blankDraft(), name: s.name === 'بدون اسم' ? '' : s.name, emp: String(s.emp || ''), iq: manIq(s) })]; F.qi = 0; F.d = F.queue[0]; go('review'); },
+  'g-man-ok': el => { const s = G.seen.get(el.dataset.k); if (!s) return; manClose(s, 'راجعه المشرف'); Sheets.pop(); toast('انشال من القائمة'); gRender(); render(); },
+};
 
 /* ---------- cards, door stickers and a gate sign, on plain A4 ---------- */
 const cardCol = w => tempLive(w) ? '#9a5b00' : w.h === 'a' ? '#3b4c9b' : '#0c6b63', dayNum = n => { const d = new Date(n * 864e5 + 324e5); return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`; };
@@ -4041,13 +4129,14 @@ const tempLine = w => { const t = isTemp(w) && w.code === 1 && G.temps.get(cardB
 /* ---------- buttons ---------- */
 const gWorkerOf = r => { const K = byKey(); return r && r.ev ? K.get(r.ev.key) : r && r.w && S.workers.get(r.w.id); };
 const G_ACT = {
+  ...FORGOT_ACT,
   'g-open': () => { Sheets.closeAll(); gOpen('scan'); }, 'g-close': () => gClose(),
   'g-menu': () => openGateMenu(), 'g-admin': () => { if (G.info) openGateAdmin(); }, 'g-alerts': () => { Sheets.closeAll(); openAlerts(); },
   'g-dir': el => { G.dir = el.dataset.k; G.res = null; G.odd = []; G.ask = false; G.last = { code: '', t: 0 }; gSaveSet(); gBeep(G.dir); gRender(); },
   'g-cam': () => { camStop(); camStart(); }, 'g-flip': () => { G.front = !G.front; gSaveSet(); camStop(); camStart(); },
   'g-torch': () => { CAM.torch = !CAM.torch; const t = CAM.stream && CAM.stream.getVideoTracks()[0]; if (t) t.applyConstraints({ advanced: [{ torch: CAM.torch }] }).catch(() => {}); gCam(); },
   'g-who': () => openWho(), 'g-who-set': el => { const v = clean(el.dataset.v || $('#g-name')?.value || ''); if (!v) { toast('اكتب الاسم أول'); return; } G.guard = v.slice(0, 40); lsSet(LS_GUARD, G.guard); Sheets.pop(); gRender(); },
-  'g-nocard': () => openNoCard(), 'g-kp': el => { const t = Sheets.top(); if (t && t.spec.key) t.spec.key(el.dataset.k); },
+  'g-kp': el => { const t = Sheets.top(); if (t && t.spec.key) t.spec.key(el.dataset.k); },
   'g-pick': el => { const w = S.workers.get(el.dataset.id), t = Sheets.top(), how = (t && t.spec.how) || 'num'; if (!w) return; Sheets.pop(); gPass(w, how); },
   'g-new': () => { Sheets.closeAll(); startFlow('add'); },
   'g-return': el => { const w = S.workers.get(el.dataset.id); if (w) gReturn(w); },
@@ -4308,7 +4397,7 @@ const idle = () => document.visibilityState === 'visible' && !G.open && !F && !P
 setInterval(() => { if (idle()) loadAll(true); }, 60000);
 document.addEventListener('visibilitychange', () => { if (idle()) loadAll(true); });
 easyInit();
-window.__app = { S, rooms, totals, bedsRows, workersOf, localParse, parseBeds, extraBeds, findMatches, natSummary, arName, eg, screenSpeech, homeSpeech, EASY, buildXlsx, StyleBook, cmpDetect, cmpRowsOf, get CMP() { return CMP; }, G, CAM, gFlags, gCode, gKey, gSeenOf, cardCode, cardBase, gParse, roomCode, summaryText, ckPlan, qrMatrix, tempLive, notPrinted, giveRooms };
+window.__app = { S, rooms, totals, bedsRows, workersOf, localParse, parseBeds, extraBeds, findMatches, natSummary, arName, screenSpeech, homeSpeech, EASY, buildXlsx, StyleBook, cmpDetect, cmpRowsOf, get CMP() { return CMP; }, G, CAM, gFlags, gCode, gKey, gSeenOf, cardCode, cardBase, gParse, roomCode, summaryText, ckPlan, qrMatrix, tempLive, notPrinted, giveRooms, manRows };
 boot();
 </script>
 </body>
