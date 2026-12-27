@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0c6b63">
+<title>تجربة الوجه</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Readex+Pro:wght@600;700&display=swap">
+<style>
+:root{--bg:#edf1ee;--surface:#fff;--ink:#16222a;--muted:#56656c;--line:#d2dad5;--accent:#0c6b63;--on:#fff;--in:#1d8549;--in-soft:#dcf1e3;--out:#c0412b;--out-soft:#f9e1db;--warn:#9a6300;--warn-soft:#f6ead0;--idle-soft:#e6eaeb;
+  --fd:"Readex Pro","IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;--fb:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1517;--surface:#162125;--ink:#e4ecea;--muted:#a3b4b6;--line:#2b3b40;--accent:#47b5a7;--on:#0e1517;--in:#4fc686;--in-soft:#15342a;--out:#f2826b;--out-soft:#3a201b;--warn:#e5b04f;--warn-soft:#352b15;--idle-soft:#222d31;color-scheme:dark}}
+*{box-sizing:border-box}html,body{height:100%}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+.ic{width:24px;height:24px;flex:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#home{max-width:560px;margin:0 auto;padding:22px 16px calc(28px + env(safe-area-inset-bottom));display:grid;gap:18px}
+h1{font-family:var(--fd);font-size:27px;line-height:1.3;margin:0;text-wrap:balance}
+#home>header p{margin:6px 0 0;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center}
+.steps b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on);font-family:var(--fd);font-size:17px}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;width:100%;border-radius:16px;border:0;font-family:var(--fd);font-weight:700;font-size:19px;padding:8px 14px;background:var(--accent);color:var(--on)}
+.big.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.big.go{background:var(--in);color:var(--on)}.big:disabled{opacity:.5}
+.big .ic{width:28px;height:28px}
+.btns{display:grid;gap:10px}
+.lock{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:15.5px;margin:0}.lock .ic{color:var(--accent)}
+.load{height:8px;border-radius:5px;background:var(--line);overflow:hidden}.load i{display:block;height:100%;width:6%;background:var(--accent);transition:width .3s}
+.sum{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:12px}
+.sum h2{font-family:var(--fd);font-size:19px;margin:0}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.tally div{background:var(--surface);border-radius:14px;padding:10px 4px;display:grid}.tally b{font-family:var(--fd);font-size:27px;line-height:1.2}.tally small{color:var(--muted);font-size:14px}
+.tally .y b{color:var(--in)}.tally .n b{color:var(--out)}
+.pl{list-style:none;margin:0;padding:0}.pl li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.pl div{flex:1;min-width:0;display:grid}.pl b{overflow-wrap:anywhere}.pl small{color:var(--muted);font-size:14px}
+.ib{width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);display:grid;place-items:center;flex:none}
+.link{border:0;background:transparent;font-weight:700;min-height:44px;color:var(--out);justify-self:start;padding:0 2px}
+#cam{position:fixed;inset:0;background:#0b1214;color:#fff;display:flex;flex-direction:column}
+#view{position:relative;flex:1;min-height:0;overflow:hidden}
+#vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#cam.front #vid{transform:scaleX(-1)}
+#oval{position:absolute;left:50%;top:44%;width:min(66%,300px,46dvh);aspect-ratio:3/4;transform:translate(-50%,-50%);border-radius:50%;border:4px solid rgba(255,255,255,.85);box-shadow:0 0 0 2000px rgba(6,12,14,.45);transition:border-color .15s}
+#cam.see #oval{border-color:#7fe0a6}#cam.busy #oval{border-color:#ffd479}
+#top{position:absolute;inset-inline:0;top:0;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;display:flex;gap:8px;align-items:center;z-index:2}
+#top .ib{background:rgba(11,18,20,.6);color:#fff;border-color:rgba(255,255,255,.35)}#top .ib.on{background:#fff;color:#0b1214}#top span{flex:1}
+#hint{position:absolute;inset-inline:16px;top:calc(68px + env(safe-area-inset-top));text-align:center;font-family:var(--fd);font-weight:700;font-size:22px;z-index:2;text-shadow:0 2px 10px rgba(0,0,0,.7);text-wrap:balance}
+#res{position:absolute;inset-inline:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:3;display:grid;gap:10px}
+.r{border-radius:20px;padding:16px;display:grid;gap:12px;color:#fff;background:#24343b;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:pop .18s ease-out}
+@keyframes pop{from{transform:translateY(16px);opacity:0}}
+.r.ok{background:#17713d}.r.may{background:#8a5700}.r .who{display:flex;gap:12px;align-items:center}.r .who .ic{width:42px;height:42px;stroke-width:3}.r .who div{display:grid;min-width:0}.r b{font-family:var(--fd);font-size:25px;line-height:1.3;overflow-wrap:anywhere}.r small{font-size:15px;opacity:.95}
+.r .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.r button{min-height:52px;border-radius:14px;border:0;background:#fff;color:#16222a;font-weight:700;font-size:17px;padding:4px 8px}.r button.soft{background:rgba(255,255,255,.18);color:#fff}
+.dots{display:flex;justify-content:center;gap:10px}.dots span{display:flex;align-items:center;gap:6px;background:rgba(11,18,20,.65);border-radius:999px;padding:7px 14px;font-weight:700}.dots .on{background:#17713d}.dots .ic{width:18px;height:18px;stroke-width:3}
+#sheet{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column;max-width:640px;margin:0 auto}
+.sb{flex:1;overflow:auto;padding:18px 16px;display:grid;gap:16px;align-content:start}.sf{padding:12px 16px calc(14px + env(safe-area-inset-bottom));display:grid;gap:10px;background:var(--surface);border-top:1px solid var(--line)}
+.sh{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:var(--surface);border-bottom:1px solid var(--line)}.sh h2{flex:1;margin:0;font-family:var(--fd);font-size:20px}
+label{display:grid;gap:6px;font-weight:600}label small{font-weight:400;color:var(--muted)}
+input{border:1.5px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 14px;min-height:54px;font-size:19px;width:100%}
+.langs{display:flex;flex-wrap:wrap;gap:8px}.langs button{min-height:46px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-weight:600}.langs .on{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.ask h3{font-family:var(--fd);font-size:25px;line-height:1.4;margin:0}.ask h3[lang=ur]{line-height:1.9}
+.ask ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}.ask li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;font-size:18.5px;line-height:1.6}.ask li:lang(ur){line-height:2}
+.ask li span:first-child{width:44px;height:44px;border-radius:12px;background:var(--idle-soft);display:grid;place-items:center;color:var(--accent)}
+.note{color:var(--muted);font-size:15.5px;margin:0}
+#toast{position:fixed;inset-inline:16px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:30;background:#24343b;color:#fff;border-radius:14px;padding:13px 16px;text-align:center;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="home"></main>
+<div id="cam" hidden><div id="view"><video id="vid" playsinline muted autoplay></video><div id="oval"></div><div id="top"></div><div id="hint" role="status" aria-live="polite"></div><div id="res" aria-live="polite"></div></div></div>
+<div id="sheet" hidden></div>
+<div id="toast" role="status" hidden></div>
+<script src="face-api.js"></script>
+<script>
+/* Finds a face in a picture, straightens it, and turns it into 128 numbers. Everything runs on this phone. */
+const FX = (() => {
+  // Where the eyes, nose and mouth sit in a straight face (the average face the model was trained on)
+  const X = [.000213256, .0752622, .18113, .29077, .393397, .586856, .689483, .799124, .904991, .98004, .490127, .490127, .490127, .490127, .36688, .426036, .490127, .554217, .613373, .121737, .187122, .265825, .334606, .260918, .182743, .645647, .714428, .793132, .858516, .79751, .719335, .254149, .340985, .428858, .490127, .551395, .639268, .726104, .642159, .556721, .490127, .423532, .338094, .290379, .428096, .490127, .552157, .689874, .553364, .490127, .42689];
+  const Y = [.106454, .038915, .0187482, .0344891, .0773906, .0773906, .0344891, .0187482, .038915, .106454, .203352, .307009, .409805, .515625, .587326, .609345, .628106, .609345, .587326, .216423, .178758, .179852, .231733, .245099, .244077, .231733, .179852, .178758, .216423, .244077, .245099, .780233, .745405, .727388, .742578, .727388, .745405, .780233, .864805, .902192, .909281, .902192, .864805, .784792, .778746, .785343, .778746, .784792, .824182, .831803, .824182];
+  const N = 150, TPL = X.map((x, i) => [2 * (25 + 100 * x), 2 * (25 + 100 * Y[i])]);      // on a 300 px picture, halved afterwards for a clean result
+  const mid = (a, b) => { let x = 0, y = 0; for (let i = a; i <= b; i++) { x += TPL[i][0] / (b - a + 1); y += TPL[i][1] / (b - a + 1); } return [x, y]; }, T4 = [mid(19, 24), mid(25, 30), TPL[13], mid(43, 50)];      // eyes, nose, mouth
+  const mk = (w, h = w) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  const big = mk(2 * N), bx = big.getContext('2d'), chip = mk(N), cx = chip.getContext('2d', { willReadFrequently: true }), cv = mk(4), vx = cv.getContext('2d', { willReadFrequently: true });
+  function fit(src, dst) {      // the turn, size and place that bring one set of points onto the other
+    const n = src.length; let mx = 0, my = 0, ux = 0, uy = 0; for (let i = 0; i < n; i++) { mx += src[i][0]; my += src[i][1]; ux += dst[i][0]; uy += dst[i][1]; } mx /= n; my /= n; ux /= n; uy /= n;
+    let a = 0, b = 0, s = 0; for (let i = 0; i < n; i++) { const x = src[i][0] - mx, y = src[i][1] - my, u = dst[i][0] - ux, v = dst[i][1] - uy; a += x * u + y * v; b += x * v - y * u; s += x * x + y * y; }
+    a /= s; b /= s; return [a, b, -b, a, ux - a * mx + b * my, uy - b * mx - a * my];
+  }
+  // The face finder looks at a 256 px square and answers for 896 fixed places in it
+  const PL = []; for (const [st, n] of [[16, 2], [32, 6]]) for (let y = 0; y < 256 / st; y++) for (let x = 0; x < 256 / st; x++) for (let k = 0; k < n; k++) PL.push([st * (x + .5), st * (y + .5)]);
+  const sq = mk(256), sx = sq.getContext('2d', { willReadFrequently: true }); let finder = null;
+  async function load(base, step = () => {}) {
+    const tf = faceapi.tf; try { await tf.setBackend('webgl'); } catch (e) { /* the default will do */ } await tf.ready(); let n = 0; const one = q => q.then(r => { step(++n); return r; });
+    const [f] = await Promise.all([one(tf.loadGraphModel(base + '/blazeface.json')), one(faceapi.nets.faceLandmark68Net.loadFromUri(base)), one(faceapi.nets.faceRecognitionNet.loadFromUri(base))]); finder = f;
+    cv.width = 320; cv.height = 240; vx.fillStyle = '#888'; vx.fillRect(0, 0, 320, 240); await seek(320, 240); await faceapi.nets.faceLandmark68Net.detectLandmarks(chip); await faceapi.nets.faceRecognitionNet.computeFaceDescriptor(chip); step(4);      // the first run is slow, so it is done before anyone is waiting
+  }
+  async function seek(W, H) {
+    const tf = faceapi.tf, s = 256 / Math.max(W, H), ox = (256 - W * s) / 2, oy = (256 - H * s) / 2; sx.fillStyle = '#000'; sx.fillRect(0, 0, 256, 256); sx.imageSmoothingQuality = 'high'; sx.drawImage(cv, ox, oy, W * s, H * s);
+    const out = tf.tidy(() => finder.execute(tf.browser.fromPixels(sq).toFloat().div(127.5).sub(1).expandDims(0))).sort((a, b) => a.size - b.size), [s2, s1, b2, b1] = await Promise.all(out.map(t => t.data())); tf.dispose(out);
+    const L = []; for (let i = 0; i < 896; i++) { const v = i < 512 ? s1[i] : s2[i - 512]; if (v > 0) L.push([v, i]); } L.sort((a, b) => b[0] - a[0]); const R = [];
+    for (const [v, i] of L.slice(0, 60)) {
+      const r = i < 512 ? b1 : b2, o = (i < 512 ? i : i - 512) * 16, [ax, ay] = PL[i], P = j => [(r[o + j] + ax - ox) / s, (r[o + j + 1] + ay - oy) / s], c = P(0), w = r[o + 2] / s, h = r[o + 3] / s;
+      if (R.some(q => Math.abs(q.c[0] - c[0]) < (q.w + w) * .3 && Math.abs(q.c[1] - c[1]) < (q.h + h) * .3)) continue; R.push({ c, w, h, score: 1 / (1 + Math.exp(-v)), k: [4, 6, 8, 10].map(P) }); if (R.length > 3) break;
+    }
+    return R;
+  }
+  // Every face in the picture, the nearest first
+  async function find(src, w, h) {
+    const k = Math.min(1, 512 / Math.max(w, h)), W = Math.round(w * k), H = Math.round(h * k); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } vx.drawImage(src, 0, 0, W, H);
+    return (await seek(W, H)).filter(f => f.score > .6).map(f => ({ x: (f.c[0] - f.w / 2) / k, y: (f.c[1] - f.h / 2) / k, w: f.w / k, h: f.h / k, score: f.score, size: f.h / Math.min(W, H), k: f.k.map(p => [p[0] / k, p[1] / k]) })).sort((a, b) => b.w * b.h - a.w * a.h);
+  }
+  // 68 points on the nearest face: the eyes give the turn, then the exact points come from a level cut-out
+  const cut = mk(160, 141), ux = cut.getContext('2d', { willReadFrequently: true });
+  async function points(src, f) {
+    const [r, l, , m] = f.k, ex = (r[0] + l[0]) / 2, ey = (r[1] + l[1]) / 2, D = Math.hypot(m[0] - ex, m[1] - ey) || 1, a = Math.atan2(l[1] - r[1], l[0] - r[0]), z = 160 / (3.58 * D), c = Math.cos(a) * z, s = Math.sin(a) * z;
+    const dx = -.11 * D, dy = .654 * D, X0 = ex + dx * Math.cos(a) - dy * Math.sin(a), Y0 = ey + dx * Math.sin(a) + dy * Math.cos(a), M = [c, -s, s, c, 80 - c * X0 - s * Y0, 70.5 + s * X0 - c * Y0];
+    ux.setTransform(1, 0, 0, 1, 0, 0); ux.fillStyle = '#000'; ux.fillRect(0, 0, 160, 141); ux.imageSmoothingQuality = 'high'; ux.setTransform(...M); ux.drawImage(src, 0, 0);
+    const q = (await faceapi.nets.faceLandmark68Net.detectLandmarks(cut)).positions, d = c * c + s * s; f.p = q.map(p => { const x = p.x - M[4], y = p.y - M[5]; return [(c * x - s * y) / d, (s * x + c * y) / d]; }); return f;
+  }
+  // Straightens the face and says how good the picture is
+  function look(src, f) {
+    const m = f.p ? fit(f.p.slice(17), TPL) : fit(f.k, T4); bx.setTransform(1, 0, 0, 1, 0, 0); bx.clearRect(0, 0, 2 * N, 2 * N); bx.imageSmoothingQuality = 'high'; bx.setTransform(...m); bx.drawImage(src, 0, 0); cx.imageSmoothingQuality = 'high'; cx.drawImage(big, 0, 0, N, N);
+    const at = p => [m[0] * p[0] + m[2] * p[1] + m[4], m[1] * p[0] + m[3] * p[1] + m[5]], L = at(f.p ? f.p[36] : f.k[0]), R = at(f.p ? f.p[45] : f.k[1]), O = at(f.p ? f.p[30] : f.k[2]), turn = (O[0] - (L[0] + R[0]) / 2) / (R[0] - L[0]);
+    const d = cx.getImageData(20, 20, 110, 110).data, g = new Float32Array(110 * 110); let s = 0; for (let i = 0, j = 0; i < g.length; i++, j += 4) s += g[i] = d[j] * .299 + d[j + 1] * .587 + d[j + 2] * .114;
+    let q = 0, q2 = 0, n = 0; for (let y = 1; y < 109; y += 2) for (let x = 1; x < 109; x += 2) { const i = y * 110 + x, l = 4 * g[i] - g[i - 1] - g[i + 1] - g[i - 110] - g[i + 110]; q += l; q2 += l * l; n++; }
+    return { turn, light: s / g.length, sharp: q2 / n - (q / n) ** 2 };
+  }
+  const vec = async (c = chip) => faceapi.nets.faceRecognitionNet.computeFaceDescriptor(c);
+  function flipped() { const c = mk(N), x = c.getContext('2d'); x.translate(N, 0); x.scale(-1, 1); x.drawImage(chip, 0, 0); return c; }
+  const mean = L => { const o = new Float32Array(L[0].length); for (const v of L) for (let i = 0; i < o.length; i++) o[i] += v[i] / L.length; return o; };
+  const dist = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) { const d = a[i] - b[i]; s += d * d; } return Math.sqrt(s); };
+  return { load, find, points, look, vec, flipped, mean, dist, chip };
+})();
+
+/* What the person reads before anything is saved. Every line is true for this test page. */
+const SAY = {
+  ar: { n: 'العربية', d: 'rtl', v: 'ar', t: 'نحفظ وجهك؟', y: 'موافق', x: 'لا، أستخدم الكود', p: ['نجرّب كاميرا تعرف الوجه، عشان نسجّل الدخول والخروج من السكن.', 'ما نحفظ صورتك. نحفظ أرقام توصف وجهك، على هذا الجوال بس.', 'تقدر تقول لا. تستخدم الكود أو رقمك، وما يتغيّر عليك شي.', 'غيّرت رأيك بعدين؟ قل لنا ونمسحها على طول.'] },
+  ur: { n: 'اردو', d: 'rtl', v: 'ur', t: 'کیا ہم آپ کا چہرہ محفوظ کریں؟', y: 'مجھے منظور ہے', x: 'نہیں، میں کوڈ استعمال کروں گا', p: ['ہم ایک کیمرا آزما رہے ہیں جو چہرہ پہچانتا ہے، تاکہ رہائش میں آنے جانے کا ریکارڈ رکھا جا سکے۔', 'ہم آپ کی تصویر محفوظ نہیں کرتے۔ صرف نمبر محفوظ کرتے ہیں جو آپ کے چہرے کے بارے میں بتاتے ہیں، اور وہ بھی صرف اسی فون پر۔', 'آپ منع کر سکتے ہیں۔ آپ اپنا کوڈ یا نمبر استعمال کریں گے، اور آپ کے لیے کچھ نہیں بدلے گا۔', 'بعد میں ارادہ بدل جائے تو ہمیں بتائیں، ہم فوراً مٹا دیں گے۔'] },
+  hi: { n: 'हिन्दी', d: 'ltr', v: 'hi', t: 'क्या हम आपका चेहरा सेव करें?', y: 'मुझे मंज़ूर है', x: 'नहीं, मैं कोड इस्तेमाल करूँगा', p: ['हम एक कैमरा आज़मा रहे हैं जो चेहरा पहचानता है, ताकि आवास में आने-जाने का रिकॉर्ड रखा जा सके।', 'हम आपकी फ़ोटो सेव नहीं करते। सिर्फ़ नंबर सेव करते हैं जो आपके चेहरे के बारे में बताते हैं, और वह भी सिर्फ़ इसी फ़ोन पर।', 'आप मना कर सकते हैं। आप अपना कोड या नंबर इस्तेमाल करेंगे, और आपके लिए कुछ नहीं बदलेगा।', 'बाद में मन बदल जाए तो हमें बताएँ, हम तुरंत मिटा देंगे।'] },
+  en: { n: 'English', d: 'ltr', v: 'en', t: 'Can we save your face?', y: 'I agree', x: 'No, I will use the code', p: ['We are testing a camera that knows faces. It is for recording who comes in and goes out of the housing.', 'We do not save your photo. We save numbers that describe your face, on this phone only.', 'You can say no. You use your code or your number, and nothing changes for you.', 'Changed your mind later? Tell us and we delete it right away.'] },
+  ne: { n: 'नेपाली', d: 'ltr', v: 'ne', t: 'तपाईंको अनुहार सेभ गरौं?', y: 'म सहमत छु', x: 'होइन, म कोड प्रयोग गर्छु', p: ['हामी अनुहार चिन्ने क्यामेरा परीक्षण गर्दैछौं, ताकि आवासमा आउने-जाने रेकर्ड राख्न सकियोस्।', 'हामी तपाईंको फोटो सेभ गर्दैनौं। तपाईंको अनुहारबारे बताउने नम्बरहरू मात्र सेभ गर्छौं, त्यो पनि यही फोनमा मात्र।', 'तपाईं हुँदैन भन्न सक्नुहुन्छ। तपाईं आफ्नो कोड वा नम्बर प्रयोग गर्नुहुनेछ, र तपाईंका लागि केही बदलिँदैन।', 'पछि मन बदलियो भने हामीलाई भन्नुहोस्, हामी तुरुन्तै मेटाइदिन्छौं।'] },
+  bn: { n: 'বাংলা', d: 'ltr', v: 'bn', t: 'আমরা কি আপনার মুখ সেভ করব?', y: 'আমি রাজি', x: 'না, আমি কোড ব্যবহার করব', p: ['আমরা একটি ক্যামেরা পরীক্ষা করছি যা মুখ চিনতে পারে, যাতে আবাসনে আসা-যাওয়ার হিসাব রাখা যায়।', 'আমরা আপনার ছবি সেভ করি না। শুধু কিছু নম্বর সেভ করি যা আপনার মুখের কথা বলে, আর তা শুধু এই ফোনেই থাকে।', 'আপনি না বলতে পারেন। আপনি আপনার কোড বা নম্বর ব্যবহার করবেন, আপনার জন্য কিছুই বদলাবে না।', 'পরে মন বদলালে আমাদের বলুন, আমরা সঙ্গে সঙ্গে মুছে দেব।'] },
+};
+
+const $ = s => document.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const IC = (() => { const p = {
+  face: '<path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M9 9.5v1M15 9.5v1M12 10v3h-1M9 15.5c1.8 1.4 4.200 1.4 6 0"/>',
+  camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.500-3z"/><circle cx="12" cy="13" r="3"/>',
+  hash: '<line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>',
+  hand: '<path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.500V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.800 0-4.500-.86-5.990-2.340l-3.600-3.600a2 2 0 0 1 2.830-2.820L7 15"/>',
+  trash: '<path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>',
+  lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', check: '<polyline points="20 6 9 17 4 12"/>', x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+  speaker: '<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.500 8.500a5 5 0 0 1 0 7"/><path d="M18.500 5.500a9 9 0 0 1 0 13"/>', torch: '<path d="M8 2h8v4l-2 4v10a2 2 0 0 1-4 0V10L8 6z"/><path d="M8 6h8"/>',
+  flip: '<path d="M3 12a9 9 0 0 1 15-6.700L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.700L3 16"/><path d="M3 21v-5h5"/>', help: '<circle cx="12" cy="12" r="10"/><path d="M9.090 9a3 3 0 0 1 5.830 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+  copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>' }, o = {}; for (const k in p) o[k] = `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p[k]}</svg>`; return o; })();
+
+/* ---------- what is kept, on this phone only ---------- */
+const LS = 'face-trial-v1', KEEP = 30, T = { ok: .45, may: .55, gap: .04 };
+const DB = (() => { let d = null; try { d = JSON.parse(localStorage.getItem(LS)); } catch (e) { /* storage may be blocked */ } d = d && d.p ? d : { p: [], log: [] }; d.p = d.p.filter(x => Date.now() - x.at < KEEP * 864e5); return d; })();
+const save = () => { try { localStorage.setItem(LS, JSON.stringify(DB)); } catch (e) { toast('الجوال ما خلّاني أحفظ. لا تفتح الصفحة من تصفح خاص.'); } };
+const pack = v => btoa(String.fromCharCode(...new Uint8Array(Float32Array.from(v).buffer))), unpack = s => new Float32Array(Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer);
+const VEC = new Map(), looks = p => { if (!VEC.has(p.id)) VEC.set(p.id, p.v.map(unpack)); return VEC.get(p.id); };
+const rank = v => DB.p.map(p => ({ p, d: Math.min(...looks(p).map(x => FX.dist(x, v))) })).sort((a, b) => a.d - b.d);
+const label = p => p.name || `رقم ${p.num}`, when = t => { const d = new Date(t), h = d.getHours(); return `${d.getDate()}/${d.getMonth() + 1} ${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${h < 12 ? 'ص' : 'م'}`; };
+const count = r => DB.log.filter(x => x.r === r).length;
+
+/* ---------- first screen ---------- */
+const LOAD = { n: 0, ok: false, bad: false };
+function home() {
+  const n = DB.p.length, tried = count('ok') + count('miss') + count('no');
+  $('#home').innerHTML = `<header><h1>الكاميرا تعرفك؟</h1><p>صفحة تجربة، ما لها علاقة بموقع السكن وجداوله.</p></header>
+  <ol class="steps"><li><b>1</b><span>صوّر الوجه، واكتب الاسم.</span></li><li><b>2</b><span>صاحب الوجه يقرا الشرح بلغته، ويضغط «موافق».</span></li><li><b>3</b><span>صوّره مرة ثانية، ويطلع اسمه لحاله.</span></li></ol>
+  ${LOAD.bad ? `<p class="lock">${IC.help}<span>ما قدرت أحمّل البرنامج. شيّك على النت.</span></p><button class="big" data-a="reload">جرّب مرة ثانية</button>` : `${LOAD.ok ? '' : `<div class="load" role="progressbar" aria-label="تحميل البرنامج"><i style="width:${6 + LOAD.n * 23}%"></i></div>`}
+  <div class="btns"><button class="big" data-a="me">${IC.face}جرّب على وجهك</button><button class="big ghost" data-a="you">${IC.camera}صوّر شخص ثاني</button></div>`}
+  <p class="lock">${IC.lock}<span>كل شي ينحفظ على هذا الجوال بس. ما ينرسل شي لأحد.</span></p>
+  ${tried ? `<section class="sum"><h2>النتيجة للحين</h2><div class="tally"><div class="y"><b>${count('ok')}</b><small>عرفه صح</small></div><div><b>${count('miss')}</b><small>ما عرفه</small></div><div class="n"><b>${count('no')}</b><small>غلط في الاسم</small></div></div><button class="big ghost" data-a="copy">${IC.copy}انسخ النتيجة</button></section>` : ''}
+  ${n ? `<section class="sum"><h2>المحفوظين (${n})</h2><ul class="pl">${DB.p.map(p => `<li><div><b>${esc(label(p))}</b><small>${p.name && p.num ? `رقم ${esc(p.num)} · ` : ''}وافق يوم <bdi>${when(p.at)}</bdi></small></div><button class="ib" data-a="del" data-id="${p.id}" aria-label="امسح ${esc(label(p))}">${IC.trash}</button></li>`).join('')}</ul><p class="note">كل وجه ينمسح لحاله بعد ${KEEP} يوم.</p><button class="link" data-a="wipe">امسح كل الوجوه</button></section>` : ''}`;
+}
+function toast(t) { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { e.hidden = true; }, 3400); }
+
+/* ---------- the camera ---------- */
+const CAM = { on: false, st: null, front: true, torch: false, can: false, timer: 0, lock: null }, TR = { v: [], n: 0, t0: 0, seen: 0, hold: false, q: null }, CAP = { who: null, got: null };
+const FR = document.createElement('canvas'), fx = FR.getContext('2d', { willReadFrequently: true });
+const fresh = () => { TR.v = []; TR.n = 0; }, hint = t => { const e = $('#hint'); if (e.textContent !== t) e.textContent = t; }, ring = c => { const e = $('#cam'); e.classList.toggle('see', c === 'see'); e.classList.toggle('busy', c === 'busy'); };
+const sayHint = t => { ring(''); hint(t); };
+async function camOpen(front) {
+  if (front !== undefined) CAM.front = front; camStop(); $('#home').hidden = true; $('#sheet').hidden = true; $('#cam').hidden = false; $('#cam').classList.toggle('front', CAM.front); fresh(); TR.hold = false; res(''); tools(); hint(LOAD.ok ? 'لحظة…' : 'أحمّل البرنامج، أول مرة تاخذ شوي…');
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw { name: 'none' };
+    const st = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: CAM.front ? 'user' : 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+    if ($('#cam').hidden) { st.getTracks().forEach(t => t.stop()); return; } CAM.st = st; const v = $('#vid'); v.srcObject = st; await v.play().catch(() => {});
+    const tr = st.getVideoTracks()[0], cap = tr.getCapabilities ? tr.getCapabilities() : {}; CAM.can = !!cap.torch; CAM.torch = false; tools();
+    try { CAM.lock = await navigator.wakeLock.request('screen'); } catch (e) { /* the screen may sleep */ }
+    await READY; CAM.on = true; TR.seen = performance.now(); sayHint(CAP.who ? 'ناظر الكاميرا' : 'حط الوجه داخل الدائرة'); tick();
+  } catch (e) {
+    camStop(); const no = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError'); if (LOAD.bad) { close(); return; } hint('');
+    res(`<div class="r"><b>${no ? 'الكاميرا مقفلة' : 'ما لقيت الكاميرا'}</b><small>${no ? 'اسمح للمتصفح يستخدم الكاميرا من إعدادات الجوال، وارجع جرّب.' : 'افتح الرابط من Safari أو Chrome، مو من داخل برنامج ثاني.'}</small><button data-a="again">جرّب مرة ثانية</button></div>`);
+  }
+}
+function camStop() { CAM.on = false; clearTimeout(CAM.timer); if (CAM.st) CAM.st.getTracks().forEach(t => t.stop()); CAM.st = null; $('#vid').srcObject = null; try { if (CAM.lock) CAM.lock.release(); } catch (e) { /* gone already */ } CAM.lock = null; }
+function close() { camStop(); CAP.who = null; $('#cam').hidden = true; $('#sheet').hidden = true; $('#home').hidden = false; home(); scrollTo(0, 0); }
+const tools = () => { $('#top').innerHTML = `<button class="ib" data-a="close" aria-label="اقفل">${IC.x}</button><span></span>${CAM.can ? `<button class="ib ${CAM.torch ? 'on' : ''}" data-a="torch" aria-label="الكشاف">${IC.torch}</button>` : ''}<button class="ib" data-a="flip" aria-label="بدّل الكاميرا">${IC.flip}</button>`; };
+const res = h => { $('#res').innerHTML = h; };
+async function tick() {
+  if (!CAM.on) return; const v = $('#vid'); let wait = 25;
+  if (!TR.hold && v.readyState >= 2 && !document.hidden) { try { await step(v); } catch (e) { console.warn('step', e); wait = 400; } } else wait = 160;
+  if (CAM.on) CAM.timer = setTimeout(tick, wait);
+}
+async function step(v) {
+  const W = v.videoWidth, H = v.videoHeight; if (!W) return; const k = Math.min(1, 960 / Math.max(W, H)), w = Math.round(W * k), h = Math.round(H * k); if (FR.width !== w || FR.height !== h) { FR.width = w; FR.height = h; } fx.drawImage(v, 0, 0, w, h);
+  const F = await FX.find(FR, w, h), now = performance.now(); if (!CAM.on || TR.hold) return;
+  if (!F.length) { if (now - TR.seen > 900) { fresh(); if (CAP.who) prompt(); else sayHint('حط الوجه داخل الدائرة'); } return; }
+  TR.seen = now; const f = F[0]; if (F[1] && F[1].w > f.w * .65) { fresh(); return sayHint('واحد واحد'); }
+  if (f.size < .22) return sayHint('قرّب شوي'); await FX.points(FR, f); const q = TR.q = FX.look(FR, f);
+  if (q.light < 30) return sayHint(CAM.can && !CAM.torch ? 'المكان مظلم. شغّل الكشاف' : 'المكان مظلم. روح لمكان أنور'); if (q.sharp < 5) return sayHint('ثبّت الجوال');
+  if (CAP.who) return capStep(q); if (Math.abs(q.turn) > .27) return sayHint('خلّه يناظر الكاميرا');
+  const e = await FX.vec(); if (!CAM.on || TR.hold) return; if (TR.v.length && FX.dist(e, FX.mean(TR.v)) > .6) fresh();      // somebody else stepped in
+  if (!TR.n) TR.t0 = now; TR.v.push(e); if (TR.v.length > 5) TR.v.shift(); TR.n++; ring('busy'); hint('لحظة…');
+  const m = FX.mean(TR.v), L = rank(m), a = L[0], b = L[1];
+  if (a && TR.n >= 2 && a.d < T.ok && (!b || b.d - a.d > T.gap)) return found('ok', m, L);
+  if (TR.n >= (a ? 6 : 2)) return found(a && a.d < T.may ? 'may' : 'unk', m, L);
+}
+
+/* ---------- the answer ---------- */
+let NOW = null;
+function beep(k) {
+  try { const A = beep.c || (beep.c = new (window.AudioContext || window.webkitAudioContext)()); if (A.state === 'suspended') A.resume(); for (const [f, at, len] of k === 'ok' ? [[880, 0, .09], [1320, .1, .14]] : [[420, 0, .16]]) { const o = A.createOscillator(), g = A.createGain(), t = A.currentTime + at; o.frequency.value = f; o.connect(g); g.connect(A.destination); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.2, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.start(t); o.stop(t + len + .02); } } catch (e) { /* sound is optional */ }
+  try { if (navigator.vibrate) navigator.vibrate(60); } catch (e) { /* ignore */ }
+}
+function found(k, m, L) {
+  const ms = performance.now() - TR.t0, a = L[0], b = L[1]; TR.hold = true; NOW = { k, m, L, ms, light: TR.q.light, d: a ? a.d : null, g: a && b ? b.d - a.d : null }; ring(k === 'ok' ? 'see' : ''); hint(''); beep(k);
+  const sec = (Math.max(.1, ms / 1000)).toFixed(1);
+  if (k === 'ok') return res(`<div class="r ok"><div class="who">${IC.check}<div><b>${esc(label(a.p))}</b><small>${a.p.name && a.p.num ? `رقم ${esc(a.p.num)} · ` : ''}عرفه في ${sec} ثانية</small></div></div><div class="row"><button data-a="yes">صح، هو</button><button class="soft" data-a="wrong">غلط، مو هو</button></div></div>`);
+  if (k === 'may') return res(`<div class="r may"><div class="who">${IC.help}<div><b>مو متأكد. مين هو؟</b></div></div>${L.filter(x => x.d < T.may + .06).slice(0, 3).map(x => `<button data-a="pick" data-id="${x.p.id}">${esc(label(x.p))}</button>`).join('')}<button class="soft" data-a="none">مو منهم</button></div>`);
+  res(`<div class="r"><div class="who">${IC.help}<div><b>ما أعرف هذا الوجه</b></div></div><button data-a="add">ضيفه</button><div class="row">${DB.p.length ? '<button class="soft" data-a="miss">محفوظ، بس ما عرفه</button>' : ''}<button class="soft" data-a="skip">كمّل</button></div></div>`);
+}
+function log(r, id) { const x = NOW; DB.log.push({ t: Date.now(), r, k: x.k, ms: Math.round(x.ms), d: x.d == null ? null : +x.d.toFixed(3), g: x.g == null ? null : +x.g.toFixed(3), l: Math.round(x.light) }); if (DB.log.length > 400) DB.log.shift(); if (id) learn(id, x.m); save(); }
+// When a person confirms the name, this look is added to his record: the camera gets better with evening light, a cap or a beard.
+function learn(id, m) { const p = DB.p.find(x => x.id === id); if (!p) return; const d = Math.min(...looks(p).map(x => FX.dist(x, m))); if (d < .3 || p.v.length >= 8) return; p.v.push(pack(m)); VEC.delete(id); }
+function resume(t) { res(''); NOW = null; fresh(); TR.seen = performance.now(); sayHint('حط الوجه داخل الدائرة'); if (t) toast(t); setTimeout(() => { TR.hold = false; }, 700); }
+
+/* ---------- a new face: who, his yes, then the pictures ---------- */
+const sheet = h => { camStop(); $('#cam').hidden = true; const s = $('#sheet'); s.innerHTML = h; s.hidden = false; s.scrollTop = 0; };
+const head = t => `<div class="sh"><button class="ib" data-a="close" aria-label="اقفل">${IC.x}</button><h2>${t}</h2></div>`;
+const NEW = { name: '', num: '', lang: 'ar' };
+function who() { sheet(`${head('مين هذا؟')}<div class="sb"><label>الاسم<input id="f-name" autocomplete="off" value="${esc(NEW.name)}"></label><label><span>الرقم الوظيفي <small>(إذا عنده)</small></span><input id="f-num" inputmode="numeric" autocomplete="off" value="${esc(NEW.num)}"></label></div><div class="sf"><button class="big" data-a="next">التالي</button></div>`); $('#f-name').focus(); }
+const voice = l => { try { const V = speechSynthesis.getVoices(), m = s => V.find(v => v.lang.toLowerCase().replace('_', '-').startsWith(s)); return (l === 'ar' && m('ar-sa')) || m(l) || null; } catch (e) { return null; } };
+function ask() {
+  const s = SAY[NEW.lang], ic = [IC.camera, IC.hash, IC.hand, IC.trash];
+  sheet(`<div class="sh"><button class="ib" data-a="close" aria-label="اقفل">${IC.x}</button><h2>خلّ ${esc(NEW.name || 'صاحب الوجه')} يقرا ويختار بنفسه</h2>${voice(s.v) ? `<button class="ib" data-a="say" aria-label="اسمع الشرح">${IC.speaker}</button>` : ''}</div>
+  <div class="sb ask"><div class="langs">${Object.entries(SAY).map(([k, x]) => `<button lang="${k}" class="${k === NEW.lang ? 'on' : ''}" data-a="lang" data-l="${k}">${x.n}</button>`).join('')}</div><h3 lang="${NEW.lang}" dir="${s.d}">${s.t}</h3><ul dir="${s.d}">${s.p.map((t, i) => `<li lang="${NEW.lang}"><span>${ic[i]}</span><span>${t}</span></li>`).join('')}</ul></div>
+  <div class="sf"><button class="big" lang="${NEW.lang}" dir="${s.d}" data-a="agree">${s.y}</button><button class="big ghost" lang="${NEW.lang}" dir="${s.d}" data-a="refuse">${s.x}</button></div>`);
+}
+try { speechSynthesis.onvoiceschanged = () => { if (!$('#sheet').hidden && $('#sheet .ask')) ask(); }; } catch (e) { /* no voices on this phone */ }
+function speak() { const s = SAY[NEW.lang]; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance([s.t, ...s.p].join(' ')); u.voice = voice(s.v); u.lang = u.voice ? u.voice.lang : s.v; u.rate = .92; speechSynthesis.speak(u); } catch (e) { /* no voice */ } }
+const POSE = [['c', 'ناظر الكاميرا', 'قدام'], ['r', 'لف وجهك شوي يمين', 'يمين'], ['l', 'لف وجهك شوي يسار', 'يسار']], NEED = 3;
+function prompt() { const g = CAP.got, p = POSE.find(x => g[x[0]].length < NEED); ring(''); if (p) hint(p[1]); }
+function dots() { const g = CAP.got; res(`<div class="dots">${POSE.map(p => `<span class="${g[p[0]].length >= NEED ? 'on' : ''}">${g[p[0]].length >= NEED ? IC.check : ''}${p[2]}</span>`).join('')}</div>${g.c.length >= NEED ? '<button class="big ghost" data-a="enough">يكفي كذا</button>' : ''}`); }
+function capture() { CAP.who = { name: NEW.name, num: NEW.num, lang: NEW.lang, at: Date.now() }; CAP.got = { c: [], r: [], l: [] }; camOpen().then(() => { if (CAM.on) { prompt(); dots(); } }); }
+async function capStep(q) {
+  const t = q.turn, a = Math.abs(t), s = a < .09 ? 'c' : t < 0 ? 'r' : 'l', g = CAP.got; if (q.light < 38) return sayHint('الإضاءة ضعيفة. روح لمكان أنور'); if (a > .36) return sayHint('رجّع وجهك شوي');
+  if ((s !== 'c' && a < .12) || g[s].length >= NEED || (s !== 'c' && g.c.length < NEED)) return prompt();
+  const e = FX.mean([await FX.vec(), await FX.vec(FX.flipped())]); if (!CAM.on || CAP.got !== g) return;
+  if (g.c.length && FX.dist(e, FX.mean(g.c)) > (s === 'c' ? .5 : .62)) { CAP.got = { c: [], r: [], l: [] }; dots(); return sayHint('تغيّر الوجه. نعيد من جديد'); }
+  g[s].push(e); ring('see'); if (g[s].length === NEED) { beep('ok'); dots(); prompt(); } if (POSE.every(p => g[p[0]].length >= NEED)) keep();
+}
+function keep() {
+  const g = CAP.got, w = CAP.who; if (!w || g.c.length < NEED) return; const V = POSE.filter(p => g[p[0]].length).map(p => FX.mean(g[p[0]])), near = rank(V[0])[0]; CAP.who = null;
+  DB.p.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: w.name, num: w.num, at: w.at, lang: w.lang, v: V.map(pack) }); save(); NEW.name = NEW.num = ''; TR.hold = true;
+  res(''); resume(near && near.d < T.may ? `انحفظ. انتبه، يشبه ${label(near.p)}.` : 'انحفظ. ارجع صوّره وشوف هل يعرفه.');
+}
+
+/* ---------- the result, to paste into the chat: numbers only, no names ---------- */
+function report() {
+  const L = DB.log.filter(x => x.r !== 'new'), ok = L.filter(x => x.r === 'ok'), s = ok.map(x => x.ms).sort((a, b) => a - b), u = navigator.userAgent, dev = (/iPhone|iPad/.exec(u) || /Android [\d.]+; ([^;)]+)/.exec(u) || ['', ''])[/iPhone|iPad/.test(u) ? 0 : 1] || 'كمبيوتر';
+  return ['نتيجة تجربة الوجه', `المحفوظين: ${DB.p.length}`, `عرفه صح: ${ok.length} · ما عرفه: ${L.filter(x => x.r === 'miss').length} · غلط في الاسم: ${L.filter(x => x.r === 'no').length}`, s.length ? `الوقت: ${(s[s.length >> 1] / 1000).toFixed(1)} ثانية` : '', `الجهاز: ${dev}`, `تفاصيل: ${L.slice(-60).map(x => `${x.r}${x.k === 'may' ? '?' : ''} ${x.d}${x.g == null ? '' : '/' + x.g} L${x.l}`).join(' | ')}`].filter(Boolean).join('\n');
+}
+async function copy() { const t = report(); try { await navigator.clipboard.writeText(t); } catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); } toast('انتسخت. الصقها في محادثتنا.'); }
+
+const ACT = {
+  me: () => camOpen(true), you: () => camOpen(false), close, again: () => camOpen(), reload: () => location.reload(), copy,
+  flip: () => { CAM.front = !CAM.front; camOpen().then(() => { if (CAP.who && CAM.on) { prompt(); dots(); } }); }, torch: async () => { try { CAM.torch = !CAM.torch; await CAM.st.getVideoTracks()[0].applyConstraints({ advanced: [{ torch: CAM.torch }] }); } catch (e) { CAM.torch = false; } tools(); },
+  yes: () => { log('ok', NOW.L[0].p.id); resume(); }, wrong: () => { log('no'); resume('سجّلتها غلط.'); }, pick: b => { log('miss', b.dataset.id); resume('تمام، المرة الجاية بيعرفه أحسن.'); }, none: () => { log('new'); ACT.add(); }, skip: () => { log('new'); resume(); },
+  add: () => { NEW.name = NEW.num = ''; who(); }, miss: () => { const L = NOW.L; res(`<div class="r"><b>مين هو؟</b>${L.slice(0, 6).map(x => `<button data-a="pick" data-id="${x.p.id}">${esc(label(x.p))}</button>`).join('')}<button class="soft" data-a="skip">رجوع</button></div>`); },
+  next: () => { NEW.name = $('#f-name').value.trim(); NEW.num = $('#f-num').value.trim(); if (!NEW.name && !NEW.num) { toast('اكتب الاسم أو الرقم.'); return $('#f-name').focus(); } ask(); },
+  lang: b => { NEW.lang = b.dataset.l; try { speechSynthesis.cancel(); } catch (e) { /* no voice */ } ask(); }, say: speak, agree: () => { try { speechSynthesis.cancel(); } catch (e) { /* no voice */ } capture(); },
+  refuse: () => { try { speechSynthesis.cancel(); } catch (e) { /* no voice */ } NEW.name = NEW.num = ''; close(); toast('تمام. ما انحفظ شي، ويستخدم الكود.'); }, enough: keep,
+  del: b => { const p = DB.p.find(x => x.id === b.dataset.id); DB.p = DB.p.filter(x => x !== p); VEC.delete(b.dataset.id); save(); home(); toast(`انمسح وجه ${label(p)}.`); },
+  wipe: b => { if (b.dataset.sure) { DB.p = []; DB.log = []; VEC.clear(); save(); home(); toast('انمسحت كل الوجوه.'); } else { b.dataset.sure = 1; b.textContent = 'متأكد؟ اضغط مرة ثانية وتنمسح كلها'; } },
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) ACT[b.dataset.a](b); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'f-name') $('#f-num').focus(); else if (e.key === 'Enter' && e.target.id === 'f-num') ACT.next(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden || $('#cam').hidden || !CAM.st) return; const t = CAM.st.getVideoTracks()[0]; if (!t || t.readyState === 'ended') camOpen().then(() => { if (CAP.who && CAM.on) { prompt(); dots(); } }); });
+home();
+const READY = FX.load('model', n => { LOAD.n = n; if (!$('#home').hidden) { const i = $('.load i'); if (i) i.style.width = 6 + n * 23 + '%'; } }).then(() => { LOAD.ok = true; if (!$('#home').hidden) home(); }).catch(e => { console.warn('load', e); LOAD.bad = true; $('#cam').hidden ? home() : close(); throw e; });
+READY.catch(() => {});
+</script>
+</body>
+</html>
