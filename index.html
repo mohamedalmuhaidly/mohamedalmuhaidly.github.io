@@ -3105,7 +3105,7 @@ function openMenu() {
       <button class="mitem" data-act="refresh">${ICON.history}<span>تحديث<small>يجيب آخر البيانات من الجدول</small></span></button>
       ${S.url ? `<a class="mitem" href="${esc(S.url)}" target="_blank" rel="noopener">${ICON.download}<span>فتح ملف Google Sheets<small>لصاحب الملف: الجداول الأربعة وسجل التعديلات</small></span></a>` : ''}
       ${gBoss() ? `<button class="mitem" data-act="import">${ICON.upload}<span>استيراد من الإكسل<small>يستبدل البيانات الحالية بالملفات اللي تختارها</small></span></button>` : ''}
-      <button class="mitem" data-act="forget-pin">${ICON.lock}<span>قفل هذا الجوال<small>يطلب الرمز السري مرة ثانية</small></span></button>
+      ${G.me ? `<button class="mitem" data-act="g-signout">${ICON.lock}<span>تبديل الحارس<small>يقفل الجوال، واللي بعدك يكتب رمزه</small></span></button>` : `<button class="mitem" data-act="forget-pin">${ICON.lock}<span>قفل هذا الجوال<small>يطلب الرمز السري مرة ثانية</small></span></button>`}
     </div>`,
   }) });
 }
@@ -3725,7 +3725,7 @@ function openGateMenu() {
     ${it('g-new', ICON.plus, 'عامل جديد يسكن', 'الصق رسالته، أو صوّرها، أو اكتب أرقامه')}
     ${it('g-inside', ICON.building, 'مين داخل الحين؟', 'حسب آخر مسح لكل بطاقة. يفيد وقت الإخلاء')}
     ${f.vis.length ? it('g-alerts', ICON.user, `زوار داخل (${f.vis.length})`, 'سجّل خروجهم') : ''}
-    ${G.role === 'g' ? it('easy-open', ICON.speaker, 'تسهيلات', 'صوت يقرا الشاشة، أسماء بالعربي، خط كبير') + (G.me ? it('g-signout', ICON.lock, 'تبديل الحارس', 'يقفل الجوال، واللي بعدك يكتب رمزه') : it('forget-pin', ICON.lock, 'قفل هذا الجوال', 'يطلب الرمز السري مرة ثانية')) : it('g-admin', ICON.shield, 'إعدادات البوابة', 'البطاقات والملصقات، رمز الحراس، النتائج')}</div>` }) });
+    ${G.role === 'g' ? it('easy-open', ICON.speaker, 'تسهيلات', 'صوت يقرا الشاشة، أسماء بالعربي، خط كبير') + (G.me ? it('g-signout', ICON.lock, 'تبديل الحارس', 'يقفل الجوال، واللي بعدك يكتب رمزه') : it('forget-pin', ICON.lock, 'قفل هذا الجوال', 'يطلب الرمز السري مرة ثانية')) : it('g-admin', ICON.shield, 'إعدادات البوابة', 'البطاقات والملصقات، التقارير، النتائج') + (G.me ? it('g-signout', ICON.lock, 'تبديل الحارس', 'يقفل الجوال، واللي بعدك يكتب رمزه') : '')}</div>` }) });
 }
 function openInside() {
   let tab = 'in';
@@ -3747,10 +3747,10 @@ function openGateAdmin() {
         : `<p class="lead" style="margin:0">ما بدأ المسح للحين</p><p class="muted" style="margin:4px 0 0">بعد أول يوم تطلع هنا نسبة الحركات اللي انسجلت.</p>`}</div>
       <div class="menu" style="margin-top:12px">
         ${it('g-print', ICON.print, 'بطاقات وملصقات للطباعة', 'بطاقة لكل ساكن، وملصق لكل باب، ولوحة للبوابة')}
-        ${gNew() && gBoss() ? it('ow-pin', ICON.shield, 'رمز المدير', I.owner ? 'مفعّل. المسح والموافقة برمزك أنت بس' : 'مو مفعّل. حط رمز ما يعرفه غيرك') : ''}
-        ${gBoss() ? (gHasGuards() ? it('gd-list', ICON.user, 'الحراس', I.gpins ? `<b class="num">${I.gpins}</b> ${I.gpins > 10 ? 'حارس له' : 'حراس لهم'} رمز خاص` : 'رمز خاص لكل حارس، واسمه ينكتب لحاله') : it('g-pin', ICON.lock, 'رمز الحراس', I.guardPin ? 'مفعّل. الحارس يشوف شاشة البوابة بس' : 'مو مفعّل. حط رمز خاص بالحراس')) : ''}
-        ${gHasGuards() ? it('gd-report', ICON.history, 'شغل الحراس', 'مين اشتغل، من متى لمتى، وكم سجّل') : ''}
-        ${gWhyCan() ? it('gw-report', ICON.note, 'أسباب الدخول والخروج', 'كم واحد طلع ودخل لكل سبب، يوم بيوم') : ''}
+        ${gNew() && gOwner() ? it('ow-pin', ICON.shield, 'رمز المدير', I.owner ? 'مفعّل. المسح والموافقة برمزك أنت بس' : 'مو مفعّل. حط رمز ما يعرفه غيرك') : ''}
+        ${gOwner() ? (gHasGuards() ? it('gd-list', ICON.user, 'الحراس', I.gpins ? `<b class="num">${I.gpins}</b> ${I.gpins > 10 ? 'حارس له' : 'حراس لهم'} رمز خاص` : 'رمز خاص لكل حارس، واسمه ينكتب لحاله') : it('g-pin', ICON.lock, 'رمز الحراس', I.guardPin ? 'مفعّل. الحارس يشوف شاشة البوابة بس' : 'مو مفعّل. حط رمز خاص بالحراس')) : ''}
+        ${gHasGuards() && (gBoss() || !G.me) ? it('gd-report', ICON.history, 'شغل الحراس', 'مين اشتغل، من متى لمتى، وكم سجّل') : ''}
+        ${gWhyCan() && (gBoss() || !G.me) ? it('gw-report', ICON.note, 'أسباب الدخول والخروج', 'كم واحد طلع ودخل لكل سبب، يوم بيوم') : ''}
         ${gBoss() && gWhyCan() ? it('gw-switch', I.why ? ICON.ban : ICON.check, I.why ? 'وقّف أزرار السبب' : 'شغّل أزرار السبب', I.why ? 'شغّالة: الحارس يختار السبب بعد المسح' : 'موقفة: البوابة تسجّل بدون سبب') : ''}
         ${gNew() && gBoss() && !window.DEMO ? it('fc-face', ICON.face, 'التعرّف على الوجه', I.faceOn ? 'شغّال' : 'مقفل. لمن نسي الكود') : ''}
         ${gNew() && gBoss() ? it('ow-wa', ICON.send, 'واتساب المدير', I.wa ? `<bdi class="num">+${esc(I.wa)}</bdi>` : 'عشان الحارس يرسل لك الطلب على طول') : ''}
@@ -3777,7 +3777,8 @@ async function gSettings(o, msg) {
 /* ---------- who may change what: everyone at the gate adds; changing and deleting is the owner's alone ---------- */
 const askRow = v => ({ id: String(v[0]), kind: v[1], name: String(v[2] || ''), emp: String(v[3] || ''), h: v[4], room: v[5], why: String(v[6] || ''), by: String(v[7] || ''), ts: +v[8] || 0, st: +v[9] || 0, dts: +v[10] || 0, card: String(v[11] || ''), left: !!v[12], to: String(v[13] || '') });
 const gNew = () => !!G.info && !!G.asks;                                        // the server knows the owner and the requests
-function gBoss() { return G.role === 'o' || (G.role === 'm' && !(G.info && G.info.owner)); }      // before he sets his own PIN, the main PIN can do everything, as before
+function gBoss() { return G.role === 'o' || (G.role === 'm' && !G.me && !(G.info && G.info.owner)); }      // before he sets his own PIN, the main PIN can do everything, as before. A guard he made like himself comes as 'o'.
+const gOwner = () => gBoss() && !G.me;      // the owner himself: his own PIN and the guards' PINs are his alone
 const asksWait = () => (G.asks || []).filter(a => a.st === 0), askOf = (card, kind) => asksWait().find(a => a.card === card && a.kind === kind);
 const ASK_AR = { card: 'كود جديد', face: 'وجه جديد', facedel: 'مسح الوجه', num: 'تغيير الرقم الوظيفي' }, LS_ASKED = 'housing-asked-v1', OWN = { shown: false };
 function setAsks(list) {
@@ -3879,7 +3880,7 @@ const OWN_ACT = {
    A guard who signs in with it cannot pick a name: every record he makes carries his own. ---------- */
 const gHasGuards = () => gNew() && typeof G.info.gpins === 'number';      // the server knows about guards' own PINs
 const LS_SIGN = 'housing-sign-v1', SIGN_MAX = 12 * 36e5;                  // a guard is asked for his PIN again after 12 hours, so a name does not stay on the phone for days
-const gdRow = v => ({ id: String(v[0]), name: String(v[1]), pin: !!v[2], on: !!v[3], last: +v[4] || 0, pinTs: +v[5] || 0 }), gdList = () => ((G.info && G.info.guards) || []).map(gdRow);
+const gdRow = v => ({ id: String(v[0]), name: String(v[1]), pin: !!v[2], on: !!v[3], last: +v[4] || 0, pinTs: +v[5] || 0, lvl: !!v[6] }), gdList = () => ((G.info && G.info.guards) || []).map(gdRow);
 function gMe(m) {      // the server says who he is
   G.me = m ? { id: String(m[0]), name: String(m[1]) } : null; if (!G.me) return;
   G.guard = G.me.name; lsSet(LS_GUARD, G.guard); const s = lsGet(LS_SIGN); if (!s || s.id !== G.me.id) lsSet(LS_SIGN, { id: G.me.id, t: Date.now() });
@@ -3891,13 +3892,14 @@ function gKicked(code) {      // the PIN no longer opens the page
 function gSigned() {      // he just typed his PIN: his shift starts here
   if (!G.me || !G.info) return; lsSet(LS_SIGN, { id: G.me.id, t: Date.now() });
   gPush({ dir: 'on', key: '', how: 'pin', name: '', emp: '', note: '' }); toast(`أهلاً ${G.me.name}. اسمك ينكتب مع كل شي تسجّله.`);
+  setTimeout(() => { if (G.me && G.info && !G.open) gOpen(); }, 0);      // his work starts at the gate; the tables are one tap away
 }
 async function gDrain(ms) { const end = Date.now() + ms; while ((G.q.length || G.cq.length || G.sending) && Date.now() < end) { if (G.sending) await new Promise(r => setTimeout(r, 120)); else { await gFlush(); if (!G.net) break; } } }
 async function gSignOut(why) {      // what he recorded is sent first, so it is saved under his name
   if (G.me && G.info && getPin()) { gPush({ dir: 'off', key: '', how: 'pin', name: '', emp: '', note: why === 'long' ? 'مرّت 12 ساعة' : '' }); busy(true, 'لحظة…'); try { await gDrain(4000); } finally { busy(false); } }
   ACT['forget-pin'](); if (why === 'long' && PIN) { PIN.err = 'مرّت 12 ساعة على دخولك. اكتب رمزك من جديد.'; Sheets.redraw(); }
 }
-setInterval(() => { if (!G.me || !G.open || PIN || S.busy || Sheets.stack.length || Date.now() - CAM.hot < 60000) return; const s = lsGet(LS_SIGN); if (s && Date.now() - s.t > SIGN_MAX) gSignOut('long'); }, 45000);
+setInterval(() => { if (!G.me || PIN || S.busy || Sheets.stack.length || Date.now() - CAM.hot < 60000) return; const s = lsGet(LS_SIGN); if (s && Date.now() - s.t > SIGN_MAX) gSignOut('long'); }, 45000);
 function openMe() {
   Sheets.push({ render: () => ({ title: `${ICON.shield}الحارس`, body: `<div class="card gd-me"><span class="emoji">🛡️</span><div><b data-raw>${esc(G.me ? G.me.name : '')}</b><small>اسمك ينكتب مع كل شي تسجّله.</small></div></div><p class="muted">خلصت ورديتك؟ اضغط «تبديل الحارس»، واللي بعدك يكتب رمزه.</p>`,
     foot: `<button class="big neutral" data-act="g-signout">${ICON.lock}<span>تبديل الحارس</span></button><button class="big ghost" data-act="back">رجوع</button>` }) });
@@ -3911,11 +3913,11 @@ async function gdRun(o, wait) {
 }
 function openGuards() {
   Sheets.push({ live: true, render: () => {
-    const L = gdList(), need = L.filter(g => g.on && !g.pin), sub = g => !g.on ? 'موقوف. رمزه ما يشتغل' : !g.pin ? 'بدون رمز' : g.last ? `آخر دخول ${gWhen(g.last)}` : 'له رمز، وما دخل للحين';
+    const L = gdList(), need = L.filter(g => g.on && !g.pin), sub = g => (g.lvl && g.on ? '<b>مثل المدير</b> · ' : '') + (!g.on ? 'موقوف. رمزه ما يشتغل' : !g.pin ? 'بدون رمز' : g.last ? `آخر دخول ${gWhen(g.last)}` : 'له رمز، وما دخل للحين');
     return { title: `${ICON.user}الحراس`, body: `<p class="lead" style="margin-top:0">لكل حارس رمز خاص فيه. اسمه ينكتب لحاله مع كل شي يسجّله، وما يقدر يختار اسم غيره.</p>
       ${G.info.guardPin ? `<div class="warnbox">${ICON.alert}<span><b>الرمز المشترك القديم شغال للحين.</b> اللي يدخل به يختار أي اسم. وقّفه بعد ما توزّع الرموز.</span></div><button class="big ghost" style="width:100%" data-act="gd-shared-off">${ICON.x}<span>وقّف الرمز المشترك</span></button>` : ''}
       ${need.length ? `<button class="big neutral" style="margin-top:12px;width:100%" data-act="gd-pins">${ICON.lock}<span>${need.length === L.length ? 'اصنع رمز لكل حارس' : `اصنع رمز للي ما عندهم (${need.length})`}</span></button>` : ''}
-      <div class="list" style="margin-top:12px">${L.map(g => `<button class="wrow ${g.on ? '' : 'gone'}" data-act="gd-open" data-id="${esc(g.id)}"><span class="flag emoji">${g.on ? '🛡️' : '⛔'}</span><span class="wb"><span class="wn" data-raw>${esc(g.name)}</span><span class="ws">${sub(g)}</span></span>${g.on && g.pin ? `<span class="rbadge gd-ok">${ICON.check}</span>` : ''}</button>`).join('') || '<div class="empty-note">ما فيه حراس. أضف أول حارس.</div>'}</div>`,
+      <div class="list" style="margin-top:12px">${L.map(g => `<button class="wrow ${g.on ? '' : 'gone'}" data-act="gd-open" data-id="${esc(g.id)}"><span class="flag emoji">${!g.on ? '⛔' : g.lvl ? '⭐' : '🛡️'}</span><span class="wb"><span class="wn" data-raw>${esc(g.name)}</span><span class="ws">${sub(g)}</span></span>${g.on && g.pin ? `<span class="rbadge gd-ok">${ICON.check}</span>` : ''}</button>`).join('') || '<div class="empty-note">ما فيه حراس. أضف أول حارس.</div>'}</div>`,
       foot: `<button class="big ghost" data-act="gd-add">${ICON.plus}<span>أضف حارس</span></button>` };
   } });
 }
@@ -3924,9 +3926,10 @@ function openGuard(id) {
   Sheets.push({ live: true, state: st, render: () => {
     const g = gdList().find(x => x.id === id); if (!g) return { title: `${ICON.user}الحارس`, body: '<div class="empty-note">انحذف.</div>' };
     const it = (act, icon, t, s, at = '') => `<button class="mitem" data-act="${act}" data-id="${esc(id)}" ${at}>${icon}<span>${t}<small>${s}</small></span></button>`;
-    return { title: `${ICON.user}<span data-raw>${esc(g.name)}</span>`, body: `<div class="g-kv">${ICON.lock}<span>${!g.on ? 'موقوف. رمزه ما يشتغل لين ترجّعه' : g.pin ? `له رمز${g.pinTs ? `، انصنع ${gWhen(g.pinTs)}` : ''}` : 'ما له رمز للحين'}</span></div><div class="g-kv">${ICON.history}<span>${g.last ? `آخر دخول برمزه ${gWhen(g.last)}` : 'ما دخل برمزه للحين'}</span></div>
+    return { title: `${ICON.user}<span data-raw>${esc(g.name)}</span>`, body: `<div class="g-kv">${ICON.lock}<span>${!g.on ? 'موقوف. رمزه ما يشتغل لين ترجّعه' : g.pin ? `له رمز${g.pinTs ? `، انصنع ${gWhen(g.pinTs)}` : ''}` : 'ما له رمز للحين'}</span></div><div class="g-kv">${ICON.history}<span>${g.last ? `آخر دخول برمزه ${gWhen(g.last)}` : 'ما دخل برمزه للحين'}</span></div>${g.lvl && g.on ? `<div class="g-kv">${ICON.star}<span><b>مثل المدير:</b> يشوف كل شي، ويمسح ويوافق</span></div>` : ''}
       <div class="menu" style="margin-top:14px">
         ${g.on ? it('gd-pin', ICON.lock, g.pin ? (st.sure === 'pin' ? 'متأكد؟ رمزه القديم يوقف' : 'رمز جديد') : 'اصنع له رمز', g.pin ? 'إذا نسيه، أو عرفه أحد غيره' : 'يطلع لك مرة وحدة') : ''}
+        ${g.on && G.info.lvls ? (g.lvl ? it('gd-lvl', ICON.user, 'رجّعه حارس عادي', 'يرجع يشوف الجداول والبوابة بس', 'data-v="0"') : it('gd-lvl', ICON.star, st.sure === 'lvl' ? 'متأكد؟ يصير يمسح ويوافق مثلك' : 'خلّه مثلي', 'يشوف كل شي ويمسح ويوافق. إلا رمزك ورموز الحراس', 'data-v="1"')) : ''}
         ${it('gd-on', g.on ? ICON.ban : ICON.check, g.on ? 'وقّفه' : 'رجّعه', g.on ? 'ترك الشغل، أو في إجازة. رمزه يوقف على طول' : 'يرجع رمزه يشتغل', `data-v="${g.on ? 0 : 1}"`)}
         ${it('gd-rename', ICON.edit, 'غيّر الاسم', 'اللي سجّله من قبل يبقى بالاسم القديم')}
         ${it('gd-del', ICON.trash, st.sure === 'del' ? 'متأكد؟ ينحذف' : 'احذفه', 'اللي سجّله يبقى في الجدول باسمه')}</div>` };
@@ -3976,10 +3979,11 @@ function openWhys() {      // how many went out and came in for each reason, day
   });
 }
 const GUARD_ACT = {
-  'gd-list': () => openGuards(), 'gd-open': el => openGuard(el.dataset.id), 'gd-add': () => openGuardName(''), 'gd-rename': el => openGuardName(el.dataset.id),
+  'gd-list': () => { if (gOwner()) openGuards(); }, 'gd-open': el => { if (gOwner()) openGuard(el.dataset.id); }, 'gd-add': () => { if (gOwner()) openGuardName(''); }, 'gd-rename': el => openGuardName(el.dataset.id),
   'gd-name-ok': async el => { const id = el.dataset.id, name = clean($('#gd-n')?.value || ''); if (name.length < 2) { toast('اكتب الاسم'); return; } const r = await gdRun(id ? { act: 'name', id, name } : { act: 'add', name }); if (!r) return; Sheets.pop(); Sheets.redraw(); if (r.made.length) openMade(r.made); else toast('تم'); },
   'gd-pins': async () => { const r = await gdRun({ act: 'pins' }, 'أصنع الرموز…'); if (!r) return; Sheets.redraw(); if (r.made.length) openMade(r.made); },
   'gd-pin': async el => { const st = Sheets.top().spec.state, g = gdList().find(x => x.id === el.dataset.id); if (!g || !st) return; if (g.pin && st.sure !== 'pin') { st.sure = 'pin'; Sheets.redraw(); return; } st.sure = ''; const r = await gdRun({ act: 'pin', id: g.id }); if (r) { Sheets.redraw(); openMade(r.made); } },
+  'gd-lvl': async el => { const st = Sheets.top().spec.state, on = +el.dataset.v; if (!st) return; if (on && st.sure !== 'lvl') { st.sure = 'lvl'; Sheets.redraw(); return; } st.sure = ''; const r = await gdRun({ act: 'lvl', id: el.dataset.id, lvl: on }); if (r) { Sheets.redraw(); toast(on ? 'صار مثلك. يطلع له كل شي لما يفتح الموقع من جديد' : 'رجع حارس عادي'); } },
   'gd-on': async el => { const on = +el.dataset.v, r = await gdRun({ act: 'on', id: el.dataset.id, on }); if (r) { Sheets.redraw(); toast(on ? 'رجع رمزه يشتغل' : 'وقف. رمزه ما عاد يشتغل'); } },
   'gd-del': async el => { const st = Sheets.top().spec.state; if (!st) return; if (st.sure !== 'del') { st.sure = 'del'; Sheets.redraw(); return; } const r = await gdRun({ act: 'del', id: el.dataset.id }); if (r) { Sheets.pop(); Sheets.redraw(); toast('انحذف'); } },
   'gd-send': el => { const g = Sheets.top().spec.made[+el.dataset.i]; if (g) gdShare(gdText(g), 'انتسخ. أرسله له في محادثة خاصة.'); },
@@ -4998,7 +5002,7 @@ const idle = () => document.visibilityState === 'visible' && !G.open && !F && !P
 setInterval(() => { if (idle()) loadAll(true); }, 60000);
 document.addEventListener('visibilitychange', () => { if (idle()) loadAll(true); });
 easyInit();
-window.__app = { S, rooms, totals, bedsRows, workersOf, localParse, parseBeds, extraBeds, findMatches, natSummary, arName, screenSpeech, homeSpeech, EASY, buildXlsx, StyleBook, cmpDetect, cmpRowsOf, get CMP() { return CMP; }, G, CAM, gFlags, gCode, gKey, gSeenOf, cardCode, cardBase, gParse, roomCode, summaryText, ckPlan, qrMatrix, tempLive, notPrinted, giveRooms, manRows, FC, FACES, faceOfW, gBoss, asksWait, FX, gdList, gHasGuards, lsGet, lsSet, gSignOut, WHY, gWhyOn, gWhyLast };
+window.__app = { S, rooms, totals, bedsRows, workersOf, localParse, parseBeds, extraBeds, findMatches, natSummary, arName, screenSpeech, homeSpeech, EASY, buildXlsx, StyleBook, cmpDetect, cmpRowsOf, get CMP() { return CMP; }, G, CAM, gFlags, gCode, gKey, gSeenOf, cardCode, cardBase, gParse, roomCode, summaryText, ckPlan, qrMatrix, tempLive, notPrinted, giveRooms, manRows, FC, FACES, faceOfW, gBoss, asksWait, FX, gdList, gHasGuards, lsGet, lsSet, gSignOut, WHY, gWhyOn, gWhyLast, gOwner };
 boot();
 </script>
 </body>
