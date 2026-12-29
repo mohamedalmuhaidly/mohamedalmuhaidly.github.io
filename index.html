@@ -498,6 +498,22 @@ body.printing #print{display:block}
 .fr{border-radius:20px;padding:16px;display:grid;gap:10px;background:#24343b;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:gpop .18s ease-out}.fr.may{background:#8a5700}.fr-h{display:flex;gap:10px;align-items:center}.fr-h .ic{width:34px;height:34px}.fr b{font-family:var(--font-display);font-size:21px;line-height:1.35}.fr small{font-size:15px}.fr button{min-height:54px;border-radius:14px;border:0;background:#fff;color:#16222a;font-weight:700;font-size:17px;display:flex;gap:10px;align-items:center;justify-content:center;padding:4px 10px}.fr button small{color:#56656c}.fr button.soft{background:rgba(255,255,255,.18);color:#fff}.fr .spin{margin:0 auto;width:38px;height:38px}
 .fc-dots{display:flex;justify-content:center;gap:10px}.fc-dots span{display:flex;align-items:center;gap:6px;background:rgba(11,18,20,.65);border-radius:999px;padding:7px 14px;font-weight:700}.fc-dots .on{background:#17713d}.fc-dots .ic{width:18px;height:18px;stroke-width:3}
 .form label>input{width:100%;min-width:0}
+/* ---------- the guards and their PINs ---------- */
+.gd-me{display:flex;gap:14px;align-items:center}.gd-me .emoji{font-size:38px}.gd-me b{display:block;font-family:var(--font-display);font-size:23px;line-height:1.35;overflow-wrap:anywhere}.gd-me small{color:var(--muted);font-size:15px}
+.gd-ok{background:var(--in-soft,#dff3e6);color:var(--in);display:grid;place-items:center}.gd-ok .ic{width:18px;height:18px;stroke-width:3}
+.gd-pins{display:grid;gap:8px;margin:14px 0}.gd-p{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface)}.gd-p span{font-weight:700;font-size:16.5px;overflow-wrap:anywhere}.gd-p b{grid-row:2;font-size:34px;letter-spacing:.12em;line-height:1.2;text-align:start;unicode-bidi:plaintext}.gd-p .small-btn{grid-row:1/3;grid-column:2;min-height:46px}
+.gd-s{display:grid;gap:8px;margin-bottom:10px}.gd-sh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between}.gd-sh b{font-family:var(--font-display);font-size:19px;line-height:1.35;overflow-wrap:anywhere}.gd-sh span{color:var(--muted);font-size:15px;font-weight:600}
+.gd-sn{display:flex;flex-wrap:wrap;gap:6px 8px}.gd-sn>span{background:var(--idle-soft);border-radius:999px;padding:4px 12px;font-size:14.5px;font-weight:600}.gd-sn b{font-size:16.5px}.gd-sn small{color:var(--muted);font-weight:500}.gd-s>small{color:var(--muted);font-size:14px}
+.gd-s.odd{border-color:var(--warn,#b86e00)}.gd-w{display:flex;gap:6px;align-items:center;color:var(--warn,#b86e00)!important;font-weight:600}.gd-w .ic{width:16px;height:16px;flex:none}.gd-wait{position:static;padding:40px 0;background:none;color:inherit}
+#g-bar.four{gap:6px}#g-bar.four button{flex-direction:column;gap:3px;font-size:13.5px;min-height:64px;line-height:1.2}
+/* ---------- why he goes out and comes in: three quick buttons under the camera ---------- */
+#g-whys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 12px 0}#g-whys[hidden]{display:none}
+#g-whys small{grid-column:1/-1;color:var(--muted);font-size:13px;font-weight:700;margin-bottom:-2px}#g-whys.ask small{color:var(--gc)}
+#g-whys button{min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink,inherit);font-weight:700;font-size:15px;line-height:1.25;padding:2px 4px;overflow:hidden;overflow-wrap:anywhere}
+#g-whys button.on{background:var(--gc);border-color:var(--gc);color:#fff}#g-whys .more{font-weight:600;font-size:14px}#g-whys .more:not(.on){color:var(--muted);border-style:dashed}
+#g-whys.ask button{border-color:var(--gc);border-width:2px;animation:gwask 1.1s ease-in-out 3}@keyframes gwask{50%{background:var(--idle-soft)}}
+.g-wy{font-weight:700}.gw-who{display:flex;gap:12px;align-items:center;margin-bottom:14px}.gw-who .ic{width:28px;height:28px;color:var(--accent);flex:none}.gw-who b{display:block;font-family:var(--font-display);font-size:19px;line-height:1.35;overflow-wrap:anywhere}.gw-who small{color:var(--muted);font-size:14.5px}
+.opt small{font-weight:500;color:var(--muted);font-size:12.5px}.gd-sn .no{background:none;border:1.5px dashed var(--line);color:var(--muted)}.gw-d .gd-sh{margin-top:4px}.gw-d .gd-sh b{display:flex;gap:8px;align-items:center}.gw-d .gd-sh .ic{width:20px;height:20px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -511,7 +527,7 @@ body.printing #print{display:block}
 <section id="gate" aria-label="البوابة" hidden>
   <div id="g-head"></div><div id="g-dirs"></div>
   <div class="g-cam"><video id="g-video" playsinline muted></video><div class="g-frame" aria-hidden="true"></div><div id="g-msg"></div><div id="g-tools"></div><div id="g-res" aria-live="assertive"></div></div>
-  <div id="g-body"></div><div id="g-bar"></div>
+  <div id="g-whys" hidden></div><div id="g-body"></div><div id="g-bar"></div>
 </section>
 <section id="face" aria-label="التعرّف على الوجه" hidden><video id="fc-vid" playsinline muted></video><div id="fc-oval" aria-hidden="true"></div><div id="fc-top"></div><div id="fc-hint" role="status" aria-live="polite"></div><div id="fc-res" aria-live="polite"></div></section>
 <div id="sheets"></div>
@@ -875,7 +891,7 @@ async function gsRun(req) {
 async function call(op, payload = {}) {
   try { return await gsRun({ op, pin: getPin(), by: G.guard || undefined, ...payload }); }
   catch (e) {
-    if (e && (e.code === 'badpin' || e.code === 'nopin')) { setPin(''); if (!PIN) openPin('enter'); }
+    if (e && (e.code === 'badpin' || e.code === 'nopin' || e.code === 'stopped')) gKicked(e.code);
     if (e && e.code === 'changed') loadAll(true);
     throw e;
   }
@@ -889,12 +905,13 @@ function setData(d) {
 }
 async function loadAll(quiet) {
   try { const r = await call('load'); setData(r.data); }
-  catch (e) { if (e && e.code === 'badpin') return; S.ready = true; S.stale = true; render(); if (!quiet) toast(errText(e)); }
+  catch (e) { if (e && (e.code === 'badpin' || e.code === 'stopped')) return; S.ready = true; S.stale = true; render(); if (!quiet) toast(errText(e)); }
 }
 function errText(e) {
   const c = e && e.code;
   if (c === 'changed') return 'البيانات تغيّرت من جهاز ثاني. حدّثتها لك، جرّب مرة ثانية.';
   if (c === 'badpin') return 'الرمز غلط';
+  if (c === 'stopped') return 'رمزك موقوف. كلّم المدير.';
   if (c === 'owner') return 'هذا للمدير بس.';
   if (c === 'faceoff') return 'التعرّف على الوجه مقفل.';
   if (c === 'locked') return 'محاولات كثيرة. انتظر ربع ساعة وجرّب.';
@@ -3218,6 +3235,7 @@ const G = {
   dir: 'in', guard: '', front: false, keep: false, net: true, sending: false, res: null, last: { code: '', t: 0 }, ck: null, cur: null,
   dead: new Map(), todo: [], odd: [], ask: false,          // cancelled cards; people to look at after the rush; a run of passes that look the wrong way round
   asks: null,                                              // what waits for the owner's yes
+  me: null,                                                // a guard who signed in with a PIN of his own: { id, name }, as the server says
   temps: new Map(), prn: null,                             // temporary cards: person -> last day; the cards on the print screen
 };
 { const q = lsGet(LS_GQ) || {}; G.q = q.q || []; G.cq = q.c || []; G.guard = lsGet(LS_GUARD) || ''; const s = lsGet(LS_GSET) || {}; G.dir = s.dir === 'out' ? 'out' : 'in'; G.front = !!s.front; G.keep = !!s.open; G.ck = lsGet(LS_CK); }
@@ -3313,16 +3331,17 @@ function gFind(c) {
 }
 
 /* ---------- what we know about each person ---------- */
-const gRow = v => ({ key: String(v[0]), dir: v[1], ts: +v[2] || 0, seen: +v[3] || 0, by: v[4], h: v[5], room: v[6], name: v[7], emp: v[8], chgTs: +v[9] || 0, chg: String(v[10] || ''), note: v[11] });
+const gRow = v => ({ key: String(v[0]), dir: v[1], ts: +v[2] || 0, seen: +v[3] || 0, by: v[4], h: v[5], room: v[6], name: v[7], emp: v[8], chgTs: +v[9] || 0, chg: String(v[10] || ''), note: v[11], why: String(v[13] || '') });
 function gApply(e) {      // the same rule the server uses, so the screen is right before the reply comes
-  if (e.dir === 'unk' || e.dir === 'dead') return false;
+  if (e.dir === 'unk' || e.dir === 'dead' || e.dir === 'on' || e.dir === 'off') return false;
   if (e.dir === 'vout') { G.seen.delete(e.key); return false; }
+  if (e.dir === 'why') { const y = G.seen.get(e.key); if (y && y.ts === e.at) y.why = e.why || ''; return false; }      // the reason came a moment after the pass
   let s = G.seen.get(e.key), missed = false; if (!s) G.seen.set(e.key, s = gRow([e.key]));
   const newer = e.ts >= s.ts;
-  if (e.dir === 'in' || e.dir === 'out') { if (newer) { missed = s.dir === e.dir && e.ts - s.ts > 120000; s.dir = e.dir; s.ts = e.ts; s.note = e.note || ''; } }
-  else if (e.dir === 'seen') { if (newer && s.dir === 'out') { missed = true; s.dir = 'in'; s.ts = e.ts; } }
-  else if (e.dir === 'left' || e.dir === 'back') { if (newer) { s.dir = e.dir === 'left' ? 'out' : 'in'; s.ts = e.ts; } if (e.ts >= s.chgTs) { s.chgTs = e.ts; s.chg = (e.dir === 'left' ? '-' : '+') + (e.note || ''); } }
-  else if (e.dir === 'fix') { s.dir = e.to; s.ts = e.ts; }
+  if (e.dir === 'in' || e.dir === 'out') { if (newer) { missed = s.dir === e.dir && e.ts - s.ts > 120000; s.dir = e.dir; s.ts = e.ts; s.note = e.note || ''; s.why = e.why || ''; } }
+  else if (e.dir === 'seen') { if (newer && s.dir === 'out') { missed = true; s.dir = 'in'; s.ts = e.ts; s.why = ''; } }
+  else if (e.dir === 'left' || e.dir === 'back') { if (newer) { s.dir = e.dir === 'left' ? 'out' : 'in'; s.ts = e.ts; s.why = ''; } if (e.ts >= s.chgTs) { s.chgTs = e.ts; s.chg = (e.dir === 'left' ? '-' : '+') + (e.note || ''); } }
+  else if (e.dir === 'fix') { s.dir = e.to; s.ts = e.ts; s.why = e.why || ''; }
   else if (e.dir === 'vin') { s.dir = 'vin'; s.ts = e.ts; s.note = e.note || ''; }
   if (e.dir !== 'left') s.seen = Math.max(s.seen, e.ts);
   if (newer) Object.assign(s, { by: e.by, h: e.h, room: e.room, name: e.name, emp: e.emp });
@@ -3332,7 +3351,7 @@ function gReapply() { for (const e of G.q) gApply(e); for (const c of G.cq) for 
 function gData(d) {       // every full load of the tables brings the gate with it
   if (!d.gate || !d.gate.on) { G.info = null; G.asks = null; return; }
   const off = d.gate.t - Date.now(); G.off = Math.abs(off) > 20000 ? off : 0;
-  G.info = d.gate; G.role = d.role || 'm'; G.ver = d.gate.ver; G.since = d.gate.t; gDeadSet(d.gate.dead || []); gTempSet(d.gate.temps || []);
+  G.info = d.gate; G.role = d.role || 'm'; gMe(d.me); G.ver = d.gate.ver; G.since = d.gate.t; gDeadSet(d.gate.dead || []); gTempSet(d.gate.temps || []);
   G.seen = new Map((d.gate.seen || []).map(v => [String(v[0]), gRow(v)])); gReapply();
   if (!d.gate.asks) G.asks = null; else { if (!G.asks) G.asks = d.gate.asks.map(askRow); setTimeout(() => { setAsks(d.gate.asks); facesSoon(); ownAfterLoad(); gRender(); }, 0); }
   if (!G.open && (G.role === 'g' || G.keep)) { G.keep = false; setTimeout(() => gOpen(), 0); }
@@ -3349,7 +3368,7 @@ function gMerge(r) {
 
 /* ---------- saving: at once on the phone, then to the sheet in small batches ---------- */
 function gPush(e) {
-  const ev = { id: gId(), ts: Math.floor(gNow()), by: G.guard, how: 'hand', ...e };
+  const ev = { id: gId(), ts: Math.floor(gNow()), by: G.guard, gid: G.me ? G.me.id : '-', how: 'hand', ...e };
   G.q.push(ev); gStore(); ev.missed = gApply(ev); gFlushSoon(); return ev;
 }
 let gTimer = null;
@@ -3365,7 +3384,7 @@ async function gFlush() {
     if (fresh) gReload();                                     // someone changed the tables on another phone
   } catch (e) {
     G.net = false;
-    if (e && (e.code === 'badpin' || e.code === 'nopin')) { setPin(''); if (!PIN) openPin('enter'); }
+    if (e && (e.code === 'badpin' || e.code === 'nopin' || e.code === 'stopped')) gKicked(e.code);
   } finally { G.sending = false; gHead(); if (G.q.length || G.cq.length) gFlushSoon(G.net ? 600 : 10000); }
 }
 let gRelT = null;
@@ -3397,7 +3416,7 @@ function gFlags() {
 }
 let gFlagN = 0, gFlagAt = 0;
 function gFlagCount() { const t = Date.now(); if (t - gFlagAt > 1200) { gFlagAt = t; gFlagN = gFlags().n; } return gFlagN; }      // counting everyone on every scan would slow a cheap phone
-const gToday = () => { const d = (G.info && G.info.day && G.info.day[isoDay()]) || [0, 0, 0, 0, 0]; const add = [0, 0, 0]; for (const e of G.q) if (e.dir === 'in' || e.dir === 'out') { add[e.dir === 'in' ? 0 : 1]++; if (e.how !== 'card') add[2]++; } return [d[0] + add[0], d[1] + add[1], d[2], d[3], d[4] + add[2]]; };
+const gToday = () => { const d = (G.info && G.info.day && G.info.day[isoDay()]) || [0, 0, 0, 0, 0]; const add = [0, 0, 0]; for (const e of G.q) if (e.dir === 'in' || e.dir === 'out') { add[e.dir === 'in' ? 0 : 1]++; if (e.how !== 'card' && e.how !== 'face') add[2]++; } return [d[0] + add[0], d[1] + add[1], d[2], d[3], d[4] + add[2]]; };
 
 /* ---------- the camera ---------- */
 const CAM = { stream: null, run: false, starting: false, det: null, err: '', torch: false, canTorch: false, timer: null, cv: null, lock: null, hot: 0 };
@@ -3504,8 +3523,9 @@ function gTodo(t) { const k = t.key || t.code; G.todo = [{ id: gId(), ts: gNow()
 function gPass(w, how, tmp = '') {      // tmp: something about his temporary card. The pass is always saved, and the guard is asked.
   const dir = G.dir, s = gSeenOf(w), now = gNow(), ask = tmp && w.code === 1 ? { kind: 'temp', tmp, dir, w } : null;
   if (s && s.dir === dir && now - s.ts < 120000) { if (ask) { gBeep('warn'); gShow(ask); return; } gBeep(dir); gShow({ kind: 'dup', dir, w }); return; }
-  const ev = gPush({ dir, how, key: gKey(w), h: w.h, room: w.room, name: displayName(w.name), emp: w.emp, note: [w.code !== 1 ? 'مسجل خارج السكن' : tmp === 'end' ? 'بطاقته المؤقتة انتهت' : '', how === 'num' || how === 'hand' || how === 'face' ? noCodeNote(w) : ''].filter(Boolean).join(' · ') });
-  G.recent.unshift({ id: ev.id, key: ev.key, dir, w: { h: w.h, room: w.room, name: w.name }, ts: ev.ts, out: w.code !== 1 }); G.recent.length = Math.min(G.recent.length, 12);
+  const why = gWhyFor(w, dir, s, now);
+  const ev = gPush({ dir, how, key: gKey(w), h: w.h, room: w.room, name: displayName(w.name), emp: w.emp, note: [w.code !== 1 ? 'مسجل خارج السكن' : tmp === 'end' ? 'بطاقته المؤقتة انتهت' : '', how === 'num' || how === 'hand' || (how === 'face' && !FC.direct) ? noCodeNote(w) : ''].filter(Boolean).join(' · '), ...(why ? { why } : {}) });
+  G.recent.unshift({ id: ev.id, key: ev.key, dir, w: { h: w.h, room: w.room, name: w.name }, ts: ev.ts, out: w.code !== 1, why }); G.recent.length = Math.min(G.recent.length, 12);
   if (ask) { ask.ev = ev; gBeep('warn'); gOdd(ev); gTodo({ kind: 'temp', key: ev.key }); gShow(ask); return; }
   if (w.code === 1) { gBeep(dir); gOdd(ev); gShow({ kind: 'ok', dir, w, ev }); return; }
   gBeep('warn');
@@ -3522,9 +3542,10 @@ function gOdd(ev) {
   G.ask = run.length === 6 && ev.ts - run[5].ts < 9e5 && run.filter(x => x.missed).length >= 5 && Date.now() > (lsGet(LS_ODD) || 0);
 }
 function gFlip(x, to) {
-  const q = G.sending ? null : G.q.find(e => e.id === x.id);
-  if (q) { q.dir = to; const s = G.seen.get(q.key); if (s) s.dir = to; gStore(); }
-  else gPush({ dir: 'fix', to, key: x.key, h: x.h, room: x.room, name: x.name, note: `الصحيح ${to === 'in' ? 'دخول' : 'خروج'}` });
+  const q = G.sending ? null : G.q.find(e => e.id === x.id), r = G.recent.find(y => y.id === x.id), why = whyFlip((q && q.why) || (r && r.why) || x.why || '', to);      // the reason turns round with it
+  if (q) { q.dir = to; if (q.why || why) q.why = why; const s = G.seen.get(q.key); if (s) { s.dir = to; s.why = why; } gStore(); }
+  else { const f = gPush({ dir: 'fix', to, key: x.key, h: x.h, room: x.room, name: x.name, note: `الصحيح ${to === 'in' ? 'دخول' : 'خروج'}`, ...(why ? { why } : {}) }); if (r) { r.fix = f.id; r.at = f.ts; } }
+  if (r) r.why = why;
 }
 
 /* ---------- a hand scanner (USB or Bluetooth) types the code like a keyboard and ends with Enter ---------- */
@@ -3582,8 +3603,9 @@ function gCam() {
     : CAM.run ? '' : '<div class="g-err"><div class="spin"></div><span>جاري فتح الكاميرا…</span></div>');
   gSet('g-tools', CAM.run ? `${CAM.canTorch ? `<button class="icon-btn ${CAM.torch ? 'on' : ''}" data-act="g-torch" aria-label="الكشاف">${ICON.torch}</button>` : ''}<button class="icon-btn" data-act="g-flip" aria-label="بدّل الكاميرا">${ICON.flip}</button>` : '');
 }
+const gWhyTag = r => { if (!gWhyOn() || !r.ev || (r.dir !== 'in' && r.dir !== 'out')) return ''; const x = G.recent.find(y => y.id === r.ev.id); return x ? ` · <b class="g-wy">${x.why ? esc(x.why) : 'السبب؟'}</b>` : ''; };      // the reason, next to his room
 function gRes() {
-  const r = G.res; if (!r) { gSet('g-res', ''); return; }
+  gWhyBar(); const r = G.res; if (!r) { gSet('g-res', ''); return; }
   if (r.kind === 'note') { gSet('g-res', `<div class="g-r note"><div class="g-rt">${ICON.info}<span class="g-txt"><b>${esc(r.text)}</b></span></div></div>`); return; }
   const why = (q, L) => `<div class="g-why"><span>${q}</span>${L.map(([act, t, at]) => `<button data-act="${act}" ${at || ''}>${t}</button>`).join('')}</div>`;
   if (r.kind === 'unk' || r.kind === 'dead') {
@@ -3591,16 +3613,16 @@ function gRes() {
     gSet('g-res', `<div class="g-r warn stop"><div class="g-rt">${ICON.xcircle}<span class="g-txt"><b>${head}</b><small>${sub}</small></span></div>${why('وقّفه على جنب، وكمّل المسح:', [['g-nocard', 'دوّر عليه'], ['g-new', 'عامل جديد'], ['g-visitor', 'زائر']])}</div>`); return;
   }
   if (r.kind === 'man') {
-    gSet('g-res', `<div class="g-r ${r.dir}" data-id="${r.ev.id}"><div class="g-rt">${ICON.edit}<span class="g-txt"><b>${esc(arName(r.name) || r.name)}</b><small>انكتب يدوي${r.room ? ` · يقول غرفة <b class="num">${r.room}</b>` : ''}</small></span><em>${r.dir === 'in' ? 'دخول' : 'خروج'}</em></div>${r.dir === 'in' ? why('ساكن جديد عندنا؟', [['g-man-add', 'نعم، أضفه للسكن', `data-k="${esc(r.key)}"`], ['g-res-x', 'لا']]) : ''}</div>`); return;
+    gSet('g-res', `<div class="g-r ${r.dir}" data-id="${r.ev.id}"><div class="g-rt">${ICON.edit}<span class="g-txt"><b>${esc(arName(r.name) || r.name)}</b><small>انكتب يدوي${r.room ? ` · يقول غرفة <b class="num">${r.room}</b>` : ''}${gWhyTag(r)}</small></span><em>${r.dir === 'in' ? 'دخول' : 'خروج'}</em></div>${r.dir === 'in' ? why('ساكن جديد عندنا؟', [['g-man-add', 'نعم، أضفه للسكن', `data-k="${esc(r.key)}"`], ['g-res-x', 'لا']]) : ''}</div>`); return;
   }
   const w = r.w, ok = r.kind === 'ok' || r.kind === 'dup', word = r.dir === 'in' ? 'دخول' : 'خروج', id = `data-id="${esc(w.id)}"`, tl = tempLive(w);
   const last = clean(String(w.notes || '').split('|').pop()).slice(0, 60);
   const sub = r.kind === 'dup' ? 'انسجل من شوي' : r.kind === 'back' ? `مسجل خارج السكن${last ? `: ${last}` : ''}` : r.kind === 'gone' ? 'مسجل خارج السكن من قبل' : r.kind === 'temp' ? { end: 'بطاقته المؤقتة انتهت', old: 'هذي بطاقته القديمة', num: 'صار عنده رقم وظيفي' }[r.tmp] : gPlace(w.h, w.room) + (tl ? ` · مؤقتة، ${tempLeft(tl)}` : '');
   const bed = r.kind === 'back' && (x => x && x.available)(roomOf(w.h, w.room));
-  gSet('g-res', `<div class="g-r ${ok ? r.dir : 'warn'}" data-id="${r.ev ? r.ev.id : ''}">${r.prev ? `<div class="g-prev">${ICON.check}<span>${esc(gName(r.prev))}</span></div>` : ''}<div class="g-rt">${ok ? ICON.check : ICON.alert}<span class="g-txt"><b>${esc(gName(w))}</b><i dir="ltr">${esc(displayName(w.name))}</i><small>${esc(sub)}</small></span><em>${word}</em></div>
-    ${r.kind === 'ok' && r.ev && ['num', 'hand', 'face'].includes(r.ev.how) ? why('ما معه الكود؟', [['g-card', 'خلّيه يصوّره الحين', id], ...(faceOn() && !faceOfW(w) && !saidNo(w) ? [['fc-add', 'احفظ وجهه', id]] : [])]) : ''}
+  gSet('g-res', `<div class="g-r ${ok ? r.dir : 'warn'}" data-id="${r.ev ? r.ev.id : ''}">${r.prev ? `<div class="g-prev">${ICON.check}<span>${esc(gName(r.prev))}</span></div>` : ''}<div class="g-rt">${ok ? ICON.check : ICON.alert}<span class="g-txt"><b>${esc(gName(w))}</b><i dir="ltr">${esc(displayName(w.name))}</i><small>${esc(sub)}${gWhyTag(r)}</small></span><em>${word}</em></div>
+    ${r.kind === 'ok' && r.ev && NOCODE.test(r.ev.note || '') ? why('ما معه الكود؟', [['g-card', 'خلّيه يصوّره الحين', id], ...(faceOn() && !faceOfW(w) && !saidNo(w) ? [['fc-add', 'احفظ وجهه', id]] : [])]) : ''}
     ${r.kind === 'temp' ? (r.tmp === 'end' ? why('استلم رقم وظيفي؟', [['g-num', 'نعم، اكتبه', id], ['g-renew', 'لا، جدّد أسبوع', id]]) : why('سلّمه بطاقته الجديدة:', [['g-card', 'اعرض البطاقة', id]])) : ''}
-    ${(r.kind === 'ok' || r.kind === 'temp') && r.dir === 'out' ? why('مو راجع اليوم؟', [['g-left', 'إجازة', 'data-k="vacation"'], ['g-left', 'موقع ثاني', 'data-k="site"'], ['g-left', 'خروج نهائي', 'data-k="final"']]) : ''}
+    ${(r.kind === 'ok' || r.kind === 'temp') && r.dir === 'out' && !gWhyOn() ? why('مو راجع اليوم؟', [['g-left', 'إجازة', 'data-k="vacation"'], ['g-left', 'موقع ثاني', 'data-k="site"'], ['g-left', 'خروج نهائي', 'data-k="final"']]) : ''}
     ${r.kind === 'back' ? why('رجع يسكن معنا؟', [...(bed ? [['g-return', `نعم، غرفته ${w.room}`, id]] : []), ['g-return2', bed ? 'غرفة ثانية' : 'نعم، اختر غرفة', id], ['g-res-x', 'زيارة بس']]) : ''}</div>`);
 }
 function gTodoHtml() {
@@ -3615,9 +3637,10 @@ function gRecent() {
   gSet('g-body', `<div class="g-count"><span>${ICON.in}<b class="num">${t[0]}</b> دخول</span><span>${ICON.out}<b class="num">${t[1]}</b> خروج</span><small>اليوم</small></div>
     ${gTodoHtml()}
     ${window.DEMO ? demoStrip() : ''}
-    ${G.recent.length ? `<div class="g-rec">${G.recent.map((x, i) => `<div class="g-row ${x.dir}">${ICON[x.dir]}<span class="g-rn">${esc(gName(x.w))}</span><small>${x.man ? 'انكتب يدوي' : gPlace(x.w.h, x.w.room)} · <bdi>${gTime(x.ts)}</bdi></small>${i === 0 ? `<button class="small-btn" data-act="g-flipdir" data-id="${x.id}">${ICON.undo}غلط، اعكسها</button>` : ''}</div>`).join('')}</div>` : `<p class="g-hint">${ICON.qr}<span>اختر «دخول» أو «خروج»، وخلّ العامل يقرّب الكود من الكاميرا. الكل يمسح، معه شنطة أو ما معه.</span></p>`}`);
+    ${G.recent.length ? `<div class="g-rec">${G.recent.map((x, i) => `<div class="g-row ${x.dir}">${ICON[x.dir]}<span class="g-rn">${esc(gName(x.w))}</span><small>${x.man ? 'انكتب يدوي' : gPlace(x.w.h, x.w.room)} · <bdi>${gTime(x.ts)}</bdi>${x.why && gWhyOn() ? ` · ${esc(x.why)}` : ''}</small>${i === 0 ? `<button class="small-btn" data-act="g-flipdir" data-id="${x.id}">${ICON.undo}غلط، اعكسها</button>` : ''}</div>`).join('')}</div>` : `<p class="g-hint">${ICON.qr}<span>اختر «دخول» أو «خروج»، وخلّ العامل يقرّب الكود من الكاميرا. الكل يمسح، معه شنطة أو ما معه.</span></p>`}`);
   const n = gFlagCount();
-  gSet('g-bar', `<button class="go" data-act="g-nocard">${ICON.keypad}<span>نسي الكود</span></button><button data-act="g-visitor">${ICON.user}<span>زائر</span></button><button data-act="g-alerts">${ICON.alert}<span>تنبيهات</span>${n ? `<b class="g-badge num">${n}</b>` : ''}</button>`);
+  const bar = $('#g-bar'); if (bar) bar.classList.toggle('four', faceOn());
+  gSet('g-bar', `<button class="go" data-act="g-nocard">${ICON.keypad}<span>نسي الكود</span></button>${faceOn() ? `<button data-act="fc-gate">${ICON.face}<span>وجه</span></button>` : ''}<button data-act="g-visitor">${ICON.user}<span>زائر</span></button><button data-act="g-alerts">${ICON.alert}<span>تنبيهات</span>${n ? `<b class="g-badge num">${n}</b>` : ''}</button>`);
 }
 function gSpeech() {
   if (G.mode === 'list') return 'تفتيش الغرف. روح لأول غرفة وامسح الملصق اللي على الباب.';
@@ -3667,8 +3690,8 @@ function gBack(a, note) { if (G.info && a) gPush({ dir: 'back', key: gKey(a), h:
 function gLeft(w, reason, site, ret) { if (!G.info || !w) return; const r = REASONS.find(x => x.k === reason) || {}; gPush({ dir: 'left', key: gKey(w), h: w.h, room: w.room, name: displayName(w.name), emp: w.emp, note: [r.ar, site, ret ? `يرجع قبل ${ret}` : ''].filter(Boolean).join(' · ') }); }
 function gFlowDone(f, res) {      // the usual entry and exit screens also tell the gate
   if (!G.info || !res) return;
-  if (f.kind === 'exit') gLeft(f.w, f.reason, f.site, f.ret);
-  else if (res.act === 'add' || res.act === 'return') gBack(res.after, (res.act === 'add' ? 'جديد' : 'رجع') + (f.d && f.d.from ? ` من ${f.d.from}` : ''));
+  if (f.kind === 'exit') { gLeft(f.w, f.reason, f.site, f.ret); gWhyFlow(f.w, 'out', f.reason === 'vacation' ? WHY.vac.out : f.reason === 'site' ? (f.site ? 'راح ' + f.site : WHY.site.out) : f.reason === 'final' ? WHY.fin.out : ''); }
+  else if (res.act === 'add' || res.act === 'return') { gBack(res.after, (res.act === 'add' ? 'جديد' : 'رجع') + (f.d && f.d.from ? ` من ${f.d.from}` : '')); gWhyFlow(res.after, 'in', f.d && f.d.from ? 'من ' + ((findSite(f.d.from) || {}).ar || f.d.from) : res.act === 'add' ? WHY.neu.in : ''); }
 }
 function openVisitor() {
   Sheets.push({ render: () => ({
@@ -3702,7 +3725,7 @@ function openGateMenu() {
     ${it('g-new', ICON.plus, 'عامل جديد يسكن', 'الصق رسالته، أو صوّرها، أو اكتب أرقامه')}
     ${it('g-inside', ICON.building, 'مين داخل الحين؟', 'حسب آخر مسح لكل بطاقة. يفيد وقت الإخلاء')}
     ${f.vis.length ? it('g-alerts', ICON.user, `زوار داخل (${f.vis.length})`, 'سجّل خروجهم') : ''}
-    ${G.role === 'g' ? it('easy-open', ICON.speaker, 'تسهيلات', 'صوت يقرا الشاشة، أسماء بالعربي، خط كبير') + it('forget-pin', ICON.lock, 'قفل هذا الجوال', 'يطلب الرمز السري مرة ثانية') : it('g-admin', ICON.shield, 'إعدادات البوابة', 'البطاقات والملصقات، رمز الحراس، النتائج')}</div>` }) });
+    ${G.role === 'g' ? it('easy-open', ICON.speaker, 'تسهيلات', 'صوت يقرا الشاشة، أسماء بالعربي، خط كبير') + (G.me ? it('g-signout', ICON.lock, 'تبديل الحارس', 'يقفل الجوال، واللي بعدك يكتب رمزه') : it('forget-pin', ICON.lock, 'قفل هذا الجوال', 'يطلب الرمز السري مرة ثانية')) : it('g-admin', ICON.shield, 'إعدادات البوابة', 'البطاقات والملصقات، رمز الحراس، النتائج')}</div>` }) });
 }
 function openInside() {
   let tab = 'in';
@@ -3725,7 +3748,10 @@ function openGateAdmin() {
       <div class="menu" style="margin-top:12px">
         ${it('g-print', ICON.print, 'بطاقات وملصقات للطباعة', 'بطاقة لكل ساكن، وملصق لكل باب، ولوحة للبوابة')}
         ${gNew() && gBoss() ? it('ow-pin', ICON.shield, 'رمز المدير', I.owner ? 'مفعّل. المسح والموافقة برمزك أنت بس' : 'مو مفعّل. حط رمز ما يعرفه غيرك') : ''}
-        ${gBoss() ? it('g-pin', ICON.lock, 'رمز الحراس', I.guardPin ? 'مفعّل. الحارس يشوف شاشة البوابة بس' : 'مو مفعّل. حط رمز خاص بالحراس') : ''}
+        ${gBoss() ? (gHasGuards() ? it('gd-list', ICON.user, 'الحراس', I.gpins ? `<b class="num">${I.gpins}</b> ${I.gpins > 10 ? 'حارس له' : 'حراس لهم'} رمز خاص` : 'رمز خاص لكل حارس، واسمه ينكتب لحاله') : it('g-pin', ICON.lock, 'رمز الحراس', I.guardPin ? 'مفعّل. الحارس يشوف شاشة البوابة بس' : 'مو مفعّل. حط رمز خاص بالحراس')) : ''}
+        ${gHasGuards() ? it('gd-report', ICON.history, 'شغل الحراس', 'مين اشتغل، من متى لمتى، وكم سجّل') : ''}
+        ${gWhyCan() ? it('gw-report', ICON.note, 'أسباب الدخول والخروج', 'كم واحد طلع ودخل لكل سبب، يوم بيوم') : ''}
+        ${gBoss() && gWhyCan() ? it('gw-switch', I.why ? ICON.ban : ICON.check, I.why ? 'وقّف أزرار السبب' : 'شغّل أزرار السبب', I.why ? 'شغّالة: الحارس يختار السبب بعد المسح' : 'موقفة: البوابة تسجّل بدون سبب') : ''}
         ${gNew() && gBoss() && !window.DEMO ? it('fc-face', ICON.face, 'التعرّف على الوجه', I.faceOn ? 'شغّال' : 'مقفل. لمن نسي الكود') : ''}
         ${gNew() && gBoss() ? it('ow-wa', ICON.send, 'واتساب المدير', I.wa ? `<bdi class="num">+${esc(I.wa)}</bdi>` : 'عشان الحارس يرسل لك الطلب على طول') : ''}
         ${it('ck-results', ICON.door, 'نتائج التفتيش', 'مين انوجد، مين ما انوجد، ومين فتّش')}
@@ -3848,6 +3874,203 @@ const OWN_ACT = {
   'ow-lost': async el => { const w = S.workers.get(el.dataset.id); if (w && await askSend('card', w, el.dataset.v)) Sheets.redraw(); },
   'ow-wa-send': el => askWa((G.asks || []).find(a => a.id === el.dataset.id)), 'ow-pin': () => openOwnerPin(), 'ow-pin-set': () => saveOwnerPin(), 'ow-wa': () => openOwnerWa(),
   'ow-wa-set': async () => { if (await gSettings({ wa: $('#ow-w')?.value || '' }, 'تم')) Sheets.pop(); },
+};
+/* ---------- the guards: a PIN of his own for each one. The site makes it, and shows it once, to the owner.
+   A guard who signs in with it cannot pick a name: every record he makes carries his own. ---------- */
+const gHasGuards = () => gNew() && typeof G.info.gpins === 'number';      // the server knows about guards' own PINs
+const LS_SIGN = 'housing-sign-v1', SIGN_MAX = 12 * 36e5;                  // a guard is asked for his PIN again after 12 hours, so a name does not stay on the phone for days
+const gdRow = v => ({ id: String(v[0]), name: String(v[1]), pin: !!v[2], on: !!v[3], last: +v[4] || 0, pinTs: +v[5] || 0 }), gdList = () => ((G.info && G.info.guards) || []).map(gdRow);
+function gMe(m) {      // the server says who he is
+  G.me = m ? { id: String(m[0]), name: String(m[1]) } : null; if (!G.me) return;
+  G.guard = G.me.name; lsSet(LS_GUARD, G.guard); const s = lsGet(LS_SIGN); if (!s || s.id !== G.me.id) lsSet(LS_SIGN, { id: G.me.id, t: Date.now() });
+}
+function gUnsign() { if (!G.me && !lsGet(LS_SIGN)) return; G.me = null; G.guard = ''; lsSet(LS_GUARD, ''); lsSet(LS_SIGN, null); }
+function gKicked(code) {      // the PIN no longer opens the page
+  gUnsign(); setPin(''); if (PIN) return; openPin('enter'); if (code === 'stopped' && PIN) { PIN.err = errText({ code }); Sheets.redraw(); }
+}
+function gSigned() {      // he just typed his PIN: his shift starts here
+  if (!G.me || !G.info) return; lsSet(LS_SIGN, { id: G.me.id, t: Date.now() });
+  gPush({ dir: 'on', key: '', how: 'pin', name: '', emp: '', note: '' }); toast(`أهلاً ${G.me.name}. اسمك ينكتب مع كل شي تسجّله.`);
+}
+async function gDrain(ms) { const end = Date.now() + ms; while ((G.q.length || G.cq.length || G.sending) && Date.now() < end) { if (G.sending) await new Promise(r => setTimeout(r, 120)); else { await gFlush(); if (!G.net) break; } } }
+async function gSignOut(why) {      // what he recorded is sent first, so it is saved under his name
+  if (G.me && G.info && getPin()) { gPush({ dir: 'off', key: '', how: 'pin', name: '', emp: '', note: why === 'long' ? 'مرّت 12 ساعة' : '' }); busy(true, 'لحظة…'); try { await gDrain(4000); } finally { busy(false); } }
+  ACT['forget-pin'](); if (why === 'long' && PIN) { PIN.err = 'مرّت 12 ساعة على دخولك. اكتب رمزك من جديد.'; Sheets.redraw(); }
+}
+setInterval(() => { if (!G.me || !G.open || PIN || S.busy || Sheets.stack.length || Date.now() - CAM.hot < 60000) return; const s = lsGet(LS_SIGN); if (s && Date.now() - s.t > SIGN_MAX) gSignOut('long'); }, 45000);
+function openMe() {
+  Sheets.push({ render: () => ({ title: `${ICON.shield}الحارس`, body: `<div class="card gd-me"><span class="emoji">🛡️</span><div><b data-raw>${esc(G.me ? G.me.name : '')}</b><small>اسمك ينكتب مع كل شي تسجّله.</small></div></div><p class="muted">خلصت ورديتك؟ اضغط «تبديل الحارس»، واللي بعدك يكتب رمزه.</p>`,
+    foot: `<button class="big neutral" data-act="g-signout">${ICON.lock}<span>تبديل الحارس</span></button><button class="big ghost" data-act="back">رجوع</button>` }) });
+}
+
+/* ---------- the owner's list ---------- */
+async function gdRun(o, wait) {
+  if (S.busy) return null; busy(true, wait || 'جاري الحفظ…');
+  try { const r = await call('guard', o); G.info.guards = r.guards; G.info.gpins = r.gpins; return r; }
+  catch (e) { toast(e && e.code === 'dupname' ? 'هذا الاسم موجود من قبل' : e && e.code === 'badformat' ? 'اكتب الاسم' : e && e.code === 'toomany' ? 'وصلت أكثر عدد للحراس' : errText(e)); return null; } finally { busy(false); }
+}
+function openGuards() {
+  Sheets.push({ live: true, render: () => {
+    const L = gdList(), need = L.filter(g => g.on && !g.pin), sub = g => !g.on ? 'موقوف. رمزه ما يشتغل' : !g.pin ? 'بدون رمز' : g.last ? `آخر دخول ${gWhen(g.last)}` : 'له رمز، وما دخل للحين';
+    return { title: `${ICON.user}الحراس`, body: `<p class="lead" style="margin-top:0">لكل حارس رمز خاص فيه. اسمه ينكتب لحاله مع كل شي يسجّله، وما يقدر يختار اسم غيره.</p>
+      ${G.info.guardPin ? `<div class="warnbox">${ICON.alert}<span><b>الرمز المشترك القديم شغال للحين.</b> اللي يدخل به يختار أي اسم. وقّفه بعد ما توزّع الرموز.</span></div><button class="big ghost" style="width:100%" data-act="gd-shared-off">${ICON.x}<span>وقّف الرمز المشترك</span></button>` : ''}
+      ${need.length ? `<button class="big neutral" style="margin-top:12px;width:100%" data-act="gd-pins">${ICON.lock}<span>${need.length === L.length ? 'اصنع رمز لكل حارس' : `اصنع رمز للي ما عندهم (${need.length})`}</span></button>` : ''}
+      <div class="list" style="margin-top:12px">${L.map(g => `<button class="wrow ${g.on ? '' : 'gone'}" data-act="gd-open" data-id="${esc(g.id)}"><span class="flag emoji">${g.on ? '🛡️' : '⛔'}</span><span class="wb"><span class="wn" data-raw>${esc(g.name)}</span><span class="ws">${sub(g)}</span></span>${g.on && g.pin ? `<span class="rbadge gd-ok">${ICON.check}</span>` : ''}</button>`).join('') || '<div class="empty-note">ما فيه حراس. أضف أول حارس.</div>'}</div>`,
+      foot: `<button class="big ghost" data-act="gd-add">${ICON.plus}<span>أضف حارس</span></button>` };
+  } });
+}
+function openGuard(id) {
+  const st = { sure: '' };
+  Sheets.push({ live: true, state: st, render: () => {
+    const g = gdList().find(x => x.id === id); if (!g) return { title: `${ICON.user}الحارس`, body: '<div class="empty-note">انحذف.</div>' };
+    const it = (act, icon, t, s, at = '') => `<button class="mitem" data-act="${act}" data-id="${esc(id)}" ${at}>${icon}<span>${t}<small>${s}</small></span></button>`;
+    return { title: `${ICON.user}<span data-raw>${esc(g.name)}</span>`, body: `<div class="g-kv">${ICON.lock}<span>${!g.on ? 'موقوف. رمزه ما يشتغل لين ترجّعه' : g.pin ? `له رمز${g.pinTs ? `، انصنع ${gWhen(g.pinTs)}` : ''}` : 'ما له رمز للحين'}</span></div><div class="g-kv">${ICON.history}<span>${g.last ? `آخر دخول برمزه ${gWhen(g.last)}` : 'ما دخل برمزه للحين'}</span></div>
+      <div class="menu" style="margin-top:14px">
+        ${g.on ? it('gd-pin', ICON.lock, g.pin ? (st.sure === 'pin' ? 'متأكد؟ رمزه القديم يوقف' : 'رمز جديد') : 'اصنع له رمز', g.pin ? 'إذا نسيه، أو عرفه أحد غيره' : 'يطلع لك مرة وحدة') : ''}
+        ${it('gd-on', g.on ? ICON.ban : ICON.check, g.on ? 'وقّفه' : 'رجّعه', g.on ? 'ترك الشغل، أو في إجازة. رمزه يوقف على طول' : 'يرجع رمزه يشتغل', `data-v="${g.on ? 0 : 1}"`)}
+        ${it('gd-rename', ICON.edit, 'غيّر الاسم', 'اللي سجّله من قبل يبقى بالاسم القديم')}
+        ${it('gd-del', ICON.trash, st.sure === 'del' ? 'متأكد؟ ينحذف' : 'احذفه', 'اللي سجّله يبقى في الجدول باسمه')}</div>` };
+  } });
+}
+const gdText = g => `رمزك في بوابة السكن: ${g.pin}\nافتح الرابط واكتب الرمز:\n${location.href}\nالرمز لك أنت بس، لا تعطيه أحد. اسمك ينكتب مع كل شي تسجّله.`;
+function openMade(made) {      // the only time a PIN is on a screen
+  const L = made.map(m => ({ id: String(m[0]), name: String(m[1]), pin: String(m[2]) }));
+  Sheets.push({ made: L, render: () => ({ title: `${ICON.lock}${L.length === 1 ? 'رمزه الجديد' : 'الرموز الجديدة'}`,
+    body: `<div class="warnbox">${ICON.alert}<span><b>انسخ${L.length === 1 ? 'ه' : 'ها'} الحين.</b> ما ${L.length === 1 ? 'يطلع' : 'تطلع'} مرة ثانية، لأن الموقع ما يحفظ الرمز نفسه.</span></div>
+      <div class="gd-pins">${L.map((g, i) => `<div class="gd-p"><span data-raw>${esc(g.name)}</span><b class="num" dir="ltr">${esc(g.pin)}</b><button class="small-btn" data-act="gd-send" data-i="${i}">${ICON.send}أرسله له</button></div>`).join('')}</div>
+      <p class="muted">عطِ كل حارس رمزه لحاله. يفتح رابط الموقع ويكتبه.</p>`,
+    foot: `${L.length > 1 ? `<button class="big neutral" data-act="gd-copy">${ICON.note}<span>انسخ الكل</span></button>` : ''}<button class="big ghost" data-act="back">تم</button>` }) });
+}
+function openGuardName(id) {
+  const g = id ? gdList().find(x => x.id === id) : null;
+  Sheets.push({ render: () => ({ title: `${ICON.user}${g ? 'غيّر الاسم' : 'حارس جديد'}`, body: `<div class="form"><label for="gd-n">اسم الحارس<input id="gd-n" autocomplete="off" maxlength="40" value="${esc(g ? g.name : '')}"></label></div>${g ? '' : '<p class="muted">بعد الحفظ يطلع لك رمزه، مرة وحدة.</p>'}`,
+    foot: `<button class="big neutral" data-act="gd-name-ok" data-id="${esc(id || '')}">${ICON.check}<span>حفظ</span></button>` }) });
+}
+async function gdShare(text, done) {
+  if (canShareText()) { try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(text); toast(done); } catch (e) { toast('ما قدرت أنسخ. اكتبه بيدك.'); }
+}
+
+/* ---------- who worked, from when to when, and how much he recorded ---------- */
+const hmAr = s => { const m = /^(\d\d):(\d\d)$/.exec(s || ''); if (!m) return ''; const h = +m[1]; return `${h % 12 || 12}:${m[2]} ${h < 12 ? 'ص' : 'م'}`; };
+function openRep(title, body) {      // one call to the sheet gives both reports: the guards' days, and the reasons
+  const st = { r: null, err: '' }, load = async () => { st.err = ''; st.r = null; Sheets.redraw(); try { st.r = await call('shifts', { days: 7 }); } catch (e) { st.err = errText(e); } const t = Sheets.top(); if (t && t.spec.state === st) Sheets.redraw(); };
+  Sheets.push({ state: st, reload: load, render: () => st.err ? { title, body: `<div class="empty-note">${esc(st.err)}</div>`, foot: `<button class="big ghost" data-act="gd-rep-again">جرّب مرة ثانية</button>` } : !st.r ? { title, body: '<div class="g-err gd-wait"><div class="spin"></div><span>لحظة…</span></div>' } : { title, body: body(st.r) } }); load();
+}
+const repDay = (d, today) => `<div class="sec-title">${ICON.history}<span>${d === today ? 'اليوم' : gDay(new Date(d + 'T12:00:00').getTime())} <bdi class="num">${+d.slice(8)}/${+d.slice(5, 7)}</bdi></span></div>`;
+function openShifts() {
+  openRep(`${ICON.history}شغل الحراس`, r => {
+    const days = new Map(); for (const x of r.list) days.has(x[0]) ? days.get(x[0]).push(x) : days.set(x[0], [x]);
+    const one = ([, name, a, z, n, on, off]) => { const odd = / \(بدون رمزه\)$/.test(name), pass = n[0] + n[1];
+      return `<div class="card gd-s ${odd ? 'odd' : ''}"><div class="gd-sh"><b data-raw>${esc(name.replace(' (بدون رمزه)', '') || 'بدون اسم')}</b>${a ? `<span>من <bdi>${hmAr(a)}</bdi> إلى <bdi>${hmAr(z)}</bdi></span>` : ''}</div>
+        <div class="gd-sn">${pass ? `<span><b class="num">${pass}</b> ${pass > 10 ? 'حركة' : 'حركات'} <small>(<span class="num">${n[0]}</span> دخول، <span class="num">${n[1]}</span> خروج)</small></span>` : ''}${n[2] ? `<span><b class="num">${n[2]}</b> بدون كود</span>` : ''}${n[5] ? `<span class="no"><b class="num">${n[5]}</b> بدون سبب</span>` : ''}${n[3] ? `<span><b class="num">${n[3]}</b> غيرها</span>` : ''}${n[4] ? `<span><b class="num">${n[4]}</b> تعديل بالجداول</span>` : ''}</div>
+        ${odd ? `<small class="gd-w">${ICON.alert}انكتب اسمه من جوال ما دخل برمزه.</small>` : on.length || off.length ? `<small>${[on.length ? `دخل برمزه ${on.map(hmAr).join('، ')}` : '', off.length ? `قفل ${off.map(hmAr).join('، ')}` : ''].filter(Boolean).join(' · ')}</small>` : ''}</div>`; };
+    return [...days].map(([d, L]) => repDay(d, r.today) + L.map(one).join('')).join('') || '<div class="empty-note">ما فيه تسجيل في آخر 7 أيام.</div>';
+  });
+}
+function openWhys() {      // how many went out and came in for each reason, day by day
+  openRep(`${ICON.note}أسباب الدخول والخروج`, r => {
+    const D = new Map(); for (const [day, dir, t, n] of r.why || []) { if (!D.has(day)) D.set(day, { in: [], out: [] }); D.get(day)[dir === 'in' ? 'in' : 'out'].push([t, n]); }
+    const grp = (L, word, icon) => L.length ? `<div class="gd-sh"><b>${icon}${word}</b><span><b class="num">${L.reduce((a, x) => a + x[1], 0)}</b></span></div><div class="gd-sn">${L.map(([t, n]) => `<span class="${t ? '' : 'no'}">${esc(t || 'بدون سبب')} <b class="num">${n}</b></span>`).join('')}</div>` : '';
+    return [...D].map(([d, v]) => `${repDay(d, r.today)}<div class="card gd-s gw-d">${grp(v.out, 'خروج', ICON.out)}${grp(v.in, 'دخول', ICON.in)}</div>`).join('') || `<div class="empty-note">ما فيه أسباب مسجلة للحين.<br>تبدأ من أول حركة يختار لها الحارس سبب.</div>`;
+  });
+}
+const GUARD_ACT = {
+  'gd-list': () => openGuards(), 'gd-open': el => openGuard(el.dataset.id), 'gd-add': () => openGuardName(''), 'gd-rename': el => openGuardName(el.dataset.id),
+  'gd-name-ok': async el => { const id = el.dataset.id, name = clean($('#gd-n')?.value || ''); if (name.length < 2) { toast('اكتب الاسم'); return; } const r = await gdRun(id ? { act: 'name', id, name } : { act: 'add', name }); if (!r) return; Sheets.pop(); Sheets.redraw(); if (r.made.length) openMade(r.made); else toast('تم'); },
+  'gd-pins': async () => { const r = await gdRun({ act: 'pins' }, 'أصنع الرموز…'); if (!r) return; Sheets.redraw(); if (r.made.length) openMade(r.made); },
+  'gd-pin': async el => { const st = Sheets.top().spec.state, g = gdList().find(x => x.id === el.dataset.id); if (!g || !st) return; if (g.pin && st.sure !== 'pin') { st.sure = 'pin'; Sheets.redraw(); return; } st.sure = ''; const r = await gdRun({ act: 'pin', id: g.id }); if (r) { Sheets.redraw(); openMade(r.made); } },
+  'gd-on': async el => { const on = +el.dataset.v, r = await gdRun({ act: 'on', id: el.dataset.id, on }); if (r) { Sheets.redraw(); toast(on ? 'رجع رمزه يشتغل' : 'وقف. رمزه ما عاد يشتغل'); } },
+  'gd-del': async el => { const st = Sheets.top().spec.state; if (!st) return; if (st.sure !== 'del') { st.sure = 'del'; Sheets.redraw(); return; } const r = await gdRun({ act: 'del', id: el.dataset.id }); if (r) { Sheets.pop(); Sheets.redraw(); toast('انحذف'); } },
+  'gd-send': el => { const g = Sheets.top().spec.made[+el.dataset.i]; if (g) gdShare(gdText(g), 'انتسخ. أرسله له في محادثة خاصة.'); },
+  'gd-copy': async () => { const L = Sheets.top().spec.made; try { await navigator.clipboard.writeText(L.map(g => `${g.name}: ${g.pin}`).join('\n')); toast('انتسخت. الصقها في ملاحظاتك.'); } catch (e) { toast('ما قدرت أنسخ. اكتبها بيدك.'); } },
+  'gd-shared-off': async () => { if (await gSettings({ guardPin: '' }, 'وقف الرمز المشترك')) Sheets.redraw(); },
+  'gd-report': () => openShifts(), 'gd-rep-again': () => { const t = Sheets.top(); if (t && t.spec.reload) t.spec.reload(); }, 'g-signout': () => gSignOut(),
+};
+/* ---------- why he goes out, and where he comes in from.
+   The usual three sit under the camera: one tap writes the reason for the person just scanned,
+   and it stays for whoever passes right after him. The rest are one tap further, under «سبب ثاني». ---------- */
+const WHY = { work: { out: 'العمل', in: 'من العمل' }, shop: { out: 'البقالة', in: 'من البقالة' }, walk: { out: 'يتمشى', in: 'كان يتمشى' }, vac: { out: 'إجازة', in: 'من إجازة' }, site: { out: 'فرع ثاني', in: 'من فرع ثاني' }, fin: { out: 'خروج نهائي' }, neu: { in: 'جديد' } };
+const WHY_FAST = ['work', 'shop', 'walk'], WHY_HOLD = 180000, WHY_LATE = 90000, WHY_BACK = 20 * 36e5;
+const gWhyCan = () => !!G.info && typeof G.info.why === 'number', gWhyOn = () => !!(G.info && G.info.why);      // the server knows about reasons; the owner left them on
+const whyKind = (t, dir) => (t && Object.keys(WHY).find(k => WHY[k][dir] === t)) || '';
+const whyGo = t => (/^راح (.+)$/.exec(t) || [])[1] || '', whyFrom = t => (/^من (.+)$/.exec(t) || [])[1] || '';
+function whyBack(t) { const k = whyKind(t, 'out'); if (k) return WHY[k].in || ''; const s = whyGo(t); return s ? 'من ' + s : ''; }      // he left for this: what to write when he comes in again
+function whyFlip(t, to) {      // the direction was wrong: the same reason, said the other way round
+  if (!t) return ''; const from = to === 'in' ? 'out' : 'in', k = whyKind(t, from); if (k) return WHY[k][to] || '';
+  const s = from === 'out' ? whyGo(t) : whyFrom(t); return s ? (to === 'in' ? 'من ' : 'راح ') + s : t;
+}
+G.hold = { in: null, out: null };      // the reason the guard chose last, for each direction. It stays while people keep coming.
+const gWhyHeld = dir => { const h = G.hold[dir]; return h && gNow() - h.t < WHY_HOLD ? h.k : ''; };
+function gWhyFor(w, dir, s, now) {      // s: what we knew about him before this pass
+  if (!gWhyOn()) return '';
+  if (dir === 'in') {
+    if (s && s.dir === 'out' && s.why) { const b = whyBack(s.why); if (b && (!WHY_FAST.includes(whyKind(s.why, 'out')) || now - s.ts < WHY_BACK)) return b; }      // out to work this morning: back from work
+    if (w && w.code !== 1) { const last = clean(String(w.notes || '').split('|').pop()), st = last && findSite(last); if (st) return 'من ' + st.ar; if (/اجاز/.test(normAr(last))) return WHY.vac.in; if (/موقع ثاني/.test(last)) return WHY.site.in; }      // the tables say where he was
+  }
+  const k = gWhyHeld(dir); if (!k) return ''; G.hold[dir].t = now; return WHY[k][dir];
+}
+function gWhyLast() {      // the pass a tap on a reason belongs to: the one whose name is on the screen, or the last one if it has no reason yet
+  const x = G.recent[0], r = G.res; if (!x || x.dir !== G.dir || gNow() - x.ts > WHY_LATE) return null;
+  const up = !!r && ((r.ev && r.ev.id === x.id) || (r.kind === 'dup' && r.w && gKey(r.w) === x.key));
+  if (r && !up && r.kind !== 'note') return null;      // somebody else's card is on the screen: the tap is not for the one before him
+  return !x.why || up ? x : null;
+}
+const gWhyWho = () => { const x = G.recent[0]; return x && x.dir === G.dir && gNow() - x.ts < 2 * WHY_LATE ? x : null; };      // «سبب ثاني» is opened on purpose, so a little longer
+function gWhySet(x, why) {      // still on the phone: changed there. Already sent: a small note goes after it.
+  if (x.why === why) return; const id = x.fix || x.id, q = G.sending ? null : G.q.find(e => e.id === id), s = G.seen.get(x.key);
+  if (q) { q.why = why; if (s && s.ts === q.ts) s.why = why; gStore(); }
+  else gPush({ dir: 'why', ref: id, at: x.at || x.ts, key: x.key, h: x.w.h, room: x.w.room, name: displayName(x.w.name), emp: '', why });
+  x.why = why;
+}
+function gWhyFlow(w, dir, t) {      // the tables were just told why: his pass at the gate says the same
+  if (!gWhyOn() || !w || !t) return; const k = gKey(w), x = G.recent.find(r => r.key === k && r.dir === dir && gNow() - r.ts < 15 * 60000); if (x) gWhySet(x, t);
+}
+function gWhyBar() {
+  const el = document.getElementById('g-whys'); if (!el) return; const on = gWhyOn() && G.open && G.mode === 'scan'; el.hidden = !on; if (!on) { gSet('g-whys', ''); return; }
+  const dir = G.dir, x = gWhyLast(), cur = x ? x.why : '', k = x ? whyKind(cur, dir) : gWhyHeld(dir), odd = !!cur && !WHY_FAST.includes(k);
+  el.className = !x ? '' : cur ? 'has' : 'ask';
+  gSet('g-whys', `<small>${x ? (cur ? 'سببه:' : 'وش سببه؟ اضغط:') : dir === 'in' ? 'جايين من وين؟' : 'رايحين وين؟'}</small>${WHY_FAST.map(f => `<button class="${k === f ? 'on' : ''}" data-act="gw" data-k="${f}" aria-pressed="${k === f}">${WHY[f][dir]}</button>`).join('')}<button class="more ${odd ? 'on' : ''}" data-act="gw-more">${odd ? esc(cur) : 'سبب ثاني'}</button>`);
+}
+setInterval(() => { if (G.open && G.info) gWhyBar(); }, 5000);      // a reason that was held lets go by itself
+function openWhyMore() {
+  const dir = G.dir, x = gWhyWho(), st = { step: 'pick', kind: '' };
+  const opt = (k, e, t, s) => `<button class="opt" data-act="gw-opt" data-k="${k}"><span class="emoji">${e}</span>${t}${s ? `<small>${s}</small>` : ''}</button>`;
+  Sheets.push({ state: st, x, render: () => {
+    const who = x ? `<div class="card gw-who">${ICON[dir]}<div><b>${esc(gName(x.w))}</b><small>${dir === 'in' ? 'دخل' : 'طلع'} <bdi>${gTime(x.ts)}</bdi>${x.why ? ` · ${esc(x.why)}` : ''}</small></div></div>` : `<div class="warnbox">${ICON.info}<span>امسح كود الشخص أول، وبعدين اختر سببه.</span></div>`;
+    if (st.step === 'site') return { title: `${ICON.pin}${dir === 'in' ? 'جاي من أي فرع؟' : 'رايح أي فرع؟'}`, body: `${who}<div class="chooser">${SITES.map(s => `<button class="opt" data-act="gw-site" data-v="${esc(s.ar)}"><span class="emoji">📍</span>${esc(s.ar)}</button>`).join('')}${opt('text', '✍️', 'فرع غيرها')}</div>` };
+    if (st.step === 'text') return { title: `${ICON.edit}${st.kind === 'site' ? 'اسم الفرع' : 'اكتب السبب'}`, body: `${who}<div class="form"><label for="gw-t">${st.kind === 'site' ? 'اسم الفرع' : 'السبب بكلمتين'}<input id="gw-t" autocomplete="off" maxlength="30" autofocus></label></div>`, foot: `<button class="big neutral" data-act="gw-text-ok">${ICON.check}<span>حفظ</span></button>` };
+    return { title: `${ICON.note}${dir === 'in' ? 'سبب الدخول' : 'سبب الخروج'}`, body: `${who}<div class="chooser">${dir === 'in'
+      ? opt('vac', '✈️', 'جاي من إجازة') + opt('site', '📍', 'جاي من فرع ثاني') + opt('neu', '⭐', 'جاي جديد') + opt('text', '✍️', 'غيره', 'اكتب السبب')
+      : opt('vac', '✈️', 'إجازة') + opt('site', '📍', 'رايح فرع ثاني') + opt('fin', '🚪', 'خروج نهائي') + opt('text', '✍️', 'غيره', 'اكتب السبب')}</div>` };
+  } });
+}
+const whyDone = t => { Sheets.closeAll(); gRender(); toast(`انكتب السبب: ${t}`); };
+const WHY_ACT = {
+  'gw': el => {
+    const k = el.dataset.k, dir = G.dir, t = WHY[k] && WHY[k][dir], x = gWhyLast(); if (!t) return;
+    G.hold[dir] = { k, t: gNow() }; if (x) gWhySet(x, t); gRender(); if (!x) toast(`${t}: تنكتب للي يمرّون الحين`);
+  },
+  'gw-more': () => openWhyMore(),
+  'gw-opt': el => {
+    const sp = Sheets.top().spec, st = sp.state, x = sp.x, k = el.dataset.k, dir = G.dir; if (!st) return;
+    if (k === 'neu' && !x) { Sheets.closeAll(); ACT['g-new'](); return; }      // nobody to scan: a new man has no code yet
+    if (!x) { toast('امسح كوده أول'); return; }
+    if (k === 'text') { st.step = 'text'; Sheets.redraw(); return; }
+    const w = x.man ? null : byKey().get(x.key), inside = !!w && w.code === 1; if (!WHY[k] || !WHY[k][dir]) return;
+    if (k === 'site' && !(dir === 'out' && inside)) { st.kind = 'site'; st.step = 'site'; Sheets.redraw(); return; }
+    gWhySet(x, WHY[k][dir]);
+    if (dir === 'out' && inside) { Sheets.closeAll(); G.res = null; gRender(); startFlow('exit', { w, step: 'reason' }); ACT['pick-reason']({ dataset: { k: k === 'vac' ? 'vacation' : k === 'site' ? 'site' : 'final' } }); return; }      // the tables hear it too, as before
+    if (k === 'neu' && x.man) { Sheets.closeAll(); gRender(); ACT['g-man-add']({ dataset: { k: x.key } }); return; }
+    whyDone(WHY[k][dir]);
+  },
+  'gw-site': el => { const x = Sheets.top().spec.x; if (!x) return; const t = (G.dir === 'in' ? 'من ' : 'راح ') + el.dataset.v; gWhySet(x, t); whyDone(t); },
+  'gw-text-ok': () => {
+    const sp = Sheets.top().spec, x = sp.x, v = clean($('#gw-t')?.value || '').slice(0, 30); if (!x) return; if (v.length < 2) { toast(sp.state.kind === 'site' ? 'اكتب اسم الفرع' : 'اكتب السبب'); return; }
+    const t = sp.state.kind === 'site' ? (G.dir === 'in' ? 'من ' : 'راح ') + v : v; gWhySet(x, t); whyDone(t);
+  },
+  'gw-switch': async () => { const on = !G.info.why; await gSettings({ whyOn: on ? 1 : 0 }, on ? 'اشتغلت أزرار السبب' : 'وقفت أزرار السبب'); gRender(); },
+  'gw-report': () => openWhys(),
 };
 /* Finds a face in a picture, straightens it, and turns it into 128 numbers. Everything runs on this phone. */
 const FX = (() => {
@@ -4015,12 +4238,12 @@ function fcFound(k, L) {
 
 /* ---------- saving a face: his yes first, in his language, then three looks ---------- */
 const FACE_SAY = {
-  ar: { n: 'العربية', d: 'rtl', t: 'نحفظ وجهك؟', y: 'موافق', x: 'لا، أستخدم الكود', p: ['إذا نسيت الكود، الحارس يوجّه الكاميرا على وجهك ويطلع له اسمك. كذا ينسجل دخولك وطلوعك من السكن.', 'ما نحفظ صورتك. نحفظ أرقام توصف وجهك في نظام السكن، وما نعطيها أحد.', 'تقدر تقول لا. تستخدم الكود أو رقمك، وما يتغيّر عليك شي.', 'غيّرت رأيك بعدين؟ قل للحارس ونمسحها. وإذا طلعت من السكن نهائي نمسحها.'] },
-  ur: { n: 'اردو', d: 'rtl', t: 'کیا ہم آپ کا چہرہ محفوظ کریں؟', y: 'مجھے منظور ہے', x: 'نہیں، میں کوڈ استعمال کروں گا', p: ['اگر آپ کوڈ بھول جائیں تو گارڈ کیمرا آپ کے چہرے کے سامنے کرتا ہے اور آپ کا نام آ جاتا ہے۔ اس طرح رہائش میں آپ کا آنا جانا درج ہوتا ہے۔', 'ہم آپ کی تصویر محفوظ نہیں کرتے۔ صرف نمبر محفوظ کرتے ہیں جو آپ کے چہرے کے بارے میں بتاتے ہیں۔ یہ رہائش کے نظام میں رہتے ہیں اور ہم کسی کو نہیں دیتے۔', 'آپ منع کر سکتے ہیں۔ آپ اپنا کوڈ یا نمبر استعمال کریں گے، اور آپ کے لیے کچھ نہیں بدلے گا۔', 'بعد میں ارادہ بدل جائے تو گارڈ کو بتائیں، ہم مٹا دیں گے۔ جب آپ ہمیشہ کے لیے رہائش چھوڑیں گے تب بھی مٹا دیں گے۔'] },
-  hi: { n: 'हिन्दी', d: 'ltr', t: 'क्या हम आपका चेहरा सेव करें?', y: 'मुझे मंज़ूर है', x: 'नहीं, मैं कोड इस्तेमाल करूँगा', p: ['अगर आप कोड भूल जाएँ तो गार्ड कैमरा आपके चेहरे के सामने करता है और आपका नाम आ जाता है। इस तरह आवास में आपका आना-जाना दर्ज होता है।', 'हम आपकी फ़ोटो सेव नहीं करते। सिर्फ़ नंबर सेव करते हैं जो आपके चेहरे के बारे में बताते हैं। ये आवास के सिस्टम में रहते हैं और हम किसी को नहीं देते।', 'आप मना कर सकते हैं। आप अपना कोड या नंबर इस्तेमाल करेंगे, और आपके लिए कुछ नहीं बदलेगा।', 'बाद में मन बदल जाए तो गार्ड को बताएँ, हम मिटा देंगे। जब आप हमेशा के लिए आवास छोड़ेंगे तब भी मिटा देंगे।'] },
-  en: { n: 'English', d: 'ltr', t: 'Can we save your face?', y: 'I agree', x: 'No, I will use the code', p: ['If you forget your code, the guard points the camera at your face and sees your name. This records when you come in and go out of the housing.', 'We do not save your photo. We save numbers that describe your face in the housing system, and we do not give them to anyone.', 'You can say no. You use your code or your number, and nothing changes for you.', 'Changed your mind later? Tell the guard and we delete it. We also delete it when you leave the housing for good.'] },
-  ne: { n: 'नेपाली', d: 'ltr', t: 'तपाईंको अनुहार सेभ गरौं?', y: 'म सहमत छु', x: 'हुँदैन, म कोड प्रयोग गर्छु', p: ['कोड बिर्सनुभयो भने गार्डले क्यामेरा तपाईंको अनुहारतिर राख्छ र तपाईंको नाम आउँछ। यसरी आवासमा तपाईंको आउने-जाने रेकर्ड हुन्छ।', 'हामी तपाईंको फोटो सेभ गर्दैनौं। तपाईंको अनुहारबारे बताउने नम्बरहरू मात्र सेभ गर्छौं। ती आवासको प्रणालीमा रहन्छन् र हामी कसैलाई दिँदैनौं।', 'तपाईं हुँदैन भन्न सक्नुहुन्छ। तपाईं आफ्नो कोड वा नम्बर प्रयोग गर्नुहुनेछ, र तपाईंका लागि केही बदलिँदैन।', 'पछि मन बदलियो भने गार्डलाई भन्नुहोस्, हामी मेटाइदिन्छौं। तपाईंले आवास सधैंका लागि छोड्दा पनि मेटाइदिन्छौं।'] },
-  bn: { n: 'বাংলা', d: 'ltr', t: 'আমরা কি আপনার চেহারা সেভ করব?', y: 'আমি রাজি', x: 'না, আমি কোড ব্যবহার করব', p: ['কোড ভুলে গেলে গার্ড ক্যামেরা আপনার চেহারার সামনে ধরে আর আপনার নাম চলে আসে। এভাবে আবাসনে আপনার আসা-যাওয়া লেখা হয়।', 'আমরা আপনার ছবি সেভ করি না। শুধু কিছু নম্বর সেভ করি যা আপনার চেহারার বর্ণনা দেয়। এগুলো আবাসনের সিস্টেমে থাকে, আর আমরা কাউকে দিই না।', 'আপনি না বলতে পারেন। আপনি আপনার কোড বা নম্বর ব্যবহার করবেন, আপনার জন্য কিছুই বদলাবে না।', 'পরে মন বদলালে গার্ডকে বলুন, আমরা মুছে দেব। আপনি একেবারে আবাসন ছেড়ে গেলেও মুছে দেব।'] },
+  ar: { n: 'العربية', d: 'rtl', t: 'نحفظ وجهك؟', y: 'موافق', x: 'لا، أستخدم الكود', p: ['عند البوابة الحارس يوجّه الكاميرا على وجهك ويطلع له اسمك. كذا ينسجل دخولك وطلوعك من السكن.', 'ما نحفظ صورتك. نحفظ أرقام توصف وجهك في نظام السكن، وما نعطيها أحد.', 'تقدر تقول لا. تستخدم الكود أو رقمك، وما يتغيّر عليك شي.', 'غيّرت رأيك بعدين؟ قل للحارس ونمسحها. وإذا طلعت من السكن نهائي نمسحها.'] },
+  ur: { n: 'اردو', d: 'rtl', t: 'کیا ہم آپ کا چہرہ محفوظ کریں؟', y: 'مجھے منظور ہے', x: 'نہیں، میں کوڈ استعمال کروں گا', p: ['گیٹ پر گارڈ کیمرا آپ کے چہرے کے سامنے کرتا ہے اور آپ کا نام آ جاتا ہے۔ اس طرح رہائش میں آپ کا آنا جانا درج ہوتا ہے۔', 'ہم آپ کی تصویر محفوظ نہیں کرتے۔ صرف نمبر محفوظ کرتے ہیں جو آپ کے چہرے کے بارے میں بتاتے ہیں۔ یہ رہائش کے نظام میں رہتے ہیں اور ہم کسی کو نہیں دیتے۔', 'آپ منع کر سکتے ہیں۔ آپ اپنا کوڈ یا نمبر استعمال کریں گے، اور آپ کے لیے کچھ نہیں بدلے گا۔', 'بعد میں ارادہ بدل جائے تو گارڈ کو بتائیں، ہم مٹا دیں گے۔ جب آپ ہمیشہ کے لیے رہائش چھوڑیں گے تب بھی مٹا دیں گے۔'] },
+  hi: { n: 'हिन्दी', d: 'ltr', t: 'क्या हम आपका चेहरा सेव करें?', y: 'मुझे मंज़ूर है', x: 'नहीं, मैं कोड इस्तेमाल करूँगा', p: ['गेट पर गार्ड कैमरा आपके चेहरे के सामने करता है और आपका नाम आ जाता है। इस तरह आवास में आपका आना-जाना दर्ज होता है।', 'हम आपकी फ़ोटो सेव नहीं करते। सिर्फ़ नंबर सेव करते हैं जो आपके चेहरे के बारे में बताते हैं। ये आवास के सिस्टम में रहते हैं और हम किसी को नहीं देते।', 'आप मना कर सकते हैं। आप अपना कोड या नंबर इस्तेमाल करेंगे, और आपके लिए कुछ नहीं बदलेगा।', 'बाद में मन बदल जाए तो गार्ड को बताएँ, हम मिटा देंगे। जब आप हमेशा के लिए आवास छोड़ेंगे तब भी मिटा देंगे।'] },
+  en: { n: 'English', d: 'ltr', t: 'Can we save your face?', y: 'I agree', x: 'No, I will use the code', p: ['At the gate, the guard points the camera at your face and sees your name. This records when you come in and go out of the housing.', 'We do not save your photo. We save numbers that describe your face in the housing system, and we do not give them to anyone.', 'You can say no. You use your code or your number, and nothing changes for you.', 'Changed your mind later? Tell the guard and we delete it. We also delete it when you leave the housing for good.'] },
+  ne: { n: 'नेपाली', d: 'ltr', t: 'तपाईंको अनुहार सेभ गरौं?', y: 'म सहमत छु', x: 'हुँदैन, म कोड प्रयोग गर्छु', p: ['गेटमा गार्डले क्यामेरा तपाईंको अनुहारतिर राख्छ र तपाईंको नाम आउँछ। यसरी आवासमा तपाईंको आउने-जाने रेकर्ड हुन्छ।', 'हामी तपाईंको फोटो सेभ गर्दैनौं। तपाईंको अनुहारबारे बताउने नम्बरहरू मात्र सेभ गर्छौं। ती आवासको प्रणालीमा रहन्छन् र हामी कसैलाई दिँदैनौं।', 'तपाईं हुँदैन भन्न सक्नुहुन्छ। तपाईं आफ्नो कोड वा नम्बर प्रयोग गर्नुहुनेछ, र तपाईंका लागि केही बदलिँदैन।', 'पछि मन बदलियो भने गार्डलाई भन्नुहोस्, हामी मेटाइदिन्छौं। तपाईंले आवास सधैंका लागि छोड्दा पनि मेटाइदिन्छौं।'] },
+  bn: { n: 'বাংলা', d: 'ltr', t: 'আমরা কি আপনার চেহারা সেভ করব?', y: 'আমি রাজি', x: 'না, আমি কোড ব্যবহার করব', p: ['গেটে গার্ড ক্যামেরা আপনার চেহারার সামনে ধরে আর আপনার নাম চলে আসে। এভাবে আবাসনে আপনার আসা-যাওয়া লেখা হয়।', 'আমরা আপনার ছবি সেভ করি না। শুধু কিছু নম্বর সেভ করি যা আপনার চেহারার বর্ণনা দেয়। এগুলো আবাসনের সিস্টেমে থাকে, আর আমরা কাউকে দিই না।', 'আপনি না বলতে পারেন। আপনি আপনার কোড বা নম্বর ব্যবহার করবেন, আপনার জন্য কিছুই বদলাবে না।', 'পরে মন বদলালে গার্ডকে বলুন, আমরা মুছে দেব। আপনি একেবারে আবাসন ছেড়ে গেলেও মুছে দেব।'] },
 };
 const NAT_LANG = { Pakistan: 'ur', India: 'hi', Nepal: 'ne', Bangladesh: 'bn', Egypt: 'ar', Jordan: 'ar', Yemen: 'ar', 'Sri Lanka': 'en', Philippine: 'en' };
 const langOf = w => { const n = NATS.find(x => x.al.includes(String(w.nat || '').trim().toLowerCase())); return (n && NAT_LANG[n.k]) || 'ar'; };
@@ -4079,7 +4302,7 @@ function openFaceSet() {
     foot: on ? `<button class="big ghost" data-act="fc-set" data-v="0">${ICON.x}<span>وقّفه</span></button>` : `<button class="big in" data-act="fc-set" data-v="1">${ICON.check}<span>عندنا موافقة، شغّله</span></button>` }; } });
 }
 const FACE_ACT = {
-  'fc-who': () => { FC.w = null; Sheets.closeAll(); fcOpen('who'); }, 'fc-x': () => fcClose(), 'fc-again': () => fcOpen(), 'fc-retry': () => { fcRes(''); fcFresh(); FC.seen = performance.now(); fcSay(FC_AIM); FC.hold = false; },
+  'fc-who': () => { FC.w = null; FC.direct = false; Sheets.closeAll(); fcOpen('who'); }, 'fc-gate': () => { FC.w = null; FC.direct = true; Sheets.closeAll(); fcOpen('who'); }, /* from «نسي الكود», or straight from the gate: then it is not a forgotten code */ 'fc-x': () => fcClose(), 'fc-again': () => fcOpen(), 'fc-retry': () => { fcRes(''); fcFresh(); FC.seen = performance.now(); fcSay(FC_AIM); FC.hold = false; },
   'fc-flip': () => { FC.front = !FC.front; fcOpen(); }, 'fc-torch': async () => { FC.torch = !FC.torch; try { await FC.st.getVideoTracks()[0].applyConstraints({ advanced: [{ torch: FC.torch }] }); } catch (e) { FC.torch = false; } fcTools(); },
   'fc-num': () => { fcClose(); openNoCard(); }, 'fc-pick': el => { const w = S.workers.get(el.dataset.id); fcClose(); if (w) openIsHim(w, 'face', { no: () => openNoCard() }); },
   'fc-add': el => openFaceAsk(el.dataset.id), 'fc-lang': el => { Sheets.top().spec.setLang(el.dataset.l); Sheets.redraw(); }, 'fc-enough': () => fcDone(), 'fc-sure': () => fcSend(),
@@ -4148,7 +4371,7 @@ function ckRender() {
 function ckSaveRoom() {
   const c = G.cur, r = roomOf(c.h, c.n), ppl = r ? r.present : []; if (ppl.some(w => !c.marks[gKey(w)])) { toast('علّم على كل واحد: موجود أو مو موجود'); return; }
   const p = w => ({ key: gKey(w), name: displayName(w.name), emp: w.emp, room: w.room, h: w.h, how: c.marks[gKey(w)] });
-  const ck = { id: gId(), ts: Math.floor(gNow()), by: G.guard, h: c.h, room: c.n, door: c.door ? 1 : 0, secs: Math.round((gNow() - c.t) / 1000), here: ppl.filter(w => c.marks[gKey(w)] !== 'gone').map(p), gone: ppl.filter(w => c.marks[gKey(w)] === 'gone').map(p), extra: c.extra };
+  const ck = { id: gId(), ts: Math.floor(gNow()), by: G.guard, gid: G.me ? G.me.id : '-', h: c.h, room: c.n, door: c.door ? 1 : 0, secs: Math.round((gNow() - c.t) / 1000), here: ppl.filter(w => c.marks[gKey(w)] !== 'gone').map(p), gone: ppl.filter(w => c.marks[gKey(w)] === 'gone').map(p), extra: c.extra };
   G.cq.push(ck); gStore(); gReapply();
   const k = c.h + c.n; G.ck.done[k] = { gone: ck.gone.length, extra: ck.extra.length }; if (!G.ck.rooms.some(x => x.h + x.n === k)) G.ck.rooms.push({ h: c.h, n: c.n, why: [] });
   ckSave(); G.cur = null; gBeep('in'); gMode('list'); gFlushSoon(300);
@@ -4338,8 +4561,9 @@ function saveWrite() {
   }
   const dir = G.dir, k = byNum || (!emp && !iq && (byName || !toks)) ? 'x' + gHash([name, emp, iq].join('|')) : emp ? 'e' + emp : iq ? 'i' + iq : 'n' + nameKey({ name }), key = 'm' + k, say = name || 'بدون اسم', s = G.seen.get(key);
   if (s && s.dir === dir && gNow() - s.ts < 120000) { Sheets.closeAll(); gBeep(dir); gNote(`${say}: انسجل من شوي`); return; }
-  const ev = gPush({ dir, how: 'hand', key, h: '', room, name: say, emp, note: ['مو في الجداول', iq ? 'إقامة ' + iq : '', byNum ? `رقمه مسجل لـ ${displayName(byNum.name)}` : '', more].filter(Boolean).join(' · ') });
-  G.recent.unshift({ id: ev.id, key, dir, w: { h: '', room, name: say }, ts: ev.ts, man: true }); G.recent.length = Math.min(G.recent.length, 12);
+  const why = gWhyFor(null, dir, s, gNow());
+  const ev = gPush({ dir, how: 'hand', key, h: '', room, name: say, emp, note: ['مو في الجداول', iq ? 'إقامة ' + iq : '', byNum ? `رقمه مسجل لـ ${displayName(byNum.name)}` : '', more].filter(Boolean).join(' · '), ...(why ? { why } : {}) });
+  G.recent.unshift({ id: ev.id, key, dir, w: { h: '', room, name: say }, ts: ev.ts, man: true, why }); G.recent.length = Math.min(G.recent.length, 12);
   Sheets.closeAll(); gBeep(dir); gShow({ kind: 'man', dir, name: say, room, key, ev });
 }
 
@@ -4506,13 +4730,13 @@ const tempLine = w => { const t = isTemp(w) && w.code === 1 && G.temps.get(cardB
 /* ---------- buttons ---------- */
 const gWorkerOf = r => { const K = byKey(); return r && r.ev ? K.get(r.ev.key) : r && r.w && S.workers.get(r.w.id); };
 const G_ACT = {
-  ...FORGOT_ACT, ...OWN_ACT, ...FACE_ACT,
+  ...FORGOT_ACT, ...OWN_ACT, ...FACE_ACT, ...GUARD_ACT, ...WHY_ACT,
   'g-open': () => { Sheets.closeAll(); gOpen('scan'); }, 'g-close': () => gClose(),
   'g-menu': () => openGateMenu(), 'g-admin': () => { if (G.info) openGateAdmin(); }, 'g-alerts': () => { Sheets.closeAll(); openAlerts(); },
   'g-dir': el => { G.dir = el.dataset.k; G.res = null; G.odd = []; G.ask = false; G.last = { code: '', t: 0 }; gSaveSet(); gBeep(G.dir); gRender(); },
   'g-cam': () => { camStop(); camStart(); }, 'g-flip': () => { G.front = !G.front; gSaveSet(); camStop(); camStart(); },
   'g-torch': () => { CAM.torch = !CAM.torch; const t = CAM.stream && CAM.stream.getVideoTracks()[0]; if (t) t.applyConstraints({ advanced: [{ torch: CAM.torch }] }).catch(() => {}); gCam(); },
-  'g-who': () => openWho(), 'g-who-set': el => { const v = clean(el.dataset.v || $('#g-name')?.value || ''); if (!v) { toast('اكتب الاسم أول'); return; } G.guard = v.slice(0, 40); lsSet(LS_GUARD, G.guard); Sheets.pop(); gRender(); },
+  'g-who': () => { if (G.me) openMe(); else openWho(); }, 'g-who-set': el => { const v = clean(el.dataset.v || $('#g-name')?.value || ''); if (!v) { toast('اكتب الاسم أول'); return; } G.guard = v.slice(0, 40); lsSet(LS_GUARD, G.guard); Sheets.pop(); gRender(); },
   'g-kp': el => { const t = Sheets.top(); if (t && t.spec.key) t.spec.key(el.dataset.k); },
   'g-pick': el => { const w = S.workers.get(el.dataset.id), t = Sheets.top(), how = (t && t.spec.how) || 'num'; if (!w) return; Sheets.pop(); gPass(w, how); },
   'g-new': () => { Sheets.closeAll(); startFlow('add'); },
@@ -4567,7 +4791,7 @@ const ACT = {
   worker: el => openWorker(el.dataset.id),
   back: () => { const t = Sheets.top(); if (t && t.spec.noBack) return; if (t && t.spec.render === flowView) flowBack(); else if (t && t.spec.back && t.spec.back()) Sheets.redraw(); else Sheets.pop(); },
   refresh: async () => { Sheets.closeAll(); busy(true, 'جاري التحديث…'); await loadAll(); busy(false); if (!S.stale) toast('تم التحديث'); },
-  'forget-pin': () => { setPin(''); if (G.open) gClose(); G.info = null; G.role = 'm'; document.body.classList.remove('guard'); G.asks = null; facesWipe(); Sheets.closeAll(); S.workers = new Map(); S.rooms = { w: null, a: null }; S.ready = false; render(); openPin('enter'); },
+  'forget-pin': () => { gUnsign(); setPin(''); if (G.open) gClose(); G.info = null; G.role = 'm'; document.body.classList.remove('guard'); G.asks = null; facesWipe(); Sheets.closeAll(); S.workers = new Map(); S.rooms = { w: null, a: null }; S.ready = false; render(); openPin('enter'); },
   'pin-k': el => pinKey(el.dataset.k),
   closeAll: () => Sheets.closeAll(),
   startAdd: () => startFlow('add'),
@@ -4752,7 +4976,7 @@ async function pinKey(k) {
   const p = PIN.val; PIN.busy = true; busy(true, 'لحظة…');
   try {
     const r = await gsRun({ op: 'load', pin: p });
-    setPin(p); Sheets.pop(); PIN = null; setData(r.data);
+    setPin(p); Sheets.pop(); PIN = null; setData(r.data); gSigned();
   } catch (e) {
     if (PIN) { PIN.busy = false; PIN.val = ''; PIN.err = e && e.code === 'badpin' ? 'الرمز غلط' : errText(e); Sheets.redraw(); }
   } finally { busy(false); }
@@ -4774,7 +4998,7 @@ const idle = () => document.visibilityState === 'visible' && !G.open && !F && !P
 setInterval(() => { if (idle()) loadAll(true); }, 60000);
 document.addEventListener('visibilitychange', () => { if (idle()) loadAll(true); });
 easyInit();
-window.__app = { S, rooms, totals, bedsRows, workersOf, localParse, parseBeds, extraBeds, findMatches, natSummary, arName, screenSpeech, homeSpeech, EASY, buildXlsx, StyleBook, cmpDetect, cmpRowsOf, get CMP() { return CMP; }, G, CAM, gFlags, gCode, gKey, gSeenOf, cardCode, cardBase, gParse, roomCode, summaryText, ckPlan, qrMatrix, tempLive, notPrinted, giveRooms, manRows, FC, FACES, faceOfW, gBoss, asksWait, FX };
+window.__app = { S, rooms, totals, bedsRows, workersOf, localParse, parseBeds, extraBeds, findMatches, natSummary, arName, screenSpeech, homeSpeech, EASY, buildXlsx, StyleBook, cmpDetect, cmpRowsOf, get CMP() { return CMP; }, G, CAM, gFlags, gCode, gKey, gSeenOf, cardCode, cardBase, gParse, roomCode, summaryText, ckPlan, qrMatrix, tempLive, notPrinted, giveRooms, manRows, FC, FACES, faceOfW, gBoss, asksWait, FX, gdList, gHasGuards, lsGet, lsSet, gSignOut, WHY, gWhyOn, gWhyLast };
 boot();
 </script>
 </body>
